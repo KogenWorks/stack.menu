@@ -183,8 +183,11 @@ def run_session(prompt, directory, session=None, persist=False):
     elif not persist:
         command.append("--no-session-persistence")
     command += ["--", prompt]
-    execution = subprocess.run(command, cwd=directory, capture_output=True, text=True, timeout=120, env=claude_env())
-    events = [json.loads(line) for line in execution.stdout.splitlines() if line.startswith("{")]
+    try:
+        execution = subprocess.run(command, cwd=directory, capture_output=True, text=True, timeout=120, env=claude_env())
+        events = [json.loads(line) for line in execution.stdout.splitlines() if line.startswith("{")]
+    except (subprocess.TimeoutExpired, json.JSONDecodeError):
+        return False, {}, "", []
     result = next((event for event in reversed(events) if event.get("type") == "result"), {})
     answer = result.get("result") or ""
     parts = [part for event in events if isinstance(event.get("message"), dict)
