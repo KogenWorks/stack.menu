@@ -28,3 +28,23 @@ test('scenario 6: handler statuses and GET parity with routeContext', async () =
     assert.deepEqual(res.body, routeContext(input), query);
   }
 });
+
+test('scenario 6: HEAD mirrors GET status and headers without a body', async () => {
+  const queries = [
+    ['?bogus=1', 400],
+    ['?goal=nonsense', 400],
+    ['?goal=choose&goal=build', 400],
+    ['?use_case=content-site&component=ios', 400],
+    ['?goal=choose&use_case=content-site', 200],
+    ['', 200]
+  ];
+  for (const [query, status] of queries) {
+    const get = await onRequest({request: request(query)});
+    const head = await onRequest({request: request(query, {method: 'HEAD'})});
+    assert.equal(get.status, status, query);
+    assert.equal(head.status, get.status, query);
+    assert.deepEqual([...head.headers], [...get.headers], query);
+    assert.equal(head.body, null, query);
+    assert.equal(await head.text(), '', query);
+  }
+});

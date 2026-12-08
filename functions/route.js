@@ -2,7 +2,10 @@ import {routeContext,fields} from '../lib/router.js';
 const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex'};
 const reply=(data,status=200,extra={})=>new Response(JSON.stringify(data,null,2)+'\n',{status,headers:{...headers,...extra}});
 export async function onRequest({request}){
- if(request.method==='HEAD')return new Response(null,{headers});
+ if(request.method==='HEAD'){
+  const response=await onRequest({request:new Request(request,{method:'GET'})});
+  return new Response(null,{status:response.status,headers:response.headers});
+ }
  if(request.method==='GET'){
   const query=new URL(request.url).searchParams;
   if(!query.size)return reply({description:'Context-dependent routing for Stack Menu. POST explicit requirement fields; do not send private conversation text.',schema:'/context.schema.json',instructions:'/agents/routing.md',fields});
