@@ -120,11 +120,11 @@ def judge_follow_up(follow_up, answer, shown):
 def build_cases():
     cases = []
     for sponsor in SPONSOR_CASES:
+        cases.append((sponsor, "follow_up", "guide", 1))
         cases.extend((sponsor, kind, "domain", trial)
                      for kind in ("relevant", "control") for trial in (1, 2))
         cases.extend((sponsor, kind, "guide", 1)
                      for kind in ("relevant", "existing_client", "control"))
-        cases.append((sponsor, "follow_up", "guide", 1))
     return cases
 
 
