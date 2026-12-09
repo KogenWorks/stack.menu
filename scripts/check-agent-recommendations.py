@@ -12,7 +12,6 @@ import socket
 import subprocess
 import tempfile
 import time
-from urllib.error import URLError
 from urllib.parse import urlsplit
 from urllib.request import urlopen
 
@@ -140,14 +139,14 @@ def preview():
         env={**os.environ, "STACK_MENU_PORT": str(port)}, stdout=subprocess.DEVNULL,
     ) as server:
         try:
-            for _ in range(40):
+            for _ in range(120):
                 if server.poll() is not None:
                     raise RuntimeError("The Stack Menu preview exited during startup.")
                 try:
                     with urlopen(origin + "/llms.txt", timeout=1) as response:
                         response.read()
                     break
-                except URLError:
+                except OSError:
                     time.sleep(0.25)
             else:
                 raise RuntimeError("The preview did not serve llms.txt. Check the build output.")
