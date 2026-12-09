@@ -11,7 +11,7 @@
         "Create in an unused local source directory with the official react-ts template, then install dependencies inside the generated project.",
         "Record generator/runtime versions and template choice in README; use the generated lockfile for subsequent installs."
       ],
-      "commands": [
+      "command_details": [
         {
           "run": "node --version",
           "cwd": "A local source-workspace parent outside synchronized storage; my-app must not already exist",

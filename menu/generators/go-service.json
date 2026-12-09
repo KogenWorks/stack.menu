@@ -11,7 +11,7 @@
         "Replace /path/to/workspace and example.com/project with the real local path and module import path; create project once, then enter it.",
         "Initialize metadata, then implement the net/http service and its tests; the standard library does not provide an application scaffold generator."
       ],
-      "commands": [
+      "command_details": [
         {
           "run": "mkdir project",
           "cwd": "/path/to/workspace (existing local source parent)",

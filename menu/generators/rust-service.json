@@ -10,7 +10,7 @@
         "Install the chosen Rust toolchain. Replace /path/to/workspace with the actual local source parent; choose the real package name.",
         "Generate a binary package; use --lib only for a reusable library rather than an executable."
       ],
-      "commands": [
+      "command_details": [
         {
           "run": "cargo new project --bin",
           "cwd": "/path/to/workspace (existing local source parent)",
@@ -27,7 +27,7 @@
       "steps": [
         "Inspect existing files and parent VCS before initialization; preserve existing code."
       ],
-      "commands": [
+      "command_details": [
         {
           "run": "cargo init --bin",
           "cwd": "/path/to/workspace/project (existing directory without Cargo.toml)",

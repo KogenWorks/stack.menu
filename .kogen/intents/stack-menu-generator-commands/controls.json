@@ -1,0 +1,1 @@
+{"deferred":"The correct implementation renames the object-form commands key in the starting points of all 16 generator JSON files and edits scripts/generator_content.py, scripts/build-menu.py, menu/generators/README.md and adds a test file, which is more than the 8 files allowed per control implementation."}

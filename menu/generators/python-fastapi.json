@@ -11,7 +11,7 @@
         "Run the official scaffold in the source parent, then inspect generated files, dependencies, README, ignore rules and lockfile before adapting it. Record the resolved fastapi-new, uv and Python versions.",
         "Follow the generated README to start the app and check its initial endpoint; adapt the generated application deliberately to the requested API rather than assuming the scaffold covers production requirements."
       ],
-      "commands": [
+      "command_details": [
         {
           "run": "uvx fastapi-new --help",
           "cwd": "A local source-workspace parent; target must not already exist",
@@ -42,7 +42,7 @@
         "Run uv initialization and dependency installation, then implement the minimal FastAPI application in app/main.py with app/__init__.py. This is deliberate assembly for the custom minimal uv path; use the official fastapi-new scaffold above when its generated baseline fits.",
         "Use the official first-steps example as the initial app, add the required endpoint and test, then start the development server. Configure [tool.fastapi] entrypoint when the project uses a different import path."
       ],
-      "commands": [
+      "command_details": [
         {
           "run": "uv init --no-package --python \"$PYTHON_VERSION\" api-service",
           "cwd": "/path/to/local/source",
@@ -73,7 +73,7 @@
         "Use GitHub Use this template to create the requested repository, then clone it into a local source workspace and follow its own initialization instructions.",
         "Configure project identity and environment-owned secrets; replace example credentials and inspect generated workflows before enabling external effects."
       ],
-      "commands": [],
+      "command_details": [],
       "notes": [
         "This is an official optional template, not the default for every API. Its extra frontend, ORM and infrastructure choices must match the application.",
         "The reviewed official README uses GitHub template creation; no unsupported Copier command is prescribed. Do not run another uv init over the template or replace its maintained lock/environment workflow."

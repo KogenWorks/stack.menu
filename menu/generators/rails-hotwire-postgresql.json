@@ -11,7 +11,7 @@
         "Inspect rails new help. Generate the full application with PostgreSQL; keep Hotwire and test/security defaults unless the actual brief requires an exception.",
         "Configure development/test credentials through environment or ignored configuration, then prepare the intended development database."
       ],
-      "commands": [
+      "command_details": [
         {
           "run": "rails new --help",
           "cwd": "A local source-workspace parent outside synchronized storage; my-app must not already exist",
@@ -41,7 +41,7 @@
         "Generate into a new absent directory with PostgreSQL and API mode, then inspect generated middleware, controller base class, resource generators, database setup and tests.",
         "Before implementing endpoints, decide whether clients are server-side, native, or browser-based and select the matching authentication/session contract. API mode omits browser middleware such as cookies by default; add only the browser/session pieces required by the chosen contract."
       ],
-      "commands": [
+      "command_details": [
         {
           "run": "rails new --help",
           "cwd": "A local source-workspace parent outside synchronized storage; my_api must not already exist",

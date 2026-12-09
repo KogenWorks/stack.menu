@@ -198,6 +198,8 @@ for d in records.values():
  write(base/'guide.md',markdown(d))
 
 write('generators.json',json.dumps({'schema_version':'1.0','policy':generator_policy,'profiles':generators},ensure_ascii=False,indent=2)+'\n')
+for sid in generators:
+ write(f'generators/{sid}.json',(R/f'menu/generators/{sid}.json').read_text())
 write('choose.md',CHOOSE)
 write('llms-full.txt',CHOOSE+'\n\n'+migration_content.workflow_markdown(migration_shared,records)+'\n\n'+'\n\n---\n\n'.join(markdown(d) for d in records.values()))
 RULES={'component':{'field':'kind','match':'includes'},'ui_preference':{'field':'ui','match':'equals'},'static_hosting':{'field':'host','values':['static']},'offline_browser':{'field':'ui','values':['client','full']},'native_both':['ios','android'],'unknown_is_supported':False}

@@ -14,7 +14,7 @@
         "Generate the project, respond to the dependency-install prompt, then enter my_app. Review the generated README, mix.exs aliases, configuration and any agent guidance.",
         "Configure database credentials outside committed secrets. Inspect the generated mix setup alias before running it; it can fetch dependencies, create/migrate the database and build assets. Resolve failures in place and retain their output."
       ],
-      "commands": [
+      "command_details": [
         {
           "run": "elixir --version",
           "cwd": "chosen local workspace",
@@ -60,6 +60,13 @@
         "LiveView is included by the normal Phoenix generator. Keep HTML and assets for this browser path.",
         "Dependency installation is interactive by default; installed help documents --install and --no-install. These examples do not request a Git commit.",
         "Use --no-agents-md only for an explicit repository instruction policy; preserve the generated guidance in its maintained README-linked owner when that policy requires it."
+      ],
+      "commands": [
+        "mix archive.install hex phx_new --force",
+        "mix phx.new {{app}} --database postgres --install",
+        "cd {{app}}",
+        "yes y | mix phx.gen.auth Accounts User users",
+        "mix deps.get"
       ]
     },
     {
@@ -70,7 +77,7 @@
         "Generate into a new destination; configure the database, inspect the generated setup alias and run it from the project root.",
         "Select mailer, dashboard, Ecto and other omissions separately from actual requirements. Do not remove persistence simply because the interface is JSON."
       ],
-      "commands": [
+      "command_details": [
         {
           "run": "mix phx.new my_app --database postgres --no-html --no-assets",
           "cwd": "parent directory of the new my_app directory",
@@ -91,7 +98,7 @@
         "For a library with no owned supervision tree, use mix new. For an application that owns long-lived processes, use mix new --sup.",
         "Run only the selected creation command. Enter its generated directory, preserve its scaffold and implement application behavior after generation."
       ],
-      "commands": [
+      "command_details": [
         {
           "run": "mix help new",
           "cwd": "chosen local workspace",

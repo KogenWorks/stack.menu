@@ -12,6 +12,14 @@ test('scenario 8: dist representations agree with their sources', () => {
   const policy = readJson('menu/recommendations.json');
   assert.deepEqual(JSON.parse(readText('dist/recommendations.json')), policy);
 
+  const generators = readJson('dist/generators.json').profiles;
+  for (const file of fs.readdirSync(path.join(root, 'menu/generators')).filter(file => file.endsWith('.json'))) {
+    const source = readJson(`menu/generators/${file}`);
+    const published = readJson(`dist/generators/${source.profile_id}.json`);
+    assert.deepEqual(published, source, `${file} is published without changes`);
+    assert.deepEqual(generators[source.profile_id], published, `${file} agrees with generators.json`);
+  }
+
   const choose = readText('dist/choose.md');
   const lines = choose.split('\n');
   const render = alternatives => alternatives.flatMap(a => [

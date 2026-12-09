@@ -11,7 +11,7 @@
         "Initialize the module before Cobra. Set COBRA_CLI_VERSION to a selected published version (including v prefix); ensure the Go install bin directory is on PATH.",
         "Generate the command skeleton, review author/license defaults and add application logic and tests."
       ],
-      "commands": [
+      "command_details": [
         {
           "run": "mkdir project",
           "cwd": "/path/to/workspace (existing local source parent)",

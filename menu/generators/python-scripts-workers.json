@@ -11,7 +11,7 @@
         "Generate the packaged application, retain its importable src/worker_app package and generated console entry point, and replace the sample behavior with the bounded task or worker.",
         "Install only required SDKs and configure tests, explicit inputs, credentials, timeouts and restart/checkpoint behavior. A Python project generator does not provision a queue, scheduler or orchestration service."
       ],
-      "commands": [
+      "command_details": [
         {
           "run": "uv init --app --package --python \"$PYTHON_VERSION\" worker-app",
           "cwd": "/path/to/local/source",
@@ -41,7 +41,7 @@
         "Install uv, choose a supported Python minor, and set PYTHON_VERSION accordingly. Use an existing local script folder and a new task.py; replace /path/to/local/scripts with that folder.",
         "Generate the script, add only its required dependencies, implement the task, and create its adjacent lockfile for reproducible execution."
       ],
-      "commands": [
+      "command_details": [
         {
           "run": "uv init --script task.py --python \"$PYTHON_VERSION\"",
           "cwd": "/path/to/local/scripts",

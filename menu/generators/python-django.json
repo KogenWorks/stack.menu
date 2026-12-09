@@ -11,7 +11,7 @@
         "Run commands in the stated directories in order. Use explicit --no-package for the conventional root manage.py layout; uv default application layouts vary by version.",
         "After scaffolding, inspect the uv sample main.py and deliberately remove or repurpose that sample if Django manage.py is the only entry point. Configure secrets, database and installed apps before feature work."
       ],
-      "commands": [
+      "command_details": [
         {
           "run": "uv init --no-package --python \"$PYTHON_VERSION\" django-app",
           "cwd": "/path/to/local/source",

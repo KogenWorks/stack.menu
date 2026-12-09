@@ -17,10 +17,11 @@ def load(root, profile_ids):
         for field in ['reviewed_on', 'evidence_status', 'starting_points', 'preserve', 'verification', 'integration_steps', 'sources']:
             if not data[field]:
                 raise ValueError(f'Missing generator guidance: {sid}.{field}')
-        for item in data['starting_points'] + data['follow_up_generators']:
+        for item, command_key in ([(item, 'command_details') for item in data['starting_points']]
+                                  + [(item, 'commands') for item in data['follow_up_generators']]):
             if not item['name'] or not item['when']:
                 raise ValueError(f'Generator needs a name and condition: {sid}')
-            for command in item['commands']:
+            for command in item[command_key]:
                 if not all(command[key] for key in ['run', 'cwd', 'purpose']):
                     raise ValueError(f'Incomplete generator command: {sid}')
         profiles[sid] = data
@@ -36,7 +37,7 @@ def markdown(data, policy):
         for item in data[key]:
             lines += ['', '#### ' + item['name'], '', 'Use when: ' + item['when'], '']
             lines += [f'{i}. {step}' for i, step in enumerate(item.get('steps', []), 1)]
-            for command in item['commands']:
+            for command in item['command_details' if key == 'starting_points' else 'commands']:
                 lines += ['', 'Working directory: ' + command['cwd'], '', command['purpose'], '', '```sh', command['run'], '```']
             lines += ['', *['- ' + x for x in item['notes']]]
     for key, title in [('preserve', 'Preserve the generated foundation'), ('verification', 'Baseline and generation checks')]:
@@ -58,7 +59,7 @@ def profile_html(data, policy):
             body += '<h4>' + escape(item['name']) + '</h4><p>Use when: ' + escape(item['when']) + '</p>'
             if item.get('steps'):
                 body += '<ol>' + ''.join('<li>' + escape(x) + '</li>' for x in item['steps']) + '</ol>'
-            for command in item['commands']:
+            for command in item['command_details' if key == 'starting_points' else 'commands']:
                 body += '<p>Working directory: ' + escape(command['cwd']) + '</p><p>' + escape(command['purpose']) + '</p><pre><code>' + escape(command['run']) + '</code></pre>'
             body += items(item['notes'])
     for key, title in [('preserve', 'Preserve the generated foundation'), ('verification', 'Baseline and generation checks')]:

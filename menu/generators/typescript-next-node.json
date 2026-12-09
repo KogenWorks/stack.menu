@@ -11,7 +11,7 @@
         "Run the official scaffolder in the parent directory. Review its current prompts for styling, Cache Components, agent instructions and optional feedback instead of accepting saved preferences blindly; use --reset-preferences if you need to clear saved choices.",
         "Record resolved generator/runtime/framework versions and chosen options in the root README; retain the lockfile."
       ],
-      "commands": [
+      "command_details": [
         {
           "run": "node --version",
           "cwd": "A local source-workspace parent outside synchronized storage; my-app must not already exist",

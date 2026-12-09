@@ -13,7 +13,7 @@
         "Review whether the default universal template's web target is wanted. This profile covers the iOS and Android clients; a web surface needs its own rendering, hosting and browser requirements.",
         "Install dependencies from the generated project root and keep the generated lockfile. Use the generator's SDK-compatible versions as the starting baseline; do not independently upgrade React Native or native modules without checking the Expo SDK matrix."
       ],
-      "commands": [
+      "command_details": [
         {
           "run": "npx create-expo-app@latest --help",
           "cwd": "A local source-workspace parent; no application files are changed",
