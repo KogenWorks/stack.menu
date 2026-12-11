@@ -1,0 +1,1 @@
+{"starting_points":[{"commands":["laravel new {{app}} --livewire --database=pgsql --pest --no-boost --no-interaction --no-node","cd {{app}}","npm install","npm run build","php artisan test"]}]}

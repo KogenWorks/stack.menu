@@ -11,6 +11,12 @@
         "Inspect installed laravel new help; select Livewire and PostgreSQL explicitly. The example chooses Pest; use --phpunit instead if that is the project choice.",
         "Configure ignored .env with the intended development database and secrets, review generated migrations, then migrate and build assets. Resume a failed installer database step from the generated project after correcting configuration; do not overwrite the project."
       ],
+      "commands": [
+        "laravel new {{app}} --livewire --database=pgsql --pest --no-boost --no-interaction",
+        "(cd {{app}} && npm install && npm run build)",
+        "(cd {{app}} && php artisan test)",
+        "(cd {{app}} && composer run dev)"
+      ],
       "command_details": [
         {
           "run": "composer global require laravel/installer",
