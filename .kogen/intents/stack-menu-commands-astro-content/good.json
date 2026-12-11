@@ -1,0 +1,1 @@
+{"starting_points":[{"commands":["npm create astro@latest {{app}} -- --template basics --no-install --no-git --no-ai --yes --skip-houston","(cd {{app}} && npm install && npm run build)","(cd {{app}} && npm run build)","(cd {{app}} && npm run dev -- --host 127.0.0.1)"]}]}

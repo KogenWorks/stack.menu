@@ -24,6 +24,17 @@ for (const file of fs.readdirSync(directory).filter(file => file.endsWith('.json
   });
 }
 
+test('Astro content supplies create, build, test and run commands', () => {
+  const data = readJson('menu/generators/astro-content.json');
+  const point = data.starting_points.find(startingPoint => startingPoint.name === 'Official create-astro basics template');
+  assert.deepEqual(point.commands, [
+    'npm create astro@latest {{app}} -- --template basics --no-install --no-git --no-ai --yes --skip-houston',
+    '(cd {{app}} && npm install && npm run build)',
+    '(cd {{app}} && npm run build)',
+    '(cd {{app}} && npm run dev -- --host 127.0.0.1)',
+  ]);
+});
+
 test('Rails Hotwire supplies create, build, test and run commands', () => {
   const data = readJson('menu/generators/rails-hotwire-postgresql.json');
   const point = data.starting_points.find(startingPoint => startingPoint.name === 'rails new PostgreSQL application');

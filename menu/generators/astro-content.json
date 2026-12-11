@@ -6,6 +6,12 @@
     {
       "name": "Official create-astro basics template",
       "when": "A new content-first site has repeatable pages, typed content or selective interactive components and can start with static output.",
+      "commands": [
+        "npm create astro@latest {{app}} -- --template basics --no-install --no-git --no-ai --yes --skip-houston",
+        "(cd {{app}} && npm install && npm run build)",
+        "(cd {{app}} && npm run build)",
+        "(cd {{app}} && npm run dev -- --host 127.0.0.1)"
+      ],
       "steps": [
         "Use an unused source directory outside synchronized storage. Read project requirements and decide whether source content belongs in Git or an already-selected headless CMS.",
         "Check current Astro Node requirements and inspect create-astro help before selecting flags. For the tested create-astro 5.3.1 CLI, the command below generated the basics template with no package installation, Git initialization or AI instruction files.",
