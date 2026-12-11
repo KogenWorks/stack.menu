@@ -1,0 +1,1 @@
+{"starting_points":[{"commands":["uv init --app --package {{app}}","(cd {{app}} && uv sync && uv build)","(cd {{app}} && uv run --locked {{app}} | grep -F \"Hello from\")","(cd {{app}} && uv run --locked python -c 'print(1)')"]}]}

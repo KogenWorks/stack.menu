@@ -1,0 +1,1 @@
+{"starting_points":[{"commands":["uv init --app --package {{app}}","(cd {{app}} && uv sync && uv build)","(cd {{app}} && uv run --locked python -m compileall -q src)","(cd {{app}} && uv run {{app}})"]}]}

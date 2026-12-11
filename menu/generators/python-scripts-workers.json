@@ -6,6 +6,12 @@
     {
       "name": "Packaged uv application for maintained automation or a worker",
       "when": "Reusable modules, a CLI entry point, tests or a long-lived worker warrant a maintained project.",
+      "commands": [
+        "uv init --app --package {{app}}",
+        "(cd {{app}} && uv sync && uv build)",
+        "(cd {{app}} && uv run --locked {{app}} | grep -F \"Hello from\")",
+        "(cd {{app}} && uv run {{app}})"
+      ],
       "steps": [
         "Install uv and inspect uv --version and uv init --help. Replace /path/to/local/source with an existing local source parent; use a new, absent target directory. Set PYTHON_VERSION to a supported Python minor compatible with the selected framework and dependencies. Record generator versions, selected flags and deliberate deviations.",
         "Generate the packaged application, retain its importable src/worker_app package and generated console entry point, and replace the sample behavior with the bounded task or worker.",

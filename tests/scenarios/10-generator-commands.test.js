@@ -97,6 +97,20 @@ test('Python FastAPI supplies create, build, test and run commands', () => {
   ]);
 });
 
+test('Python scripts and workers supplies create, build, test and run commands', () => {
+  const data = readJson('menu/generators/python-scripts-workers.json');
+  const point = data.starting_points[0];
+  assert.deepEqual([point.name, point.commands], [
+    'Packaged uv application for maintained automation or a worker',
+    [
+      'uv init --app --package {{app}}',
+      '(cd {{app}} && uv sync && uv build)',
+      '(cd {{app}} && uv run --locked {{app}} | grep -F "Hello from")',
+      '(cd {{app}} && uv run {{app}})',
+    ],
+  ]);
+});
+
 test('Kotlin Android CLI supplies create, build, test and run commands', () => {
   const data = readJson('menu/generators/kotlin-compose-android.json');
   const point = data.starting_points.find(startingPoint => startingPoint.name === 'Official Android CLI project templates');
