@@ -6,6 +6,12 @@
     {
       "name": "create-vite React TypeScript template",
       "when": "A new browser React application backed by an existing or separately owned API.",
+      "commands": [
+        "npm create vite@latest {{app}} -- --template react-ts --no-interactive --no-immediate",
+        "(cd {{app}} && npm install && npm run build)",
+        "(cd {{app}} && npm run lint)",
+        "(cd {{app}} && npm run dev -- --host 127.0.0.1)"
+      ],
       "steps": [
         "Choose a supported Node runtime and package manager; inspect create-vite help and template requirements.",
         "Create in an unused local source directory with the official react-ts template, then install dependencies inside the generated project.",

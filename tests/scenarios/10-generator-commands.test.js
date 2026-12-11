@@ -70,6 +70,17 @@ test('Kotlin Android CLI supplies create, build, test and run commands', () => {
   ]);
 });
 
+test('TypeScript React Vite supplies create, build, test and run commands', () => {
+  const data = readJson('menu/generators/typescript-react-vite-browser.json');
+  const point = data.starting_points.find(startingPoint => startingPoint.name === 'create-vite React TypeScript template');
+  assert.deepEqual(point.commands, [
+    'npm create vite@latest {{app}} -- --template react-ts --no-interactive --no-immediate',
+    '(cd {{app}} && npm install && npm run build)',
+    '(cd {{app}} && npm run lint)',
+    '(cd {{app}} && npm run dev -- --host 127.0.0.1)',
+  ]);
+});
+
 test('generator commands validation accepts strings and only the app placeholder', () => {
   validateCommands([], 'fixture');
   validateCommands(['mix deps.get', 'mix phx.new {{app}}', 'cd {{app}} && echo {{app}}'], 'fixture');
