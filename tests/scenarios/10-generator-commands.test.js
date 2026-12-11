@@ -48,6 +48,18 @@ test('Rails Hotwire supplies create, build, test and run commands', () => {
   assert.equal(Object.hasOwn(api, 'commands'), false);
 });
 
+test('Go service supplies create, build, test and run commands', () => {
+  const data = readJson('menu/generators/go-service.json');
+  const point = data.starting_points[0];
+  assert.equal(point.name, 'Initialize the Go module');
+  assert.deepEqual(point.commands, [
+    `mkdir {{app}} && (cd {{app}} && go mod init example.com/project && printf 'package main\\n\\nimport (\\n\\t"log"\\n\\t"net/http"\\n)\\n\\nfunc main() {\\n\\thttp.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) { w.Write([]byte("ok")) })\\n\\tlog.Fatal(http.ListenAndServe("127.0.0.1:8080", nil))\\n}\\n' > main.go)`,
+    '(cd {{app}} && go build ./...)',
+    '(cd {{app}} && go test ./...)',
+    '(cd {{app}} && go run .)',
+  ]);
+});
+
 test('Rust service supplies create, build, test and run commands', () => {
   const data = readJson('menu/generators/rust-service.json');
   const point = data.starting_points[0];

@@ -6,6 +6,12 @@
     {
       "name": "Initialize the Go module",
       "when": "A new Go service has no go.mod; preserve an existing module rather than reinitializing it.",
+      "commands": [
+        "mkdir {{app}} && (cd {{app}} && go mod init example.com/project && printf 'package main\\n\\nimport (\\n\\t\"log\"\\n\\t\"net/http\"\\n)\\n\\nfunc main() {\\n\\thttp.HandleFunc(\"/\", func(w http.ResponseWriter, r *http.Request) { w.Write([]byte(\"ok\")) })\\n\\tlog.Fatal(http.ListenAndServe(\"127.0.0.1:8080\", nil))\\n}\\n' > main.go)",
+        "(cd {{app}} && go build ./...)",
+        "(cd {{app}} && go test ./...)",
+        "(cd {{app}} && go run .)"
+      ],
       "steps": [
         "Install the project-selected Go toolchain; choose an empty local source directory outside synced storage.",
         "Replace /path/to/workspace and example.com/project with the real local path and module import path; create project once, then enter it.",
