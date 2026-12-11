@@ -48,6 +48,18 @@ test('Rails Hotwire supplies create, build, test and run commands', () => {
   assert.equal(Object.hasOwn(api, 'commands'), false);
 });
 
+test('Rust service supplies create, build, test and run commands', () => {
+  const data = readJson('menu/generators/rust-service.json');
+  const point = data.starting_points[0];
+  assert.equal(point.name, 'Cargo binary package');
+  assert.deepEqual(point.commands, [
+    'cargo new {{app}} --bin',
+    '(cd {{app}} && cargo build)',
+    '(cd {{app}} && cargo test)',
+    '(cd {{app}} && cargo run)',
+  ]);
+});
+
 test('Python Django supplies create, build, test and run commands', () => {
   const data = readJson('menu/generators/python-django.json');
   const point = data.starting_points.find(startingPoint => startingPoint.name === 'uv environment plus native Django project generator');

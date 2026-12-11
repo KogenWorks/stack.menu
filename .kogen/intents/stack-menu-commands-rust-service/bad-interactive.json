@@ -1,0 +1,1 @@
+{"starting_points":[{"commands":["cargo new {{app}} --bin","(cd {{app}} && cargo build)","(cd {{app}} && cargo test)","(cd {{app}} && read answer && cargo run)"]}]}
