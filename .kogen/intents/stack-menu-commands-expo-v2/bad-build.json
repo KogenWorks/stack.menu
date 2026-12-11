@@ -1,0 +1,1 @@
+{"starting_points":[{"commands":["npx create-expo-app@latest {{app}} --template default@sdk-58 --yes --no-agents-md --no-install","(cd {{app}} && npx expo export --platform ios)","(cd {{app}} && npx expo-doctor)","(cd {{app}} && npx expo start --localhost)"]}]}
