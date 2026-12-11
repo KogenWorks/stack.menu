@@ -6,6 +6,12 @@
     {
       "name": "Xcode iOS App template",
       "when": "Creating a new native iOS/iPadOS SwiftUI application in a new destination; requires macOS, compatible Xcode, iOS platform support and access to its project wizard.",
+      "commands": [
+        "mkdir {{app}} && (cd {{app}} && mkdir Sources Tests && printf 'name: {{app}}\noptions:\n  deploymentTarget:\n    iOS: \"17.0\"\ntargets:\n  {{app}}:\n    type: application\n    platform: iOS\n    sources: [Sources]\n    settings:\n      base:\n        PRODUCT_BUNDLE_IDENTIFIER: com.example.{{app}}\n        GENERATE_INFOPLIST_FILE: YES\n  {{app}}Tests:\n    type: bundle.unit-test\n    platform: iOS\n    sources: [Tests]\n    dependencies:\n      - target: {{app}}\nschemes:\n  {{app}}:\n    build:\n      targets:\n        {{app}}: all\n        {{app}}Tests: [test]\n    test:\n      targets: [{{app}}Tests]\n' > project.yml && printf 'import SwiftUI\n\n@main\nstruct {{app}}App: App {\n    var body: some Scene {\n        WindowGroup {\n            Text(\"Hello, world!\")\n        }\n    }\n}\n' > Sources/{{app}}App.swift && printf 'import Testing\n\n@Test func example() {\n    #expect(true)\n}\n' > Tests/{{app}}Tests.swift && xcodegen generate)",
+        "(cd {{app}} && xcodebuild build -project {{app}}.xcodeproj -scheme {{app}} -destination 'generic/platform=iOS Simulator' -derivedDataPath build)",
+        "(cd {{app}} && xcodebuild test -project {{app}}.xcodeproj -scheme {{app}} -destination 'platform=iOS Simulator,name=iPhone 17' -derivedDataPath build)",
+        "(cd {{app}} && xcrun simctl bootstatus 'iPhone 17' -b && xcrun simctl install 'iPhone 17' build/Build/Products/Debug-iphonesimulator/{{app}}.app && xcrun simctl launch 'iPhone 17' com.example.{{app}})"
+      ],
       "steps": [
         "Record product name, organization/bundle identity, minimum OS, supported devices and signing owner; use a source workspace outside synchronized storage.",
         "In Xcode choose File > New > Project, use Choose Template if offered, select iOS and the App template. Select SwiftUI and Swift where the template offers these options.",
