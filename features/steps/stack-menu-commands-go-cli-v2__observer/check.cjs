@@ -1,0 +1,28 @@
+const fs = require('node:fs');
+
+function check(file, mode = 'all') {
+  const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const groups = data.starting_points.filter(p => Array.isArray(p.commands) && p.commands.length);
+  if (!groups.length) throw Error('missing command strings');
+  const commands = groups.flatMap(p => p.commands);
+  if (commands.some(c => typeof c !== 'string')) throw Error('non-string command');
+  const text = commands.join('\n');
+  const has = (pattern, message) => { if (!pattern.test(text)) throw Error(message); };
+  if (mode === 'all' || mode === 'create') {
+    if (!/^mkdir\s+\{\{app\}\}\s/.test(commands[0])) throw Error('missing project directory creation');
+    if (!/\bgo\s+mod\s+init\b/.test(commands[0])) throw Error('missing module initialization');
+    if (!/\bcobra-cli(?:@\S+)?\s+init\b/.test(commands[0])) throw Error('missing Cobra scaffold generation');
+  }
+  if (mode === 'all' || mode === 'build') has(/\bgo\s+build\b/, 'missing build');
+  if (mode === 'all' || mode === 'test') has(/\bgo\s+test\b/, 'missing test');
+  if (mode === 'all' || mode === 'run') has(/\bgo\s+run\s+\.(?![\w/@])/, 'missing run');
+  if (mode === 'all' || mode === 'placeholder') {
+    if (!text.includes('{{app}}') || [...text.matchAll(/\{\{.*?\}\}/gs)].some(([p]) => p !== '{{app}}')) throw Error('unsupported placeholder');
+  }
+  if (mode === 'all' || mode === 'noninteractive') {
+    if (/\b(?:read|select)\b/.test(text)) throw Error('interactive command');
+    for (const command of commands.slice(1)) if (!/\bcd\s+["']?\{\{app\}\}/.test(command)) throw Error('command does not target generated project');
+  }
+}
+try { check(process.argv[2], process.argv[3]); console.log('commands accepted'); }
+catch (error) { console.error(error.message); process.exitCode = 1; }

@@ -1,0 +1,1 @@
+{"starting_points":[{"commands":["mkdir {{app}} && (cd {{app}} && go mod init example.com/project && go run github.com/spf13/cobra-cli@v1.3.0 init && go mod tidy)","(cd {{app}} && go vet ./...)","(cd {{app}} && go test ./...)","(cd {{app}} && go run .)"]}]}
