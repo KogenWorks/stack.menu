@@ -26,6 +26,12 @@
         "Inspect create help and available templates. The reviewed reference documents an empty Compose activity default when no template is supplied; verify this in the installed release before creation.",
         "Run creation into a new or empty destination using the agreed identity and minimum SDK. Inspect generated files and run the baseline checks before customizing."
       ],
+      "commands": [
+        "android create --name=\"{{app}}\" --output=\"{{app}}\"",
+        "(cd \"{{app}}\" && ./gradlew assembleDebug)",
+        "(cd \"{{app}}\" && ./gradlew testDebugUnitTest)",
+        "(cd \"{{app}}\" && android run :app)"
+      ],
       "command_details": [
         {
           "run": "android --version",

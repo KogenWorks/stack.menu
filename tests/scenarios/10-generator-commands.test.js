@@ -24,6 +24,17 @@ for (const file of fs.readdirSync(directory).filter(file => file.endsWith('.json
   });
 }
 
+test('Kotlin Android CLI supplies create, build, test and run commands', () => {
+  const data = readJson('menu/generators/kotlin-compose-android.json');
+  const point = data.starting_points.find(startingPoint => startingPoint.name === 'Official Android CLI project templates');
+  assert.deepEqual(point.commands, [
+    'android create --name="{{app}}" --output="{{app}}"',
+    '(cd "{{app}}" && ./gradlew assembleDebug)',
+    '(cd "{{app}}" && ./gradlew testDebugUnitTest)',
+    '(cd "{{app}}" && android run :app)',
+  ]);
+});
+
 test('generator commands validation accepts strings and only the app placeholder', () => {
   validateCommands([], 'fixture');
   validateCommands(['mix deps.get', 'mix phx.new {{app}}', 'cd {{app}} && echo {{app}}'], 'fixture');

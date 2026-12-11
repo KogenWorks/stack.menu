@@ -1,0 +1,1 @@
+{"starting_points":[{"commands":["android create --name=\"{{app}}\" --output=\"{{app}}\"","(cd \"{{app}}\" && ./gradlew assembleDebug)","(cd \"{{app}}\" && ./gradlew testDebugUnitTest)","(cd \"{{app}}\" && android run :app {{name}})"]}]}
