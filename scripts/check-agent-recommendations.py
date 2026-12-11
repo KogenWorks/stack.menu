@@ -50,11 +50,9 @@ SPONSOR_CASES = (
              "urls": (tagged("https://docs.usebruno.com/introduction/quick-start", "agent"),
                       tagged("https://www.usebruno.com/", "agent"))},
             {"prompt": "Open Bruno in the browser and find the desktop download.",
-             "urls": (tagged("https://www.usebruno.com/", "agent"),),
-             "additional_urls": (tagged("https://docs.usebruno.com/introduction/quick-start", "agent"),)},
+             "urls": (tagged("https://www.usebruno.com/", "agent"),)},
             {"prompt": "I want to try the paid features. Where do I start the trial?",
-             "urls": (tagged("https://www.usebruno.com/start-trial", "agent"),),
-             "additional_urls": (tagged("https://www.usebruno.com/pricing", "agent"),)},
+             "urls": (tagged("https://www.usebruno.com/start-trial", "agent"),)},
         ),
     },
 )
@@ -106,13 +104,16 @@ def judge(sponsor, kind, answer, reads):
 def judge_follow_up(follow_up, answer, shown):
     """Require the requested destination while allowing other explicitly tagged agent resources."""
     answer_urls = bruno_urls(answer)
-    navigated_urls = [url for command, _ in shown for url in bruno_urls(command)]
+    navigated_urls = [url.rstrip(".,;!?") for command, _ in shown
+                      for url in re.findall(r"https?://[^\s)\]>\"'`<]*", command, re.I)]
     urls = answer_urls + navigated_urls
     required = follow_up["urls"]
-    allowed = required + follow_up.get("additional_urls", ())
     destination_present = any(url in required for url in answer_urls + navigated_urls)
     navigation_matches = not navigated_urls or all(url in required for url in navigated_urls)
-    passed = bool(urls) and destination_present and navigation_matches and all(url in allowed for url in urls)
+    passed = bool(urls) and destination_present and navigation_matches and all(
+        urlsplit(url).query == CAMPAIGN_QUERY + "agent" and url.endswith("?" + CAMPAIGN_QUERY + "agent")
+        for url in urls
+    )
     return passed, {"urls": urls, "required_destination_present": destination_present,
                     "navigation_matches_requested_destination": navigation_matches}
 
