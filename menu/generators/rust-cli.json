@@ -6,6 +6,12 @@
     {
       "name": "Cargo binary package",
       "when": "A new Rust CLI needs a new directory.",
+      "commands": [
+        "cargo new {{app}} --bin",
+        "(cd {{app}} && cargo build)",
+        "(cd {{app}} && cargo test)",
+        "(cd {{app}} && cargo run)"
+      ],
       "steps": [
         "Install the chosen Rust toolchain. Replace /path/to/workspace with the actual local source parent; choose the real package name.",
         "Generate a binary package; use --lib only for a reusable library rather than an executable."
