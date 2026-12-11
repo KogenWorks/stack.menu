@@ -6,6 +6,12 @@
     {
       "name": "rails new PostgreSQL application",
       "when": "A new server-rendered Rails application with the normal Hotwire stack.",
+      "commands": [
+        "rails new {{app}} --database=postgresql",
+        "(cd {{app}} && bundle install && bin/rails db:prepare)",
+        "(cd {{app}} && bin/rails test)",
+        "(cd {{app}} && bin/rails server)"
+      ],
       "steps": [
         "Install/select a supported Ruby and Rails version, Bundler, PostgreSQL and the native prerequisites for the pg gem; record versions.",
         "Inspect rails new help. Generate the full application with PostgreSQL; keep Hotwire and test/security defaults unless the actual brief requires an exception.",

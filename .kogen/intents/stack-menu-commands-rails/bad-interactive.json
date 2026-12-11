@@ -1,0 +1,1 @@
+{"starting_points":[{"commands":["rails new {{app}} --database=postgresql","(cd {{app}} && bundle install && bin/rails db:prepare)","(cd {{app}} && bin/rails test)","(cd {{app}} && read answer && bin/rails server)"]}]}

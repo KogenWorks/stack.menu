@@ -1,0 +1,1 @@
+{"starting_points":[{"commands":["rails new {{app}}","(cd {{app}} && bundle install && bin/rails db:prepare)","(cd {{app}} && bin/rails test)","(cd {{app}} && bin/rails server)"]}]}

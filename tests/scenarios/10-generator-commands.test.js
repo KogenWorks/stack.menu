@@ -24,6 +24,19 @@ for (const file of fs.readdirSync(directory).filter(file => file.endsWith('.json
   });
 }
 
+test('Rails Hotwire supplies create, build, test and run commands', () => {
+  const data = readJson('menu/generators/rails-hotwire-postgresql.json');
+  const point = data.starting_points.find(startingPoint => startingPoint.name === 'rails new PostgreSQL application');
+  assert.deepEqual(point.commands, [
+    'rails new {{app}} --database=postgresql',
+    '(cd {{app}} && bundle install && bin/rails db:prepare)',
+    '(cd {{app}} && bin/rails test)',
+    '(cd {{app}} && bin/rails server)',
+  ]);
+  const api = data.starting_points.find(startingPoint => startingPoint.name === 'Rails API-only application');
+  assert.equal(Object.hasOwn(api, 'commands'), false);
+});
+
 test('Kotlin Android CLI supplies create, build, test and run commands', () => {
   const data = readJson('menu/generators/kotlin-compose-android.json');
   const point = data.starting_points.find(startingPoint => startingPoint.name === 'Official Android CLI project templates');
