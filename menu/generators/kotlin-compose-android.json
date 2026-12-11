@@ -4,21 +4,6 @@
   "evidence_status": "documentation-reviewed; commands not executed",
   "starting_points": [
     {
-      "name": "Android Studio Empty Activity template",
-      "when": "Creating a new Kotlin/Jetpack Compose Android app with Android Studio, an installed compatible SDK/JDK and a new destination.",
-      "steps": [
-        "Record application ID/namespace, minimum SDK, target devices and release ownership. Choose a source workspace outside synchronized storage.",
-        "In Android Studio use New Project from the welcome screen or File > New > New Project. Select the phone/tablet Empty Activity template for Compose.",
-        "Set the app name, package, save location and required minimum SDK; use Kotlin. Finish the wizard and allow dependency resolution/Gradle sync to complete.",
-        "Record Android Studio/template version and generated options. Inspect the generated wrapper, Gradle scripts, version catalog if supplied, manifest, activity, resources and test source sets before adding app behavior."
-      ],
-      "command_details": [],
-      "notes": [
-        "Preserve the generated compatible toolchain/dependency combination initially; verify the selected SDK and JDK. A fixed minimum SDK copied from a tutorial does not replace the product's support requirements.",
-        "For existing projects, open/import the current project and inspect its modules and variants; do not run a new-project generator over it. gradle init --type kotlin-application creates a Kotlin/JVM command-line app, not an Android/Compose application."
-      ]
-    },
-    {
       "name": "Official Android CLI project templates",
       "when": "Creating a new Compose app without IDE interaction, when the current official Android CLI is installed and its create help/template listing confirms support.",
       "steps": [
@@ -58,6 +43,21 @@
         "The current official documentation offers this CLI route; it is distinct from obsolete Android SDK android commands. Never use --force to scaffold into an existing app.",
         "Reviewed pages differ in example template spelling, so this recipe uses the documented default and requires installed help/list verification instead of guessing a template identifier.",
         "If neither the official CLI nor Android Studio project wizard is accessible, report the missing prerequisite and request a generated baseline/operator handoff. Do not silently hand-scaffold Gradle and Android configuration."
+      ]
+    },
+    {
+      "name": "Android Studio Empty Activity template",
+      "when": "Creating a new Kotlin/Jetpack Compose Android app with Android Studio, an installed compatible SDK/JDK and a new destination.",
+      "steps": [
+        "Record application ID/namespace, minimum SDK, target devices and release ownership. Choose a source workspace outside synchronized storage.",
+        "In Android Studio use New Project from the welcome screen or File > New > New Project. Select the phone/tablet Empty Activity template for Compose.",
+        "Set the app name, package, save location and required minimum SDK; use Kotlin. Finish the wizard and allow dependency resolution/Gradle sync to complete.",
+        "Record Android Studio/template version and generated options. Inspect the generated wrapper, Gradle scripts, version catalog if supplied, manifest, activity, resources and test source sets before adding app behavior."
+      ],
+      "command_details": [],
+      "notes": [
+        "Preserve the generated compatible toolchain/dependency combination initially; verify the selected SDK and JDK. A fixed minimum SDK copied from a tutorial does not replace the product's support requirements.",
+        "For existing projects, open/import the current project and inspect its modules and variants; do not run a new-project generator over it. gradle init --type kotlin-application creates a Kotlin/JVM command-line app, not an Android/Compose application."
       ]
     }
   ],
