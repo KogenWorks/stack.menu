@@ -83,6 +83,20 @@ test('Python Django supplies create, build, test and run commands', () => {
   ]);
 });
 
+test('Python FastAPI supplies create, build, test and run commands', () => {
+  const data = readJson('menu/generators/python-fastapi.json');
+  const point = data.starting_points[0];
+  assert.deepEqual([point.name, point.commands], [
+    'Official fastapi-new project scaffold',
+    [
+      'uvx fastapi-new {{app}}',
+      '(cd {{app}} && uv sync --locked)',
+      `(cd {{app}} && uv run python -c "from fastapi.testclient import TestClient; from main import app; response = TestClient(app).get('/'); assert response.status_code == 200")`,
+      '(cd {{app}} && uv run fastapi dev --host 127.0.0.1)',
+    ],
+  ]);
+});
+
 test('Kotlin Android CLI supplies create, build, test and run commands', () => {
   const data = readJson('menu/generators/kotlin-compose-android.json');
   const point = data.starting_points.find(startingPoint => startingPoint.name === 'Official Android CLI project templates');

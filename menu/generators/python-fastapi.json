@@ -6,6 +6,12 @@
     {
       "name": "Official fastapi-new project scaffold",
       "when": "A new FastAPI API where the official basic uv-configured scaffold is a suitable starting point; use the minimal assembly path below when you need a smaller/custom layout, or the full-stack template only when its additional choices fit.",
+      "commands": [
+        "uvx fastapi-new {{app}}",
+        "(cd {{app}} && uv sync --locked)",
+        "(cd {{app}} && uv run python -c \"from fastapi.testclient import TestClient; from main import app; response = TestClient(app).get('/'); assert response.status_code == 200\")",
+        "(cd {{app}} && uv run fastapi dev --host 127.0.0.1)"
+      ],
       "steps": [
         "Install uv using its official platform instructions, inspect uvx --help and the fastapi-new project README/release notes, and choose a new absent target directory. The package requires Python 3.10 or newer.",
         "Run the official scaffold in the source parent, then inspect generated files, dependencies, README, ignore rules and lockfile before adapting it. Record the resolved fastapi-new, uv and Python versions.",
