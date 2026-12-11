@@ -6,6 +6,12 @@
     {
       "name": "uv environment plus native Django project generator",
       "when": "A new Django product application; preserve the established layout and packaging workflow when extending an existing app.",
+      "commands": [
+        "uv init --no-package {{app}}",
+        "(cd {{app}} && uv add django && uv run django-admin startproject config . && uv run python manage.py check)",
+        "(cd {{app}} && uv run python manage.py test)",
+        "(cd {{app}} && uv run python manage.py runserver 127.0.0.1:8000)"
+      ],
       "steps": [
         "Install uv and inspect uv --version and uv init --help. Replace /path/to/local/source with an existing local source parent; use a new, absent target directory. Set PYTHON_VERSION to a supported Python minor compatible with the selected framework and dependencies. Record generator versions, selected flags and deliberate deviations.",
         "Run commands in the stated directories in order. Use explicit --no-package for the conventional root manage.py layout; uv default application layouts vary by version.",

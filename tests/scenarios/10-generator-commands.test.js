@@ -48,6 +48,17 @@ test('Rails Hotwire supplies create, build, test and run commands', () => {
   assert.equal(Object.hasOwn(api, 'commands'), false);
 });
 
+test('Python Django supplies create, build, test and run commands', () => {
+  const data = readJson('menu/generators/python-django.json');
+  const point = data.starting_points.find(startingPoint => startingPoint.name === 'uv environment plus native Django project generator');
+  assert.deepEqual(point.commands, [
+    'uv init --no-package {{app}}',
+    '(cd {{app}} && uv add django && uv run django-admin startproject config . && uv run python manage.py check)',
+    '(cd {{app}} && uv run python manage.py test)',
+    '(cd {{app}} && uv run python manage.py runserver 127.0.0.1:8000)',
+  ]);
+});
+
 test('Kotlin Android CLI supplies create, build, test and run commands', () => {
   const data = readJson('menu/generators/kotlin-compose-android.json');
   const point = data.starting_points.find(startingPoint => startingPoint.name === 'Official Android CLI project templates');

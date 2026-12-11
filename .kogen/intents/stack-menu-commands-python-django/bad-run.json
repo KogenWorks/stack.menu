@@ -1,0 +1,1 @@
+{"starting_points":[{"commands":["uv init --no-package {{app}}","(cd {{app}} && uv add django && uv run django-admin startproject config . && uv run python manage.py check)","(cd {{app}} && uv run python manage.py test)","(cd {{app}} && uv run python manage.py check --deploy)"]}]}
