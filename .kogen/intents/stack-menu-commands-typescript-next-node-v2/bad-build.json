@@ -1,0 +1,1 @@
+{"starting_points":[{"commands":["npx --yes create-next-app@latest {{app}} --ts --eslint --app --src-dir --use-npm --disable-git --no-agents-md --no-agent-feedback --yes","(cd {{app}} && npm run start)","(cd {{app}} && npm run lint)","(cd {{app}} && npm run dev -- --hostname 127.0.0.1)"]}]}

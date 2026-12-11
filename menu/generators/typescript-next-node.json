@@ -6,6 +6,12 @@
     {
       "name": "create-next-app",
       "when": "A new full-stack React/Next.js application; do not rerun over an existing application.",
+      "commands": [
+        "npx --yes create-next-app@latest {{app}} --ts --eslint --app --src-dir --use-npm --disable-git --no-agents-md --no-agent-feedback --yes",
+        "(cd {{app}} && npm run build)",
+        "(cd {{app}} && npm run lint)",
+        "(cd {{app}} && npm run dev -- --hostname 127.0.0.1)"
+      ],
       "steps": [
         "Select a supported Node LTS and the repository package manager. Inspect the current CLI help before generation; examples below use npm.",
         "Run the official scaffolder in the parent directory. Review its current prompts for styling, Cache Components, agent instructions and optional feedback instead of accepting saved preferences blindly; use --reset-preferences if you need to clear saved choices.",
