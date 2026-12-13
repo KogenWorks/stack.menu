@@ -1,0 +1,13 @@
+{
+  "starting_points": [
+    {
+      "commands": [
+        "mkdir {{app}} && (cd {{app}} && go mod init example.com/project && printf 'package main\\n\\nimport (\\n\\t\"log\"\\n\\t\"net/http\"\\n)\\n\\nfunc main() {\\n\\thttp.HandleFunc(\"/\", func(w http.ResponseWriter, r *http.Request) { w.Write([]byte(\"ok\")) })\\n\\tlog.Fatal(http.ListenAndServe(\"127.0.0.1:8080\", nil))\\n}\\n' > main.go)"
+      ],
+      "run_ready": {
+        "url": "http://127.0.0.1:8081/",
+        "body": "ok"
+      }
+    }
+  ]
+}

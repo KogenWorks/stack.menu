@@ -12,6 +12,7 @@
         "(cd {{app}} && go test ./...)",
         "(cd {{app}} && go run .)"
       ],
+      "run_ready": {"url":"http://127.0.0.1:8080/","body":"ok"},
       "steps": [
         "Install the project-selected Go toolchain; choose an empty local source directory outside synced storage.",
         "Replace /path/to/workspace and example.com/project with the real local path and module import path; create project once, then enter it.",

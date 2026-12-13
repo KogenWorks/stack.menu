@@ -1,0 +1,45 @@
+# Declare Go service run readiness
+
+Slug: go-service-declare-generator-readiness
+Model: not applicable — this adds a static data field and its documentation; there is no evolving state.
+Acceptance:
+- .kogen/intents/go-service-declare-generator-readiness/acceptance.feature
+- features/steps/go-service-declare-generator-readiness__steps.js
+- features/steps/go-service-declare-generator-readiness__driver/check.cjs
+
+A caller that runs the fourth Go service generator command (`go run .`) waits until interrupted, because the generated server never exits. This change lets the generator record declare how to recognise that the service is ready, so a supporting generator can stop it.
+
+In `menu/generators/go-service.json`, `starting_points[0]` gets the sibling field `run_ready` with exactly `{"url":"http://127.0.0.1:8080/","body":"ok"}`. It describes the existing generated HTTP handler: the generated `main.go` listens on `127.0.0.1:8080` and answers every path, including `/`, with the body `ok`. All four command strings of that starting point, their order and every other piece of metadata in the profile stay byte for byte as they are. `go-cli`, every other starting point and every other profile stay unmarked.
+
+`menu/generators/README.md` describes `run_ready` as optional evidence that the running service is ready for a supporting generator to stop it: a direct HTTP 200 and the exact response body must match. The text must mention `run_ready`, optional, supporting generator, HTTP 200, exact response body, and state that the contract does not imply support in a published Kogen version.
+
+A new offline regression checks the declaration against the actual generated address and response, the existing commands and the unmarked Go CLI control, and checks that the generator JSON delivered by the existing site build (`dist/generators/go-service.json` and the go-service entry of `dist/generators.json`) carries the declaration intact. Existing checks and evidence labels are kept. No external service is used and nothing is deployed. Every new Cucumber step registers with its own `{timeout: -1}`; no child process gets a deadline and no shared default timeout changes. No comments, fallbacks or options are added.
+
+## Decisions
+- `run_ready` is a sibling field of `commands` on `starting_points[0]` of `menu/generators/go-service.json`, with exactly the keys `url` and `body` and the values `http://127.0.0.1:8080/` and `ok`; no other starting point or profile, including `go-cli`, carries it. (decision: D1, round 1) (constraint: Do not mark go-cli, another starting point or a different profile) (evidence: menu/generators/go-service.json; menu/generators/go-cli.json) (source: request)
+- The four command strings, their order and all other metadata of the Go service profile are unchanged byte for byte; no `evidence_status`, `reviewed_on` or rendered guide text changes. (decision: D2, round 1) (constraint: Preserve all four command strings byte for byte, their order and other metadata) (evidence: menu/generators/go-service.json; scripts/generator_content.py; tests/scenarios/10-generator-commands.test.js) (source: request)
+- `run_ready` is ready only when a direct HTTP 200 from the declared URL carries a response body exactly equal to the declared body; the README states this guarantee and that it implies no support in a published Kogen version. (decision: D3, round 1) (constraint: A direct HTTP 200 and exact response body must match) (constraint: The contract does not imply support in a published Kogen version) (evidence: menu/generators/README.md) (source: request)
+- The regression is a new Cucumber step file; the generated service is checked by running the real create command in a temporary directory, building the generated `main.go` with only its listen port replaced by a free loopback port, and fetching the declared URL path from it; the address itself is checked against the generated source's `ListenAndServe` argument. A fixed port 8080 is never bound by the test. (decision: D4, round 1) (constraint: Offline; no external service or deployment) (evidence: menu/generators/go-service.json; features/steps/stack-menu-commands-go-service__steps.js) (assumption: A Go toolchain is available where acceptance runs; one scratch run here used Go 1.27.2 with GOTOOLCHAIN=local, exit 0 and the generated server answered HTTP 200 with ok.) (source: request)
+- The built-site check reuses the project's own build script in a disposable copy (as the recommendation-emphasis steps already do) and compares `dist/generators/go-service.json` with the source file and the go-service profile of `dist/generators.json`; the build copies the source file unchanged, so no build-script change is required. (decision: D5, round 1) (constraint: Check the generator JSON delivered by the existing site build) (evidence: scripts/build-menu.py; tests/scenarios/8-representations.test.js; features/steps/stack-menu-recommendation-emphasis__steps.js) (source: request)
+- Each new step registers with `{timeout: -1}`, child processes get no deadline, and the driver ends its readiness polling only when the server answers or exits. (decision: D6, round 1) (constraint: Register each new Cucumber step and hook with its own {timeout: -1}; no child deadlines or shared default changes) (evidence: features/steps/stack-menu-commands-go-service__steps.js) (source: request)
+
+## Source comparison
+- Addressed: `run_ready` with exactly `{"url":"http://127.0.0.1:8080/","body":"ok"}` on `starting_points[0]` of `menu/generators/go-service.json`, against the actual generated address and response (scenarios "Go service declares run_ready" and "Declaration matches the generated service").
+- Addressed: four command strings, order and other metadata preserved; go-cli, other starting points and other profiles unmarked (scenarios "Existing Go service commands and metadata are preserved" and "Only the first Go service starting point is marked").
+- Addressed: README description of `run_ready` (scenario "The README describes run_ready").
+- Addressed: delivered site-build JSON carries the declaration (scenario "The site build delivers the declaration").
+- Omitted intentionally: any reader of `run_ready` in Setup or Kogen, any change to the generated service, to evidence labels, to other profiles or to existing checks.
+
+## Tests
+- Go service first starting point declares run_ready exactly: read `menu/generators/go-service.json` (integration)
+- The declared URL and body match the generated service's address and response: build and run the generated service and fetch the declared URL (integration)
+- The four commands and the rest of the profile are unchanged: compare the commands and a digest of the profile without run_ready (regression)
+- Only go-service starting_points[0] declares run_ready and go-cli has none: scan every generator JSON (regression)
+- The README describes run_ready as optional evidence without implying published support: inspect `menu/generators/README.md` (integration)
+- The site build delivers the declaration intact: run the project build in a disposable copy and read the delivered JSON (integration)
+- Existing generator checks and the configured project checks keep passing: the existing generator command tests and `.kogen/project.yaml` checks (existing)
+
+## Feasibility
+- The generated service answers HTTP 200 with ok at its declared address; the driver was run on a good fixture, a wrong-body fixture and a wrong-port fixture in a scratch directory. (probe 1: exit 0 for good, exit 1 for wrong body and wrong port, about 0.5 s each)
+- evidence: {"id":"body","kind":"observer","inputs":[".kogen/intents/go-service-declare-generator-readiness/good.json",".kogen/intents/go-service-declare-generator-readiness/bad-body.json"],"observers":["features/steps/go-service-declare-generator-readiness__driver/check.cjs"],"checks":[{"name":"good","command":"node features/steps/go-service-declare-generator-readiness__driver/check.cjs .kogen/intents/go-service-declare-generator-readiness/good.json","exit":0,"output":"run_ready matches the generated service\n"},{"name":"bad","command":"node features/steps/go-service-declare-generator-readiness__driver/check.cjs .kogen/intents/go-service-declare-generator-readiness/bad-body.json","exit":1,"output":"response body \"ok\" is not the declared body \"OK\"\n"}]}
+- evidence: {"id":"address","kind":"observer","inputs":[".kogen/intents/go-service-declare-generator-readiness/good.json",".kogen/intents/go-service-declare-generator-readiness/bad-port.json"],"observers":["features/steps/go-service-declare-generator-readiness__driver/check.cjs"],"checks":[{"name":"good","command":"node features/steps/go-service-declare-generator-readiness__driver/check.cjs .kogen/intents/go-service-declare-generator-readiness/good.json","exit":0,"output":"run_ready matches the generated service\n"},{"name":"bad","command":"node features/steps/go-service-declare-generator-readiness__driver/check.cjs .kogen/intents/go-service-declare-generator-readiness/bad-port.json","exit":1,"output":"generated service does not listen on 127.0.0.1:8081\n"}]}
