@@ -79,7 +79,7 @@ test('Python Django supplies create, build, test and run commands', () => {
     'uv init --no-package {{app}}',
     '(cd {{app}} && uv add django && uv run django-admin startproject config . && uv run python manage.py check)',
     '(cd {{app}} && uv run python manage.py test)',
-    '(cd {{app}} && uv run python manage.py runserver 127.0.0.1:8000)',
+    `(cd {{app}} && uv run python -c "import threading, urllib.request as u; from wsgiref.simple_server import make_server; from config.wsgi import application; s = make_server('127.0.0.1', 0, application); t = threading.Thread(target=s.handle_request, daemon=True); t.start(); r = u.urlopen('http://127.0.0.1:%d/' % s.server_port); b = r.read(); t.join(); s.server_close(); assert r.status == 200 and b")`,
   ]);
 });
 
