@@ -12,6 +12,7 @@
         "(cd {{app}} && uv run python -c \"from fastapi.testclient import TestClient; from main import app; response = TestClient(app).get('/'); assert response.status_code == 200\")",
         "(cd {{app}} && uv run fastapi dev --host 127.0.0.1)"
       ],
+      "run_ready": {"url":"http://127.0.0.1:8000/","body":"{\"message\":\"Hello World\"}"},
       "steps": [
         "Install uv using its official platform instructions, inspect uvx --help and the fastapi-new project README/release notes, and choose a new absent target directory. The package requires Python 3.10 or newer.",
         "Run the official scaffold in the source parent, then inspect generated files, dependencies, README, ignore rules and lockfile before adapting it. Record the resolved fastapi-new, uv and Python versions.",
