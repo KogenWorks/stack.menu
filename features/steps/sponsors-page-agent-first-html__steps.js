@@ -193,7 +193,7 @@ Then(P + 'the visitor protections explanation is in the same section as the offe
 
 // ---- Scenario 4
 // The published sponsors inquiry mailbox, as the page has published it since "Publish the sponsorship page".
-// content/contact.json lists tools@optimum.ba for tool suggestions and documentation corrections, which is a
+// content/contact.json lists almir@optimum.ba for tool suggestions and documentation corrections, which is a
 // different purpose, so it is the wrong recipient for sponsorship inquiries.
 const INQUIRY_MAILBOX = 'almir@optimum.ba';
 const INQUIRY_SUBJECT = 'Stack Menu sponsorship';
