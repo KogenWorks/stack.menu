@@ -1,0 +1,81 @@
+{
+  "correct": {
+    "files": {
+      "menu/generators/elixir-phoenix-liveview.json": {
+        "patch": "--- a/menu/generators/elixir-phoenix-liveview.json\n+++ b/menu/generators/elixir-phoenix-liveview.json\n@@ -46,7 +46,7 @@\n           \"purpose\": \"Confirm installed options and defaults\"\n         },\n         {\n-          \"run\": \"mix phx.new my_app --database postgres\",\n+          \"run\": \"mix phx.new my_app --database postgres --install\",\n           \"cwd\": \"parent directory of the new my_app directory\",\n           \"purpose\": \"Generate the Phoenix application, including LiveView and asset defaults\"\n         },\n@@ -79,7 +79,7 @@\n       ],\n       \"command_details\": [\n         {\n-          \"run\": \"mix phx.new my_app --database postgres --no-html --no-assets\",\n+          \"run\": \"mix phx.new my_app --no-html --no-assets --install\",\n           \"cwd\": \"parent directory of the new my_app directory\",\n           \"purpose\": \"Generate an API skeleton without HTML views or asset build tools\"\n         }\n@@ -88,6 +88,12 @@\n         \"--no-html disables the generated LiveView setup; this is an alternative to the browser starting point.\",\n         \"--no-ecto changes what resource generators can provide. Use it only when the application truly does not need Ecto; inspect --no-context handling for later generators.\",\n         \"Browser authentication scaffolding is not an API-token or external identity implementation. Choose API authentication explicitly.\"\n+      ],\n+      \"commands\": [\n+        \"mix archive.install hex phx_new --force\",\n+        \"mix phx.new {{app}} --no-html --no-assets --install\",\n+        \"cd {{app}}\",\n+        \"mix deps.get\"\n       ]\n     },\n     {\n@@ -105,19 +111,19 @@\n           \"purpose\": \"Inspect installed Mix generator options\"\n         },\n         {\n-          \"run\": \"mix new my_library\",\n-          \"cwd\": \"parent directory of the new my_library directory\",\n-          \"purpose\": \"Generate a plain Elixir project without an application callback/supervisor\"\n-        },\n-        {\n-          \"run\": \"mix new my_service --sup\",\n-          \"cwd\": \"parent directory of the new my_service directory\",\n-          \"purpose\": \"Alternative: generate an OTP application callback and supervision tree\"\n+          \"run\": \"mix new my_app\",\n+          \"cwd\": \"parent directory of the new my_app directory\",\n+          \"purpose\": \"Generate a plain Elixir project; pass --sup when the application owns long-lived processes\"\n         }\n       ],\n       \"notes\": [\n         \"--sup is conditional, not a universal Elixir requirement. Do not hand-write mix.exs, formatter, test helper or supervision boilerplate when Mix supplies the appropriate base.\",\n         \"Use --umbrella only for a justified multi-application boundary; do not introduce it as a default.\"\n+      ],\n+      \"commands\": [\n+        \"mix new {{app}}\",\n+        \"cd {{app}}\",\n+        \"mix deps.get\"\n       ]\n     }\n   ],\n"
+      }
+    }
+  },
+  "wrong": [
+    {
+      "name": "json-api-fixes-database",
+      "scenario": "The JSON API starting point publishes commands",
+      "step": "And starting-points-publish-commands: the \"Phoenix JSON API application\" commands create a Phoenix app without HTML and without assets and name no database",
+      "files": {
+        "menu/generators/elixir-phoenix-liveview.json": {
+          "patch": "--- a/menu/generators/elixir-phoenix-liveview.json\n+++ b/menu/generators/elixir-phoenix-liveview.json\n@@ -79,7 +79,7 @@\n       ],\n       \"command_details\": [\n         {\n-          \"run\": \"mix phx.new my_app --no-html --no-assets --install\",\n+          \"run\": \"mix phx.new my_app --database postgres --no-html --no-assets --install\",\n           \"cwd\": \"parent directory of the new my_app directory\",\n           \"purpose\": \"Generate an API skeleton without HTML views or asset build tools\"\n         }\n@@ -91,7 +91,7 @@\n       ],\n       \"commands\": [\n         \"mix archive.install hex phx_new --force\",\n-        \"mix phx.new {{app}} --no-html --no-assets --install\",\n+        \"mix phx.new {{app}} --database postgres --no-html --no-assets --install\",\n         \"cd {{app}}\",\n         \"mix deps.get\"\n       ]\n"
+        }
+      }
+    },
+    {
+      "name": "json-api-missing-no-assets",
+      "scenario": "The JSON API starting point publishes commands",
+      "step": "And starting-points-publish-commands: the \"Phoenix JSON API application\" commands create a Phoenix app without HTML and without assets and name no database",
+      "files": {
+        "menu/generators/elixir-phoenix-liveview.json": {
+          "patch": "--- a/menu/generators/elixir-phoenix-liveview.json\n+++ b/menu/generators/elixir-phoenix-liveview.json\n@@ -79,7 +79,7 @@\n       ],\n       \"command_details\": [\n         {\n-          \"run\": \"mix phx.new my_app --no-html --no-assets --install\",\n+          \"run\": \"mix phx.new my_app --no-html --install\",\n           \"cwd\": \"parent directory of the new my_app directory\",\n           \"purpose\": \"Generate an API skeleton without HTML views or asset build tools\"\n         }\n@@ -91,7 +91,7 @@\n       ],\n       \"commands\": [\n         \"mix archive.install hex phx_new --force\",\n-        \"mix phx.new {{app}} --no-html --no-assets --install\",\n+        \"mix phx.new {{app}} --no-html --install\",\n         \"cd {{app}}\",\n         \"mix deps.get\"\n       ]\n"
+        }
+      }
+    },
+    {
+      "name": "plain-mix-empty-commands",
+      "scenario": "The plain Mix starting point publishes commands",
+      "step": "Then starting-points-publish-commands: the built generator file \"elixir-phoenix-liveview\" has a starting point \"Plain Mix library or supervised OTP service\" with a non-empty commands list using \"{{app}}\"",
+      "files": {
+        "menu/generators/elixir-phoenix-liveview.json": {
+          "patch": "--- a/menu/generators/elixir-phoenix-liveview.json\n+++ b/menu/generators/elixir-phoenix-liveview.json\n@@ -120,11 +120,7 @@\n         \"--sup is conditional, not a universal Elixir requirement. Do not hand-write mix.exs, formatter, test helper or supervision boilerplate when Mix supplies the appropriate base.\",\n         \"Use --umbrella only for a justified multi-application boundary; do not introduce it as a default.\"\n       ],\n-      \"commands\": [\n-        \"mix new {{app}}\",\n-        \"cd {{app}}\",\n-        \"mix deps.get\"\n-      ]\n+      \"commands\": []\n     }\n   ],\n   \"follow_up_generators\": [\n"
+        }
+      }
+    },
+    {
+      "name": "details-disagree-with-commands",
+      "scenario": "Details and commands agree",
+      "step": "Then starting-points-publish-commands: every starting point in the built generator file \"elixir-phoenix-liveview\" has app-creation commands in command_details matching commands apart from the app name placeholder",
+      "files": {
+        "menu/generators/elixir-phoenix-liveview.json": {
+          "patch": "--- a/menu/generators/elixir-phoenix-liveview.json\n+++ b/menu/generators/elixir-phoenix-liveview.json\n@@ -46,7 +46,7 @@\n           \"purpose\": \"Confirm installed options and defaults\"\n         },\n         {\n-          \"run\": \"mix phx.new my_app --database postgres --install\",\n+          \"run\": \"mix phx.new my_app --database postgres\",\n           \"cwd\": \"parent directory of the new my_app directory\",\n           \"purpose\": \"Generate the Phoenix application, including LiveView and asset defaults\"\n         },\n"
+        }
+      }
+    },
+    {
+      "name": "details-fix-database-for-json-api",
+      "scenario": "Details and commands agree",
+      "step": "And starting-points-publish-commands: neither \"Phoenix JSON API application\" nor \"Plain Mix library or supervised OTP service\" fixes a database in commands or command_details",
+      "files": {
+        "menu/generators/elixir-phoenix-liveview.json": {
+          "patch": "--- a/menu/generators/elixir-phoenix-liveview.json\n+++ b/menu/generators/elixir-phoenix-liveview.json\n@@ -79,7 +79,7 @@\n       ],\n       \"command_details\": [\n         {\n-          \"run\": \"mix phx.new my_app --no-html --no-assets --install\",\n+          \"run\": \"mix phx.new my_app --database postgres --no-html --no-assets --install\",\n           \"cwd\": \"parent directory of the new my_app directory\",\n           \"purpose\": \"Generate an API skeleton without HTML views or asset build tools\"\n         }\n@@ -91,7 +91,7 @@\n       ],\n       \"commands\": [\n         \"mix archive.install hex phx_new --force\",\n-        \"mix phx.new {{app}} --no-html --no-assets --install\",\n+        \"mix phx.new {{app}} --database postgres --no-html --no-assets --install\",\n         \"cd {{app}}\",\n         \"mix deps.get\"\n       ]\n"
+        }
+      }
+    },
+    {
+      "name": "first-starting-point-changed",
+      "scenario": "The first starting point is unchanged",
+      "step": "Then starting-points-publish-commands: the built generator file \"elixir-phoenix-liveview\" starting point \"Phoenix browser application with LiveView and PostgreSQL\" has exactly these commands in order:",
+      "files": {
+        "menu/generators/elixir-phoenix-liveview.json": {
+          "patch": "--- a/menu/generators/elixir-phoenix-liveview.json\n+++ b/menu/generators/elixir-phoenix-liveview.json\n@@ -46,7 +46,7 @@\n           \"purpose\": \"Confirm installed options and defaults\"\n         },\n         {\n-          \"run\": \"mix phx.new my_app --database postgres --install\",\n+          \"run\": \"mix phx.new my_app --install\",\n           \"cwd\": \"parent directory of the new my_app directory\",\n           \"purpose\": \"Generate the Phoenix application, including LiveView and asset defaults\"\n         },\n@@ -63,7 +63,7 @@\n       ],\n       \"commands\": [\n         \"mix archive.install hex phx_new --force\",\n-        \"mix phx.new {{app}} --database postgres --install\",\n+        \"mix phx.new {{app}} --install\",\n         \"cd {{app}}\",\n         \"yes y | mix phx.gen.auth Accounts User users\",\n         \"mix deps.get\"\n"
+        }
+      }
+    },
+    {
+      "name": "invalid-placeholder-fails-repo-checks",
+      "scenario": "The repo's own checks still pass",
+      "step": "Then starting-points-publish-commands: the generator validation tests pass on the built site",
+      "files": {
+        "menu/generators/elixir-phoenix-liveview.json": {
+          "patch": "--- a/menu/generators/elixir-phoenix-liveview.json\n+++ b/menu/generators/elixir-phoenix-liveview.json\n@@ -121,7 +121,7 @@\n         \"Use --umbrella only for a justified multi-application boundary; do not introduce it as a default.\"\n       ],\n       \"commands\": [\n-        \"mix new {{app}}\",\n+        \"mix new {{name}}\",\n         \"cd {{app}}\",\n         \"mix deps.get\"\n       ]\n"
+        }
+      }
+    }
+  ]
+}

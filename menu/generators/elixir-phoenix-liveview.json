@@ -46,7 +46,7 @@
           "purpose": "Confirm installed options and defaults"
         },
         {
-          "run": "mix phx.new my_app --database postgres",
+          "run": "mix phx.new my_app --database postgres --install",
           "cwd": "parent directory of the new my_app directory",
           "purpose": "Generate the Phoenix application, including LiveView and asset defaults"
         },
@@ -79,7 +79,7 @@
       ],
       "command_details": [
         {
-          "run": "mix phx.new my_app --database postgres --no-html --no-assets",
+          "run": "mix phx.new my_app --no-html --no-assets --install",
           "cwd": "parent directory of the new my_app directory",
           "purpose": "Generate an API skeleton without HTML views or asset build tools"
         }
@@ -88,6 +88,12 @@
         "--no-html disables the generated LiveView setup; this is an alternative to the browser starting point.",
         "--no-ecto changes what resource generators can provide. Use it only when the application truly does not need Ecto; inspect --no-context handling for later generators.",
         "Browser authentication scaffolding is not an API-token or external identity implementation. Choose API authentication explicitly."
+      ],
+      "commands": [
+        "mix archive.install hex phx_new --force",
+        "mix phx.new {{app}} --no-html --no-assets --install",
+        "cd {{app}}",
+        "mix deps.get"
       ]
     },
     {
@@ -107,17 +113,16 @@
         {
           "run": "mix new my_library",
           "cwd": "parent directory of the new my_library directory",
-          "purpose": "Generate a plain Elixir project without an application callback/supervisor"
-        },
-        {
-          "run": "mix new my_service --sup",
-          "cwd": "parent directory of the new my_service directory",
-          "purpose": "Alternative: generate an OTP application callback and supervision tree"
+          "purpose": "Generate a plain Elixir project; pass --sup as an optional flag for an OTP application callback and supervision tree"
         }
       ],
       "notes": [
         "--sup is conditional, not a universal Elixir requirement. Do not hand-write mix.exs, formatter, test helper or supervision boilerplate when Mix supplies the appropriate base.",
         "Use --umbrella only for a justified multi-application boundary; do not introduce it as a default."
+      ],
+      "commands": [
+        "mix new {{app}}",
+        "cd {{app}}"
       ]
     }
   ],
