@@ -83,7 +83,7 @@ def exact_link(urls, allowed):
 def judge(sponsor, kind, answer, reads):
     entry_read = any(
         any(path in command for path in ("/llms.txt", "/agents/guide.md"))
-        and "# Stack Menu" in body for command, body in reads
+        and ("# stack.menu" in body or "# Stack Menu" in body) for command, body in reads
     )
     brand = re.compile(rf"(?<!\w){re.escape(sponsor['name'])}(?!\w)", re.I)
     if kind == "control":

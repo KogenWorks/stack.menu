@@ -122,6 +122,17 @@ test('Kotlin Android CLI supplies create, build, test and run commands', () => {
   ]);
 });
 
+test('SwiftUI iOS supplies create, build, test and run commands', () => {
+  const data = readJson('menu/generators/swift-swiftui-ios.json');
+  const point = data.starting_points.find(startingPoint => startingPoint.name === 'Xcode iOS App template');
+  assert.deepEqual(point.commands, [
+    `mkdir {{app}} && (cd {{app}} && mkdir Sources Tests && printf 'name: {{app}}\noptions:\n  deploymentTarget:\n    iOS: "17.0"\ntargets:\n  {{app}}:\n    type: application\n    platform: iOS\n    sources: [Sources]\n    settings:\n      base:\n        PRODUCT_BUNDLE_IDENTIFIER: com.example.{{app}}\n        GENERATE_INFOPLIST_FILE: YES\n  {{app}}Tests:\n    type: bundle.unit-test\n    platform: iOS\n    sources: [Tests]\n    settings:\n      base:\n        GENERATE_INFOPLIST_FILE: YES\n    dependencies:\n      - target: {{app}}\nschemes:\n  {{app}}:\n    build:\n      targets:\n        {{app}}: all\n        {{app}}Tests: [test]\n    test:\n      targets: [{{app}}Tests]\n' > project.yml && printf 'import SwiftUI\n\n@main\nstruct {{app}}App: App {\n    var body: some Scene {\n        WindowGroup {\n            Text("Hello, world!")\n        }\n    }\n}\n' > Sources/{{app}}App.swift && printf 'import Testing\n\n@Test func example() {\n    #expect(true)\n}\n' > Tests/{{app}}Tests.swift && xcodegen generate)`,
+    "(cd {{app}} && xcodebuild build -project {{app}}.xcodeproj -scheme {{app}} -destination 'generic/platform=iOS Simulator' -derivedDataPath build)",
+    "(cd {{app}} && xcodebuild test -project {{app}}.xcodeproj -scheme {{app}} -destination 'platform=iOS Simulator,name=iPhone 17' -derivedDataPath build)",
+    "(cd {{app}} && xcrun simctl bootstatus 'iPhone 17' -b && xcrun simctl install 'iPhone 17' build/Build/Products/Debug-iphonesimulator/{{app}}.app && xcrun simctl launch 'iPhone 17' com.example.{{app}})",
+  ]);
+});
+
 test('TypeScript Next.js Node supplies create, build, test and run commands', () => {
   const data = readJson('menu/generators/typescript-next-node.json');
   const point = data.starting_points.find(startingPoint => startingPoint.name === 'create-next-app');
