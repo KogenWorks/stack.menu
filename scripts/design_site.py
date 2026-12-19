@@ -1,4 +1,4 @@
-"""Oghogho's presentation over Stack Menu's maintained content records."""
+"""Oghogho's presentation over stack.menu's maintained content records."""
 import hashlib,html,json,re
 
 # Artwork selection is visual identity; profile facts remain in menu/.
@@ -32,15 +32,15 @@ def prepare(root,out,pages,records,write,shell):
             body=body.replace('</main>','<section class="prose-page agent-reference"><details><summary>Read the full agent instructions</summary>'+original+'</details></section></main>')
         body=body.replace('{{PROFILE_COUNT}}',str(len(records)))
         props=shell(title,body,page=name)
-        props['description']=('Stack guides for you and your coding agent. Choose the right stack, build with it or plan a rewrite.' if name=='home' else 'Give your agent direct access to Stack Menu: task-based recommendations, complete Markdown and JSON guides, generators and rewrite contracts.')
+        props['description']=('Stack guides for you and your coding agent. Choose the right stack, build with it or plan a rewrite.' if name=='home' else 'Give your agent direct access to stack.menu: task-based recommendations, complete Markdown and JSON guides, generators and rewrite contracts.')
         props['styles']=['/'+home_stylesheet if name=='home' else '/design/'+name+'.css']
         props['scripts']=['/design/'+name+'.js']
         write(route,props)
     bruno=shell('Bruno sponsor profile',(root/'src/design/sponsor-bruno.html').read_text(),page='sponsor')
-    bruno['description']='Bruno is a Stack Menu sponsor. See how its API client works with requests stored in Git.'
+    bruno['description']='Bruno is a stack.menu sponsor. See how its API client works with requests stored in Git.'
     write('sponsors/bruno/index.html',bruno)
-    sponsors=shell('Sponsor Stack Menu',(root/'src/design/sponsors.html').read_text(),page='sponsor')
-    sponsors['description']='What sponsorship includes and how Stack Menu keeps recommendations independent.'
+    sponsors=shell('Sponsor stack.menu',(root/'src/design/sponsors.html').read_text(),page='sponsor')
+    sponsors['description']='What sponsorship includes and how stack.menu keeps recommendations independent.'
     write('sponsors/index.html',sponsors)
     from design_interactive import prepare as interactive
     interactive(root,out,pages,records,write,shell)

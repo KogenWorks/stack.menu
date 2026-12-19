@@ -1,4 +1,4 @@
-"""Accessible guide presentation adapted from Oghogho's Stack Menu design.
+"""Accessible guide presentation adapted from Oghogho's stack.menu design.
 
 The maintained records remain the content owner; enhancement only builds a
 portable brief from choices made in the browser. Every recommendation, generator
@@ -63,7 +63,7 @@ def prepare(root, out, pages, records, write, shell):
         agent = section('agent-guide', 'Give this guide to your agent',
             '<div class="agent-card"><p>Paste the guide address into your agent chat, together with what you want to build.</p>'
             '<div class="link-field"><a href="' + md_url + '"><code>' + escape(guide_url) + '</code></a></div>'
-            '<p><a href="/agents/">How to use Stack Menu with your agent →</a></p></div>')
+            '<p><a href="/agents/">How to use stack.menu with your agent →</a></p></div>')
         fit = section('when-to-use', 'When to use ' + record['title'],
             '<div class="fit-grid"><div class="g-card fit-card"><h3>Choose it when</h3>' + items(record['choose_when']) + '</div>'
             '<div class="g-card fit-card"><h3>Consider another path when</h3>' + items(record['avoid_when']) + '</div></div>'
