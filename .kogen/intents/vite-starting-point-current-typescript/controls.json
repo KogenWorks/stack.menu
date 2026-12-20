@@ -1,0 +1,54 @@
+{
+  "correct": {
+    "files": {
+      "menu/generators/typescript-react-vite-browser.json": {
+        "patch": "--- a/menu/generators/typescript-react-vite-browser.json\n+++ b/menu/generators/typescript-react-vite-browser.json\n@@ -1,13 +1,13 @@\n {\n   \"profile_id\": \"typescript-react-vite-browser\",\n-  \"reviewed_on\": \"2026-10-18\",\n-  \"evidence_status\": \"documentation-reviewed; commands not executed\",\n+  \"reviewed_on\": \"2026-12-20\",\n+  \"evidence_status\": \"executed 2026-12-20 on macOS with Node 26.15.1 and Node 24.21.0; scaffolded, installed typescript 7.1.2, built and linted with exit 0\",\n   \"starting_points\": [\n     {\n       \"name\": \"create-vite React TypeScript template\",\n       \"when\": \"A new browser React application backed by an existing or separately owned API.\",\n       \"commands\": [\n         \"npm create vite@latest {{app}} -- --template react-ts --no-interactive --no-immediate\",\n-        \"(cd {{app}} && npm install && npm run build)\",\n+        \"(cd {{app}} && npm install && npm install --save-dev typescript@latest && npm run build)\",\n         \"(cd {{app}} && npm run lint)\",\n         \"(cd {{app}} && node --input-type=module -e \\\"import { createServer } from 'vite'; const s = await createServer({ server: { host: '127.0.0.1', port: 0 } }); try { await s.listen(); const r = await fetch('http://127.0.0.1:' + s.httpServer.address().port + '/', { redirect: 'manual' }); const b = await r.text(); if (r.status !== 200 || !b.includes('id=\\\\\\\"root\\\\\\\"')) throw new Error('unexpected response ' + r.status); } finally { await s.close(); }\\\")\"\n       ],\n"
+      },
+      "tests/scenarios/10-generator-commands.test.js": {
+        "patch": "--- a/tests/scenarios/10-generator-commands.test.js\n+++ b/tests/scenarios/10-generator-commands.test.js\n@@ -149,7 +149,7 @@ test('TypeScript React Vite supplies create, build, test and run commands', () => {\n   const point = data.starting_points.find(startingPoint => startingPoint.name === 'create-vite React TypeScript template');\n   assert.deepEqual(point.commands, [\n     'npm create vite@latest {{app}} -- --template react-ts --no-interactive --no-immediate',\n-    '(cd {{app}} && npm install && npm run build)',\n+    '(cd {{app}} && npm install && npm install --save-dev typescript@latest && npm run build)',\n     '(cd {{app}} && npm run lint)',\n     `(cd {{app}} && node --input-type=module -e \"import { createServer } from 'vite'; const s = await createServer({ server: { host: '127.0.0.1', port: 0 } }); try { await s.listen(); const r = await fetch('http://127.0.0.1:' + s.httpServer.address().port + '/', { redirect: 'manual' }); const b = await r.text(); if (r.status !== 200 || !b.includes('id=\\\\\"root\\\\\"')) throw new Error('unexpected response ' + r.status); } finally { await s.close(); }\")`,\n   ]);\n"
+      }
+    }
+  },
+  "wrong": [
+    {
+      "name": "omit typescript@latest from build command",
+      "scenario": "The app takes the current TypeScript before its first build",
+      "step": "Then vite-starting-point-current-typescript: the published \"typescript-react-vite-browser\" starting point \"create-vite React TypeScript template\" second command is \"(cd {{app}} && npm install && npm install --save-dev typescript@latest && npm run build)\"",
+      "files": {
+        "menu/generators/typescript-react-vite-browser.json": {
+          "patch": "--- a/menu/generators/typescript-react-vite-browser.json\n+++ b/menu/generators/typescript-react-vite-browser.json\n@@ -8,7 +8,7 @@\n       \"when\": \"A new browser React application backed by an existing or separately owned API.\",\n       \"commands\": [\n         \"npm create vite@latest {{app}} -- --template react-ts --no-interactive --no-immediate\",\n-        \"(cd {{app}} && npm install && npm install --save-dev typescript@latest && npm run build)\",\n+        \"(cd {{app}} && npm install && npm run build)\",\n         \"(cd {{app}} && npm run lint)\",\n         \"(cd {{app}} && node --input-type=module -e \\\"import { createServer } from 'vite'; const s = await createServer({ server: { host: '127.0.0.1', port: 0 } }); try { await s.listen(); const r = await fetch('http://127.0.0.1:' + s.httpServer.address().port + '/', { redirect: 'manual' }); const b = await r.text(); if (r.status !== 200 || !b.includes('id=\\\\\\\"root\\\\\\\"')) throw new Error('unexpected response ' + r.status); } finally { await s.close(); }\\\")\"\n       ],\n"
+        }
+      }
+    },
+    {
+      "name": "install typescript@latest after npm run build instead of before",
+      "scenario": "The app takes the current TypeScript before its first build",
+      "step": "Then vite-starting-point-current-typescript: the published \"typescript-react-vite-browser\" starting point \"create-vite React TypeScript template\" second command is \"(cd {{app}} && npm install && npm install --save-dev typescript@latest && npm run build)\"",
+      "files": {
+        "menu/generators/typescript-react-vite-browser.json": {
+          "patch": "--- a/menu/generators/typescript-react-vite-browser.json\n+++ b/menu/generators/typescript-react-vite-browser.json\n@@ -8,7 +8,7 @@\n       \"when\": \"A new browser React application backed by an existing or separately owned API.\",\n       \"commands\": [\n         \"npm create vite@latest {{app}} -- --template react-ts --no-interactive --no-immediate\",\n-        \"(cd {{app}} && npm install && npm install --save-dev typescript@latest && npm run build)\",\n+        \"(cd {{app}} && npm install && npm run build && npm install --save-dev typescript@latest)\",\n         \"(cd {{app}} && npm run lint)\",\n         \"(cd {{app}} && node --input-type=module -e \\\"import { createServer } from 'vite'; const s = await createServer({ server: { host: '127.0.0.1', port: 0 } }); try { await s.listen(); const r = await fetch('http://127.0.0.1:' + s.httpServer.address().port + '/', { redirect: 'manual' }); const b = await r.text(); if (r.status !== 200 || !b.includes('id=\\\\\\\"root\\\\\\\"')) throw new Error('unexpected response ' + r.status); } finally { await s.close(); }\\\")\"\n       ],\n"
+        }
+      }
+    },
+    {
+      "name": "keep old reviewed_on date",
+      "scenario": "The profile says it was run",
+      "step": "Then vite-starting-point-current-typescript: the published \"typescript-react-vite-browser\" profile has reviewed_on \"2026-12-20\" and evidence_status containing \"executed 2026-12-20\"",
+      "files": {
+        "menu/generators/typescript-react-vite-browser.json": {
+          "patch": "--- a/menu/generators/typescript-react-vite-browser.json\n+++ b/menu/generators/typescript-react-vite-browser.json\n@@ -1,6 +1,6 @@\n {\n   \"profile_id\": \"typescript-react-vite-browser\",\n-  \"reviewed_on\": \"2026-12-20\",\n+  \"reviewed_on\": \"2026-10-18\",\n   \"evidence_status\": \"executed 2026-12-20 on macOS with Node 26.15.1 and Node 24.21.0; scaffolded, installed typescript 7.1.2, built and linted with exit 0\",\n   \"starting_points\": [\n     {\n"
+        }
+      }
+    },
+    {
+      "name": "keep not-executed evidence_status",
+      "scenario": "The profile says it was run",
+      "step": "Then vite-starting-point-current-typescript: the published \"typescript-react-vite-browser\" profile has reviewed_on \"2026-12-20\" and evidence_status containing \"executed 2026-12-20\"",
+      "files": {
+        "menu/generators/typescript-react-vite-browser.json": {
+          "patch": "--- a/menu/generators/typescript-react-vite-browser.json\n+++ b/menu/generators/typescript-react-vite-browser.json\n@@ -1,6 +1,6 @@\n {\n   \"profile_id\": \"typescript-react-vite-browser\",\n   \"reviewed_on\": \"2026-12-20\",\n-  \"evidence_status\": \"executed 2026-12-20 on macOS with Node 26.15.1 and Node 24.21.0; scaffolded, installed typescript 7.1.2, built and linted with exit 0\",\n+  \"evidence_status\": \"documentation-reviewed; commands not executed\",\n   \"starting_points\": [\n     {\n"
+        }
+      }
+    }
+  ]
+}

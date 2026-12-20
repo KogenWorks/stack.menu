@@ -11,10 +11,10 @@ const generators = 'menu/generators';
 const profile = generators + '/typescript-react-vite-browser.json';
 const firstThree = [
   'npm create vite@latest {{app}} -- --template react-ts --no-interactive --no-immediate',
-  '(cd {{app}} && npm install && npm run build)',
+  '(cd {{app}} && npm install && npm install --save-dev typescript@latest && npm run build)',
   '(cd {{app}} && npm run lint)',
 ];
-const profileWithoutRunCommand = 'f2d1c9b80bb206ac62ac53042a42ae4655247155e86fecdc54afdd1a2d0f1a17';
+const profileWithoutRunCommand = '5fe65cfaddcd0a7efe800a942f4dea457fd7edbaf8c0dc0b5b9b3a35ff562d6e';
 const otherGeneratorFiles = '76a602494d82690cc5201a4001ed5277350365dbdd120854b52e58379af57f5f';
 const finishDeadline = 15000;
 const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -82,9 +82,13 @@ Then(P + 'the first three Vite commands and the rest of the Vite profile are unc
   const point = data.starting_points[0];
   assert.deepEqual(point.commands.slice(0, 3), firstThree, P + 'first three commands of ' + profile);
   assert.equal(point.commands.length, 4, P + 'command count of ' + profile);
+  assert.equal(data.reviewed_on, '2026-12-20', P + 'reviewed_on of ' + profile);
+  assert.ok(typeof data.evidence_status === 'string' && data.evidence_status.includes('executed 2026-12-20'), P + 'evidence_status of ' + profile);
+  delete data.reviewed_on;
+  delete data.evidence_status;
   point.commands = point.commands.slice(0, 3);
   const digest = crypto.createHash('sha256').update(JSON.stringify(data)).digest('hex');
-  assert.equal(digest, profileWithoutRunCommand, P + 'profile apart from the fourth command changed');
+  assert.equal(digest, profileWithoutRunCommand, P + 'profile apart from the fourth command, reviewed_on and evidence_status changed');
 });
 
 Then(P + 'every other generator file is unchanged', { timeout: -1 }, function () {

@@ -149,7 +149,7 @@ test('TypeScript React Vite supplies create, build, test and run commands', () =
   const point = data.starting_points.find(startingPoint => startingPoint.name === 'create-vite React TypeScript template');
   assert.deepEqual(point.commands, [
     'npm create vite@latest {{app}} -- --template react-ts --no-interactive --no-immediate',
-    '(cd {{app}} && npm install && npm run build)',
+    '(cd {{app}} && npm install && npm install --save-dev typescript@latest && npm run build)',
     '(cd {{app}} && npm run lint)',
     `(cd {{app}} && node --input-type=module -e "import { createServer } from 'vite'; const s = await createServer({ server: { host: '127.0.0.1', port: 0 } }); try { await s.listen(); const r = await fetch('http://127.0.0.1:' + s.httpServer.address().port + '/', { redirect: 'manual' }); const b = await r.text(); if (r.status !== 200 || !b.includes('id=\\"root\\"')) throw new Error('unexpected response ' + r.status); } finally { await s.close(); }")`,
   ]);
