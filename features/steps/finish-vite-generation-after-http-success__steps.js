@@ -14,7 +14,7 @@ const firstThree = [
   '(cd {{app}} && npm install && npm install --save-dev typescript@latest && npm run build)',
   '(cd {{app}} && npm run lint)',
 ];
-const profileWithoutRunCommand = '5fe65cfaddcd0a7efe800a942f4dea457fd7edbaf8c0dc0b5b9b3a35ff562d6e';
+const profileWithoutRunCommand = '3e46910f4ea70d8c4dbe450da12bf5b6c0106726efa70461836634d84e37e40b';
 const otherGeneratorFiles = '76a602494d82690cc5201a4001ed5277350365dbdd120854b52e58379af57f5f';
 const finishDeadline = 15000;
 const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -84,11 +84,14 @@ Then(P + 'the first three Vite commands and the rest of the Vite profile are unc
   assert.equal(point.commands.length, 4, P + 'command count of ' + profile);
   assert.equal(data.reviewed_on, '2026-12-20', P + 'reviewed_on of ' + profile);
   assert.ok(typeof data.evidence_status === 'string' && data.evidence_status.includes('executed 2026-12-20'), P + 'evidence_status of ' + profile);
+  assert.ok(Array.isArray(data.preserve) && data.preserve.length === 2, P + 'preserve count of ' + profile);
+  assert.ok(typeof data.preserve[0] === 'string' && data.preserve[0].includes('oxlint configuration') && !data.preserve[0].includes('ESLint configuration'), P + 'preserve[0] of ' + profile);
   delete data.reviewed_on;
   delete data.evidence_status;
+  data.preserve = data.preserve.slice(1);
   point.commands = point.commands.slice(0, 3);
   const digest = crypto.createHash('sha256').update(JSON.stringify(data)).digest('hex');
-  assert.equal(digest, profileWithoutRunCommand, P + 'profile apart from the fourth command, reviewed_on and evidence_status changed');
+  assert.equal(digest, profileWithoutRunCommand, P + 'profile apart from the fourth command, reviewed_on, evidence_status and preserve[0] changed');
 });
 
 Then(P + 'every other generator file is unchanged', { timeout: -1 }, function () {

@@ -1,0 +1,41 @@
+{
+  "correct": {
+    "files": {
+      "menu/generators/typescript-react-vite-browser.json": {
+        "patch": "--- a/menu/generators/typescript-react-vite-browser.json\n+++ b/menu/generators/typescript-react-vite-browser.json\n@@ -57,7 +57,7 @@\n     }\n   ],\n   \"preserve\": [\n-    \"Generated .gitignore, index.html entry, Vite/React plugin setup, ESLint configuration, TypeScript project configuration and package scripts.\",\n+    \"Generated .gitignore, index.html entry, Vite/React plugin setup, oxlint configuration (.oxlintrc.json), TypeScript project configuration and package scripts.\",\n     \"Lockfile and runtime constraints; adapt sample components while retaining the working scaffold.\"\n   ],\n   \"verification\": [\n"
+      }
+    }
+  },
+  "wrong": [
+    {
+      "name": "leave ESLint configuration",
+      "scenario": "The profile names the linter the template ships",
+      "step": "Then vite-profile-names-the-linter-it-ships: the published \"typescript-react-vite-browser\" generator profile contains \"oxlint configuration\" and does not contain \"ESLint configuration\"",
+      "files": {
+        "menu/generators/typescript-react-vite-browser.json": {
+          "patch": "--- a/menu/generators/typescript-react-vite-browser.json\n+++ b/menu/generators/typescript-react-vite-browser.json\n@@ -57,7 +57,7 @@\n     }\n   ],\n   \"preserve\": [\n-    \"Generated .gitignore, index.html entry, Vite/React plugin setup, oxlint configuration (.oxlintrc.json), TypeScript project configuration and package scripts.\",\n+    \"Generated .gitignore, index.html entry, Vite/React plugin setup, ESLint configuration, TypeScript project configuration and package scripts.\",\n     \"Lockfile and runtime constraints; adapt sample components while retaining the working scaffold.\"\n   ],\n   \"verification\": [\n"
+        }
+      }
+    },
+    {
+      "name": "omit oxlint configuration phrase",
+      "scenario": "The profile names the linter the template ships",
+      "step": "Then vite-profile-names-the-linter-it-ships: the published \"typescript-react-vite-browser\" generator profile contains \"oxlint configuration\" and does not contain \"ESLint configuration\"",
+      "files": {
+        "menu/generators/typescript-react-vite-browser.json": {
+          "patch": "--- a/menu/generators/typescript-react-vite-browser.json\n+++ b/menu/generators/typescript-react-vite-browser.json\n@@ -57,7 +57,7 @@\n     }\n   ],\n   \"preserve\": [\n-    \"Generated .gitignore, index.html entry, Vite/React plugin setup, oxlint configuration (.oxlintrc.json), TypeScript project configuration and package scripts.\",\n+    \"Generated .gitignore, index.html entry, Vite/React plugin setup, .oxlintrc.json, TypeScript project configuration and package scripts.\",\n     \"Lockfile and runtime constraints; adapt sample components while retaining the working scaffold.\"\n   ],\n   \"verification\": [\n"
+        }
+      }
+    },
+    {
+      "name": "keep both ESLint configuration and oxlint configuration",
+      "scenario": "The profile names the linter the template ships",
+      "step": "Then vite-profile-names-the-linter-it-ships: the published \"typescript-react-vite-browser\" generator profile contains \"oxlint configuration\" and does not contain \"ESLint configuration\"",
+      "files": {
+        "menu/generators/typescript-react-vite-browser.json": {
+          "patch": "--- a/menu/generators/typescript-react-vite-browser.json\n+++ b/menu/generators/typescript-react-vite-browser.json\n@@ -57,7 +57,7 @@\n     }\n   ],\n   \"preserve\": [\n-    \"Generated .gitignore, index.html entry, Vite/React plugin setup, oxlint configuration (.oxlintrc.json), TypeScript project configuration and package scripts.\",\n+    \"Generated .gitignore, index.html entry, Vite/React plugin setup, ESLint configuration, oxlint configuration (.oxlintrc.json), TypeScript project configuration and package scripts.\",\n     \"Lockfile and runtime constraints; adapt sample components while retaining the working scaffold.\"\n   ],\n   \"verification\": [\n"
+        }
+      }
+    }
+  ]
+}

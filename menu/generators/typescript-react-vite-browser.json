@@ -57,7 +57,7 @@
     }
   ],
   "preserve": [
-    "Generated .gitignore, index.html entry, Vite/React plugin setup, ESLint configuration, TypeScript project configuration and package scripts.",
+    "Generated .gitignore, index.html entry, Vite/React plugin setup, oxlint configuration (.oxlintrc.json), TypeScript project configuration and package scripts.",
     "Lockfile and runtime constraints; adapt sample components while retaining the working scaffold."
   ],
   "verification": [
