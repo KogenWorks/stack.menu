@@ -1,0 +1,51 @@
+{
+  "correct": {
+    "files": {
+      "menu/generators/go-cli.json": {
+        "patch": "--- a/menu/generators/go-cli.json\n+++ b/menu/generators/go-cli.json\n@@ -36,7 +36,12 @@\n         {\n           \"run\": \"cobra-cli init\",\n           \"cwd\": \"/path/to/workspace/project\",\n           \"purpose\": \"Generate main.go and cmd/root.go using Cobra.\"\n-        }\n+        },\n+        {\n+          \"run\": \"gofmt -w .\",\n+          \"cwd\": \"/path/to/workspace/project\",\n+          \"purpose\": \"Format the generated Go source.\"\n+        }\n       ],\n       \"notes\": [\n"
+      }
+    }
+  },
+  "wrong": [
+    {
+      "name": "omit gofmt entry from command_details",
+      "scenario": "The details include the format step",
+      "step": "Then go-cli-details-include-format-step: the published \"go-cli\" first starting point command_details has an entry directly after \"cobra-cli init\" with run \"gofmt -w .\", cwd \"/path/to/workspace/project\", and purpose \"Format the generated Go source.\"",
+      "files": {
+        "menu/generators/go-cli.json": {
+          "patch": "--- a/menu/generators/go-cli.json\n+++ b/menu/generators/go-cli.json\n@@ -36,12 +36,7 @@\n         {\n           \"run\": \"cobra-cli init\",\n           \"cwd\": \"/path/to/workspace/project\",\n           \"purpose\": \"Generate main.go and cmd/root.go using Cobra.\"\n-        },\n-        {\n-          \"run\": \"gofmt -w .\",\n-          \"cwd\": \"/path/to/workspace/project\",\n-          \"purpose\": \"Format the generated Go source.\"\n-        }\n+        }\n       ],\n       \"notes\": [\n"
+        }
+      }
+    },
+    {
+      "name": "place gofmt entry before cobra-cli init",
+      "scenario": "The details include the format step",
+      "step": "Then go-cli-details-include-format-step: the published \"go-cli\" first starting point command_details has an entry directly after \"cobra-cli init\" with run \"gofmt -w .\", cwd \"/path/to/workspace/project\", and purpose \"Format the generated Go source.\"",
+      "files": {
+        "menu/generators/go-cli.json": {
+          "patch": "--- a/menu/generators/go-cli.json\n+++ b/menu/generators/go-cli.json\n@@ -35,13 +35,13 @@\n         },\n         {\n-          \"run\": \"cobra-cli init\",\n-          \"cwd\": \"/path/to/workspace/project\",\n-          \"purpose\": \"Generate main.go and cmd/root.go using Cobra.\"\n-        },\n-        {\n           \"run\": \"gofmt -w .\",\n           \"cwd\": \"/path/to/workspace/project\",\n           \"purpose\": \"Format the generated Go source.\"\n+        },\n+        {\n+          \"run\": \"cobra-cli init\",\n+          \"cwd\": \"/path/to/workspace/project\",\n+          \"purpose\": \"Generate main.go and cmd/root.go using Cobra.\"\n         }\n       ],\n       \"notes\": [\n"
+        }
+      }
+    },
+    {
+      "name": "wrong purpose on gofmt entry",
+      "scenario": "The details include the format step",
+      "step": "Then go-cli-details-include-format-step: the published \"go-cli\" first starting point command_details has an entry directly after \"cobra-cli init\" with run \"gofmt -w .\", cwd \"/path/to/workspace/project\", and purpose \"Format the generated Go source.\"",
+      "files": {
+        "menu/generators/go-cli.json": {
+          "patch": "--- a/menu/generators/go-cli.json\n+++ b/menu/generators/go-cli.json\n@@ -40,7 +40,7 @@\n         },\n         {\n           \"run\": \"gofmt -w .\",\n           \"cwd\": \"/path/to/workspace/project\",\n-          \"purpose\": \"Format the generated Go source.\"\n+          \"purpose\": \"Check Go formatting.\"\n         }\n       ],\n"
+        }
+      }
+    },
+    {
+      "name": "wrong cwd on gofmt entry",
+      "scenario": "The details include the format step",
+      "step": "Then go-cli-details-include-format-step: the published \"go-cli\" first starting point command_details has an entry directly after \"cobra-cli init\" with run \"gofmt -w .\", cwd \"/path/to/workspace/project\", and purpose \"Format the generated Go source.\"",
+      "files": {
+        "menu/generators/go-cli.json": {
+          "patch": "--- a/menu/generators/go-cli.json\n+++ b/menu/generators/go-cli.json\n@@ -40,7 +40,7 @@\n         },\n         {\n           \"run\": \"gofmt -w .\",\n-          \"cwd\": \"/path/to/workspace/project\",\n+          \"cwd\": \"/path/to/workspace\",\n           \"purpose\": \"Format the generated Go source.\"\n         }\n       ],\n"
+        }
+      }
+    }
+  ]
+}

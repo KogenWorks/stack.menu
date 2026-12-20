@@ -37,6 +37,11 @@
           "run": "cobra-cli init",
           "cwd": "/path/to/workspace/project",
           "purpose": "Generate main.go and cmd/root.go using Cobra."
+        },
+        {
+          "run": "gofmt -w .",
+          "cwd": "/path/to/workspace/project",
+          "purpose": "Format the generated Go source."
         }
       ],
       "notes": [
