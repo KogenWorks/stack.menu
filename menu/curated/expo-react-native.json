@@ -130,8 +130,8 @@
   "setup_steps": [
     "Start in a local source workspace and read its README, package manager, lockfile, runtime pins and instructions. Confirm this is a new, unused destination; never run a new-project generator over an existing app.",
     "Record supported iOS/Android versions and devices, app identifiers, API contract, required permissions/native capabilities, offline behavior and who owns signing and releases. Select the backend separately; this client does not supply one.",
-    "Install a supported Node.js LTS and inspect `npx create-expo-app@latest --help`. The 23 October 2026 CLI 5.1.5 help exposes `--no-agents-md` but no `--no-git` option. Use an absent destination and check whether the generated project owns a nested Git repository before adopting it into a monorepo.",
-    "Create the project with the explicit `default@sdk-58` template after reviewing its options. Expo documents that during the SDK 58 transition, `@latest` without `--template` creates SDK 57; pin the template when SDK 58 is intended. Pass `--no-agents-md` to avoid generating AGENTS.md or Claude settings. Inspect README, package.json, app config, routes, lockfile and generated Git state before editing; record the resolved Expo/React Native/React versions and template.",
+    "Install a supported Node.js LTS and inspect `npx create-expo-app@latest --help`. The 20 December 2026 CLI 5.1.10 help exposes `--no-agents-md` but no `--no-git` option. Use an absent destination and check whether the generated project owns a nested Git repository before adopting it into a monorepo.",
+    "Create the project with the explicit `default@sdk-58` template after reviewing its options. SDK 58 is the current stable SDK; on 20 December 2026 `@latest` without `--template` also creates SDK 58, and SDK 59 is in beta until its stable release planned for early January 2027. Pass `--no-agents-md` to avoid generating AGENTS.md or Claude settings. Inspect README, package.json, app config, routes, lockfile and generated Git state before editing; record the resolved Expo/React Native/React versions and template.",
     "Install and lock dependencies. Use `npx expo install` for Expo/React Native native packages, verify the SDK compatibility matrix and run `npx expo-doctor`. Do not add a native dependency until its iOS and Android support, config plugin and SDK compatibility are checked.",
     "Start with the Expo Router/app-config baseline and a development build for each target. Expo Go is a limited playground; a custom native module, app identity/configuration change or native dependency requires a project-specific build.",
     "Implement a versioned API client and explicit loading/error/auth states. Put domain data, authorization, provider credentials and durable jobs in the selected backend. Add local data only with a stated offline/cache policy and migration plan.",
@@ -147,7 +147,7 @@
     "npx expo run:ios",
     "npx expo run:android"
   ],
-  "evidence_status": "Documentation reviewed 23 October 2026. The explicit `default@sdk-58` template was generated with create-expo-app 5.1.5; npm install succeeded, Expo Doctor passed 20/20, and `expo export --platform ios` produced a JavaScript bundle. Generated lint and TypeScript checks failed; no native build, device/simulator behavior, application integration, signing or store release was qualified.",
+  "evidence_status": "Executed 20 December 2026 on macOS 26.7.3 (Mac Studio) with Node 24.21.0 and npm 11.19.0. The explicit `default@sdk-58` template was generated with create-expo-app 5.1.10 (Expo ~58.1.4, React Native 0.88.2); npm install succeeded, Expo Doctor passed 20/20, `expo install --check` was clean, `expo export --platform ios` produced a JavaScript bundle, and `expo lint` and `tsc --noEmit` passed; no native build, device/simulator behavior, application integration, signing or store release was qualified.",
   "sources": [
     {
       "url": "https://docs.expo.dev/get-started/create-a-project/",
@@ -246,8 +246,8 @@
     },
     {
       "url": "https://docs.expo.dev/more/create-expo/",
-      "title": "Expo: create-expo-app, template pinning and SDK 58 transition",
-      "claim": "During the SDK 58 transition, Expo documents that unqualified create-expo-app@latest creates SDK 57 and recommends --template default@sdk-58 when SDK 58 is intended."
+      "title": "Expo: create-expo-app and template selection",
+      "claim": "On 20 December 2026 unqualified create-expo-app@latest creates SDK 58 (observed); --template default@sdk-58 selects SDK 58 explicitly."
     }
   ],
   "open_questions": [
@@ -257,5 +257,5 @@
     "Which custom native libraries/config plugins are required, and are exact versions supported by the selected Expo SDK on both platforms?",
     "Who owns Apple and Google application identities, developer accounts, signing credentials, build service access and store release?"
   ],
-  "reviewed_on": "2026-10-23"
+  "reviewed_on": "2026-12-20"
 }

@@ -1,7 +1,7 @@
 {
   "profile_id": "expo-react-native",
-  "reviewed_on": "2026-10-23",
-  "evidence_status": "Documentation reviewed; create-expo-app 5.1.5 `default@sdk-58` scaffold generated. npm install succeeded; Expo Doctor passed 20/20; `expo export --platform ios` produced a JS bundle. Generated `npm run lint` and direct TypeScript/lint checks exposed template errors; no native build or device/store qualification.",
+  "reviewed_on": "2026-12-20",
+  "evidence_status": "Executed 20 December 2026 on macOS 26.7.3 (Mac Studio, Apple silicon) with Node 24.21.0 and npm 11.19.0: the starting point's `npx create-expo-app@latest ... --template default@sdk-58 --yes --no-agents-md --no-install` (create-expo-app 5.1.10), `npm install && npx expo export --platform ios` and `npx expo-doctor` succeeded (Expo ~58.1.4, React Native 0.88.2, React 19.3.0; Doctor 20/20; `expo install --check` clean; `expo lint` and `tsc --noEmit` passed); `npx expo start --localhost` started the Metro server. No native build, device or store qualification.",
   "starting_points": [
     {
       "name": "Official create-expo-app default template",
@@ -13,7 +13,7 @@
         "(cd {{app}} && npx expo start --localhost)"
       ],
       "steps": [
-        "Install a supported Node.js LTS and inspect the current create-expo-app help. During the SDK 58 transition, pin `--template default@sdk-58` when SDK 58 is intended: the current Expo docs say unqualified `@latest` creates SDK 57. Record the resolved CLI and generated Expo SDK/React Native versions; `@latest` is still a scaffold-time lookup, not a project dependency pin.",
+        "Install a supported Node.js LTS and inspect the current create-expo-app help. Keep `--template default@sdk-58`: SDK 58 is the current stable SDK (SDK 59 is in beta; Expo plans its stable release for early January 2027) and unqualified `@latest` also creates SDK 58 on 20 December 2026. Record the resolved CLI and generated Expo SDK/React Native versions; `@latest` is still a scaffold-time lookup, not a project dependency pin.",
         "Run the initializer from a source-workspace parent into a destination that does not exist. The current CLI has --no-agents-md but no --no-git flag; the reviewed default created its own .git repository and initial commit. Decide repository ownership before placing it inside another checkout.",
         "Pass --no-agents-md to avoid generating AGENTS.md and Claude settings. Inspect the generated README, app configuration, package scripts, route structure, app identifiers and Git state before adding product code.",
         "Review whether the default universal template's web target is wanted. This profile covers the iOS and Android clients; a web surface needs its own rendering, hosting and browser requirements.",
@@ -23,12 +23,12 @@
         {
           "run": "npx create-expo-app@latest --help",
           "cwd": "A local source-workspace parent; no application files are changed",
-          "purpose": "Inspect installed-version template choices and flags before creating a project. The 23 October 2026 CLI 5.1.5 help includes --no-agents-md and no --no-git option."
+          "purpose": "Inspect installed-version template choices and flags before creating a project. The 20 December 2026 CLI 5.1.10 help includes --no-agents-md and no --no-git option."
         },
         {
           "run": "npx create-expo-app@latest mobile-app --template default@sdk-58 --yes --no-agents-md --no-install",
           "cwd": "A local source-workspace parent; mobile-app must not already exist",
-          "purpose": "Generate the SDK 58 default Expo project while suppressing generated AGENTS.md and Claude settings. During the documented SDK 58 transition, explicitly pin `default@sdk-58`; inspect generated files and repository state. Defer dependency installation so the next step installs packages once from the generated project root."
+          "purpose": "Generate the SDK 58 default Expo project while suppressing generated AGENTS.md and Claude settings. Pin `default@sdk-58`; inspect generated files and repository state. Defer dependency installation so the next step installs packages once from the generated project root."
         },
         {
           "run": "npm install",
@@ -42,9 +42,9 @@
         }
       ],
       "notes": [
-        "Observed 23 October 2026 with the explicit `default@sdk-58` template: create-expo-app 5.1.5 generated Expo SDK 58.0.17, React Native 0.88.0, React 19.3.0 and Expo Router 58.0.25 in package.json. npm install completed; Expo Doctor passed 20/20; `npx expo export --platform ios` emitted a JS bundle. Generated `npm run lint` failed with a version-check error despite ESLint 9.39.5 being installed; direct ESLint found a generated React Hooks rule violation, and `tsc --noEmit` found generated CSS/type compatibility errors. These checks do not establish native build/device compatibility.",
+        "Observed 20 December 2026 with the explicit `default@sdk-58` template: create-expo-app 5.1.10 generated Expo SDK ~58.1.4, React Native 0.88.2, React 19.3.0, Expo Router ~58.1.1 and TypeScript ~6.0.3 in package.json. npm install completed (3 moderate npm audit findings in the minimatch dependency tree); Expo Doctor passed 20/20; `npx expo install --check` reported dependencies up to date; `npx expo export --platform ios` emitted a JS bundle. The template has no ESLint: the first `npm run lint` installs eslint and eslint-config-expo, adds eslint.config.js and edits package.json, then passes; `tsc --noEmit` passes. These checks do not establish native build/device compatibility.",
         "The reviewed `default@sdk-58` command with --no-install and --no-agents-md created .git/ with an initial commit. Current help exposed no --no-git option. For a monorepo, decide the intended Git root before generation and resolve nested Git ownership explicitly; never run the initializer over an existing application.",
-        "Expo docs state that during the SDK 58 transition `create-expo-app@latest` without `--template` creates SDK 57; pin `--template default@sdk-58` when SDK 58 is the intended baseline. The pinned template was successfully generated in a disposable directory on 23 October 2026.",
+        "On 20 December 2026 `create-expo-app@latest` without `--template` creates SDK 58 (expo ~58.1.4); `--template default@next` and `default@sdk-59` create SDK 59 beta (expo ~59.0.0, React Native 0.89.0). The pinned `default@sdk-58` template was generated in a disposable directory on 20 December 2026.",
         "The default template includes Expo Router, TypeScript and a web target. The existence of generated web files does not qualify a browser product or make this profile a web-stack recommendation.",
         "Expo Go is a limited playground with a fixed set of native libraries. Production development should use a development build; custom native code and native dependencies absent from Expo Go require one.",
         "Default CNG projects generate native iOS/Android directories from app config and plugins. Prefer config plugins for repeatable project configuration; direct edits to generated native directories can be overwritten by prebuild.",

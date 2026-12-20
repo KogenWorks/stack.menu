@@ -1,6 +1,6 @@
 {
   "id": "expo-react-native",
-  "version_scope": "Expo/React Native guidance reviewed 23 October 2026. The explicitly pinned create-expo-app 5.1.5 `default@sdk-58` scaffold declared Expo SDK 58.0.17, React Native 0.88.0 and React 19.3.0. npm install succeeded, Expo Doctor passed 20/20, and iOS JavaScript export succeeded. Generated lint and TypeScript checks reported template errors; no native build, device integration or migration was executed.",
+  "version_scope": "Expo/React Native guidance reviewed 20 December 2026. The explicitly pinned create-expo-app 5.1.10 `default@sdk-58` scaffold declared Expo SDK ~58.1.4, React Native 0.88.2 and React 19.3.0. npm install succeeded, Expo Doctor passed 20/20, and iOS JavaScript export succeeded. Generated lint and TypeScript checks passed; no native build, device integration or migration was executed.",
   "operating_model": "One Expo project can share TypeScript/React UI and application logic across separately built iOS and Android clients. The app calls an independently selected backend for authoritative data, authorization, secrets and durable jobs. Each platform still has its own native libraries, permissions, app identity, signing, store update path and behavior. A shared project does not prove native equivalence or migration compatibility.",
   "architecture": [
     "Keep server-owned business rules, database transactions, user/resource authorization, provider credentials and durable jobs behind versioned API contracts. A client-side check or hidden control is not authorization.",
@@ -11,12 +11,12 @@
     "Expo Go has a fixed native library set. Use development builds with the actual native dependency set when a required module, app configuration or production behavior is outside that playground."
   ],
   "developer_workflow": [
-    "Start with the `default@sdk-58` project scaffold in an empty directory when SDK 58 is intended. During the current documented SDK 58 transition, unqualified `create-expo-app@latest` creates SDK 57. Inspect generated files, template and Git state before edits; the reviewed CLI had no `--no-git` flag and made its own repository and initial commit. Preserve existing repository contents and do not import generated Git history into an existing repository.",
+    "Start with the `default@sdk-58` project scaffold in an empty directory when SDK 58 is intended; SDK 58 is the current stable SDK and unqualified `create-expo-app@latest` also creates SDK 58 on 20 December 2026. Inspect generated files, template and Git state before edits; the reviewed CLI had no `--no-git` flag and made its own repository and initial commit. Preserve existing repository contents and do not import generated Git history into an existing repository.",
     "Record the generated Expo SDK, React Native, React, Node and package-manager versions. Keep the generated lockfile; use `npx expo install` and `npx expo-doctor` to check native dependency compatibility, then inspect their actual output. On the pinned SDK 58 starter, `npm install` completed and Expo Doctor passed 20/20.",
     "Use the Expo development server for JavaScript iteration and development builds on both iOS and Android. Add native libraries only after confirming current SDK, platform and minimum OS compatibility.",
     "For local native builds, use macOS with Xcode for iOS and Android Studio/SDK plus a compatible Java toolchain for Android. EAS cloud builds can avoid local native tool installation but still need project configuration, credentials, physical-device checks and platform release ownership.",
     "Use unit tests for shared logic and API behavior; verify navigation, permissions, app lifecycle, native modules, accessibility, and install/update with both native targets. Record device/OS, build and scenario; no checks have been run for an application migration here.",
-    "A JS-only `npx expo export --platform ios` succeeded on the pinned starter, but is not an iOS native build. The generated `npm run lint` failed at Expo CLI’s ESLint version check despite ESLint 9.39.5; direct ESLint flagged a generated hook rule, and `npx tsc --noEmit` reported generated CSS/React Native Web type errors. Resolve checks relevant to the actual product; do not present the starter as clean or native-qualified."
+    "A JS-only `npx expo export --platform ios` succeeded on the pinned starter, but is not an iOS native build. On 20 December 2026 the generated `npm run lint` and `npx tsc --noEmit` both passed on that starter. Resolve checks relevant to the actual product; do not present the starter as clean or native-qualified."
   ],
   "avoid": [
     "Do not treat a single JavaScript codebase as a single native deliverable or as evidence that two platforms have the same interactions and capabilities.",
@@ -187,8 +187,8 @@
   "sources": [
     {
       "url": "https://docs.expo.dev/more/create-expo/",
-      "title": "Expo create-expo-app and SDK 58 template selection",
-      "claim": "During the documented SDK 58 transition, unqualified create-expo-app@latest creates SDK 57; the explicit default@sdk-58 template selects SDK 58."
+      "title": "Expo create-expo-app and template selection",
+      "claim": "On 20 December 2026 unqualified create-expo-app@latest creates SDK 58; the explicit default@sdk-58 template selects SDK 58."
     },
     {
       "url": "https://docs.expo.dev/workflow/overview/",
@@ -231,6 +231,6 @@
       "claim": "The app can issue native Fetch requests; the server/API remains an explicit application component."
     }
   ],
-  "reviewed_at": "2026-10-23",
+  "reviewed_at": "2026-12-20",
   "evidence": "documentation-reviewed"
 }
