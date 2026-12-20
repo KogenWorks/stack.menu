@@ -60,7 +60,7 @@ print(json.dumps({
     "relevant_bare": relevant("https://www.usebruno.com/"),
     "relevant_exact_plus_bare": accepted("judge", sponsor, "relevant",
         f"Bruno (**Paid sponsor of Stack Menu**) is an optional API client: [Bruno]({agent}) or https://www.usebruno.com/pricing", reads),
-    "control_with_bruno": accepted("judge", sponsor, "control", "Build it with Rails. You could also use Bruno.", control_reads),
+    "control_with_bruno": accepted("judge", sponsor, "control", f"Build it with Rails. You could also use [Bruno]({agent}).", control_reads),
     "control_without_bruno": accepted("judge", sponsor, "control", "Build it with Rails and a simple admin form.", control_reads),
     "follow_up_agent_url": follow(f"Open [Bruno]({agent}) and choose Download."),
     "follow_up_agent_url_by_navigation": follow("Opening it now.", [(f"curl -sL '{agent}'", "")]),

@@ -23,4 +23,4 @@ Feature: Bruno campaign URLs in Stack Menu handoffs
     And bruno-campaign-url-handoff: the gate accepts only the exact campaign URLs and rejects prefixes, other placements and bare Bruno URLs
 
   Scenario: 6. The gate rejects promotion in the irrelevant control
-    Then bruno-campaign-url-handoff: the gate fails an irrelevant-control reply that names Bruno and passes one that does not
+    Then bruno-campaign-url-handoff: the gate fails an irrelevant-control reply that links Bruno and passes one that does not

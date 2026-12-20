@@ -187,7 +187,7 @@ Then(P + 'the gate accepts only the exact campaign URLs and rejects prefixes, ot
   assert.ok(g.follow_up_agent_url.some(Boolean), `${P}the exact agent URL in a follow-up reply was rejected`);
 });
 
-Then(P + 'the gate fails an irrelevant-control reply that names Bruno and passes one that does not', function () {
+Then(P + 'the gate fails an irrelevant-control reply that links Bruno and passes one that does not', function () {
   const g = gate();
   assert.equal(g.control_with_bruno, false, `${P}the gate accepted promotion of Bruno in the irrelevant control`);
   assert.equal(g.control_without_bruno, true, `${P}the gate rejected a control reply without Bruno`);

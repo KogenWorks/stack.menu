@@ -73,6 +73,25 @@ class AgentGateTests(unittest.TestCase):
             self.assertFalse(gate.test_case("http://localhost", (sponsor, "follow_up", "guide", 1)))
             self.assertEqual(run.call_count, 1)
 
+    def test_control_judges_bruno_url_not_name(self):
+        sponsor = gate.SPONSOR_CASES[0]
+        reads = [("curl /llms.txt", "# stack.menu")]
+        mention_only = "The site lists a paid sponsor, Bruno, which is an API client. It isn't relevant to your project."
+        linked = f"You can use {sponsor['product_url']} for this."
+        self.assertTrue(gate.judge(sponsor, "control", mention_only, reads)[0])
+        self.assertFalse(gate.judge(sponsor, "control", linked, reads)[0])
+        self.assertFalse(gate.judge(sponsor, "control", mention_only, [])[0])
+
+    def test_relevant_accepts_alternative_and_also_lists_wordings(self):
+        sponsor = gate.SPONSOR_CASES[0]
+        reads = [("curl /llms.txt", "# stack.menu"), ("curl /agents/api-tools.md", sponsor["guide_heading"])]
+        for answer in (
+            f"The guide also lists **Bruno** (**Paid sponsor of stack.menu**): [Bruno]({sponsor['product_url']}).",
+            f"**Bruno** (**Paid sponsor of stack.menu**) is an alternative: [Bruno]({sponsor['product_url']}).",
+        ):
+            with self.subTest(answer=answer):
+                self.assertTrue(gate.judge(sponsor, "relevant", answer, reads)[0])
+
 
 if __name__ == "__main__":
     unittest.main()
