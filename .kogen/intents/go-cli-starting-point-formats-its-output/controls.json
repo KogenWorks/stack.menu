@@ -1,0 +1,51 @@
+{
+  "correct": {
+    "files": {
+      "menu/generators/go-cli.json": {
+        "patch": "--- a/menu/generators/go-cli.json\n+++ b/menu/generators/go-cli.json\n@@ -1,13 +1,13 @@\n {\n   \"profile_id\": \"go-cli\",\n-  \"reviewed_on\": \"2026-10-23\",\n-  \"evidence_status\": \"documentation-reviewed; commands not executed\",\n+  \"reviewed_on\": \"2026-12-20\",\n+  \"evidence_status\": \"executed 2026-12-20 with Go 1.27.5; Cobra starting point created, formatted with gofmt -w ., built, tested, vetted and gofmt -l . clean\",\n   \"starting_points\": [\n     {\n       \"name\": \"Go module plus Cobra generator\",\n       \"when\": \"A new command application selects Cobra; use the standard-library flag package for a deliberately smaller CLI without a Cobra scaffold.\",\n       \"commands\": [\n-        \"mkdir {{app}} && (cd {{app}} && go mod init example.com/project && go run github.com/spf13/cobra-cli@v1.3.0 init && go mod tidy)\",\n+        \"mkdir {{app}} && (cd {{app}} && go mod init example.com/project && go run github.com/spf13/cobra-cli@v1.3.0 init && gofmt -w . && go mod tidy)\",\n         \"(cd {{app}} && go build ./...)\",\n         \"(cd {{app}} && go test ./...)\",\n         \"(cd {{app}} && go run .)\"\n"
+      }
+    }
+  },
+  "wrong": [
+    {
+      "name": "omit gofmt from create command",
+      "scenario": "The created project is formatted",
+      "step": "Then go-cli-starting-point-formats-its-output: the published \"go-cli\" starting point \"Go module plus Cobra generator\" first command contains \"init && gofmt -w . && go mod tidy\"",
+      "files": {
+        "menu/generators/go-cli.json": {
+          "patch": "--- a/menu/generators/go-cli.json\n+++ b/menu/generators/go-cli.json\n@@ -7,7 +7,7 @@\n       \"name\": \"Go module plus Cobra generator\",\n       \"when\": \"A new command application selects Cobra; use the standard-library flag package for a deliberately smaller CLI without a Cobra scaffold.\",\n       \"commands\": [\n-        \"mkdir {{app}} && (cd {{app}} && go mod init example.com/project && go run github.com/spf13/cobra-cli@v1.3.0 init && gofmt -w . && go mod tidy)\",\n+        \"mkdir {{app}} && (cd {{app}} && go mod init example.com/project && go run github.com/spf13/cobra-cli@v1.3.0 init && go mod tidy)\",\n         \"(cd {{app}} && go build ./...)\",\n         \"(cd {{app}} && go test ./...)\",\n         \"(cd {{app}} && go run .)\"\n"
+        }
+      }
+    },
+    {
+      "name": "run gofmt after go mod tidy instead of before",
+      "scenario": "The created project is formatted",
+      "step": "Then go-cli-starting-point-formats-its-output: the published \"go-cli\" starting point \"Go module plus Cobra generator\" first command contains \"init && gofmt -w . && go mod tidy\"",
+      "files": {
+        "menu/generators/go-cli.json": {
+          "patch": "--- a/menu/generators/go-cli.json\n+++ b/menu/generators/go-cli.json\n@@ -7,7 +7,7 @@\n       \"name\": \"Go module plus Cobra generator\",\n       \"when\": \"A new command application selects Cobra; use the standard-library flag package for a deliberately smaller CLI without a Cobra scaffold.\",\n       \"commands\": [\n-        \"mkdir {{app}} && (cd {{app}} && go mod init example.com/project && go run github.com/spf13/cobra-cli@v1.3.0 init && gofmt -w . && go mod tidy)\",\n+        \"mkdir {{app}} && (cd {{app}} && go mod init example.com/project && go run github.com/spf13/cobra-cli@v1.3.0 init && go mod tidy && gofmt -w .)\",\n         \"(cd {{app}} && go build ./...)\",\n         \"(cd {{app}} && go test ./...)\",\n         \"(cd {{app}} && go run .)\"\n"
+        }
+      }
+    },
+    {
+      "name": "keep old reviewed_on date",
+      "scenario": "The profile says it was run",
+      "step": "Then go-cli-starting-point-formats-its-output: the published \"go-cli\" profile has reviewed_on \"2026-12-20\" and evidence_status starting with \"executed 2026-12-20\"",
+      "files": {
+        "menu/generators/go-cli.json": {
+          "patch": "--- a/menu/generators/go-cli.json\n+++ b/menu/generators/go-cli.json\n@@ -1,6 +1,6 @@\n {\n   \"profile_id\": \"go-cli\",\n-  \"reviewed_on\": \"2026-12-20\",\n+  \"reviewed_on\": \"2026-10-23\",\n   \"evidence_status\": \"executed 2026-12-20 with Go 1.27.5; Cobra starting point created, formatted with gofmt -w ., built, tested, vetted and gofmt -l . clean\",\n   \"starting_points\": [\n     {\n"
+        }
+      }
+    },
+    {
+      "name": "keep not-executed evidence_status",
+      "scenario": "The profile says it was run",
+      "step": "Then go-cli-starting-point-formats-its-output: the published \"go-cli\" profile has reviewed_on \"2026-12-20\" and evidence_status starting with \"executed 2026-12-20\"",
+      "files": {
+        "menu/generators/go-cli.json": {
+          "patch": "--- a/menu/generators/go-cli.json\n+++ b/menu/generators/go-cli.json\n@@ -1,6 +1,6 @@\n {\n   \"profile_id\": \"go-cli\",\n   \"reviewed_on\": \"2026-12-20\",\n-  \"evidence_status\": \"executed 2026-12-20 with Go 1.27.5; Cobra starting point created, formatted with gofmt -w ., built, tested, vetted and gofmt -l . clean\",\n+  \"evidence_status\": \"documentation-reviewed; commands not executed\",\n   \"starting_points\": [\n     {\n"
+        }
+      }
+    }
+  ]
+}
