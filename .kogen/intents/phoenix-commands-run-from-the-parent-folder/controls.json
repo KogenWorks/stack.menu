@@ -1,0 +1,51 @@
+{
+  "correct": {
+    "files": {
+      "menu/generators/elixir-phoenix-liveview.json": {
+        "patch": "--- a/menu/generators/elixir-phoenix-liveview.json\n+++ b/menu/generators/elixir-phoenix-liveview.json\n@@ -64,9 +64,8 @@\n       \"commands\": [\n         \"mix archive.install hex phx_new --force\",\n         \"mix phx.new {{app}} --database postgres --install\",\n-        \"cd {{app}}\",\n-        \"yes y | mix phx.gen.auth Accounts User users\",\n-        \"mix deps.get\"\n+        \"(cd {{app}} && yes y | mix phx.gen.auth Accounts User users)\",\n+        \"(cd {{app}} && mix deps.get)\"\n       ]\n     },\n     {\n@@ -92,8 +91,7 @@\n       \"commands\": [\n         \"mix archive.install hex phx_new --force\",\n         \"mix phx.new {{app}} --no-html --no-assets --install\",\n-        \"cd {{app}}\",\n-        \"mix deps.get\"\n+        \"(cd {{app}} && mix deps.get)\"\n       ]\n     },\n     {\n@@ -121,8 +119,7 @@\n         \"Use --umbrella only for a justified multi-application boundary; do not introduce it as a default.\"\n       ],\n       \"commands\": [\n-        \"mix new {{app}}\",\n-        \"cd {{app}}\"\n+        \"mix new {{app}}\"\n       ]\n     }\n   ],\n"
+      }
+    }
+  },
+  "wrong": [
+    {
+      "name": "keeps standalone cd in plain Mix starting point",
+      "scenario": "No starting point changes folder with a command of its own",
+      "step": "Then phoenix-commands-run-from-the-parent-folder: no starting point of the published \"elixir-phoenix-liveview\" profile has a command equal to \"cd {{app}}\"",
+      "files": {
+        "menu/generators/elixir-phoenix-liveview.json": {
+          "patch": "--- a/menu/generators/elixir-phoenix-liveview.json\n+++ b/menu/generators/elixir-phoenix-liveview.json\n@@ -119,7 +119,8 @@\n         \"Use --umbrella only for a justified multi-application boundary; do not introduce it as a default.\"\n       ],\n       \"commands\": [\n-        \"mix new {{app}}\"\n+        \"mix new {{app}}\",\n+        \"cd {{app}}\"\n       ]\n     }\n   ],\n"
+        }
+      }
+    },
+    {
+      "name": "browser app post-creation commands omit parent-folder subshell",
+      "scenario": "The commands after project creation run from the parent folder",
+      "step": "Then phoenix-commands-run-from-the-parent-folder: the published \"elixir-phoenix-liveview\" first starting point commands end with \"(cd {{app}} && yes y | mix phx.gen.auth Accounts User users)\" and \"(cd {{app}} && mix deps.get)\"",
+      "files": {
+        "menu/generators/elixir-phoenix-liveview.json": {
+          "patch": "--- a/menu/generators/elixir-phoenix-liveview.json\n+++ b/menu/generators/elixir-phoenix-liveview.json\n@@ -64,8 +64,8 @@\n       \"commands\": [\n         \"mix archive.install hex phx_new --force\",\n         \"mix phx.new {{app}} --database postgres --install\",\n-        \"(cd {{app}} && yes y | mix phx.gen.auth Accounts User users)\",\n-        \"(cd {{app}} && mix deps.get)\"\n+        \"yes y | mix phx.gen.auth Accounts User users\",\n+        \"mix deps.get\"\n       ]\n     },\n     {\n"
+        }
+      }
+    },
+    {
+      "name": "JSON API mix deps.get omits parent-folder subshell",
+      "scenario": "The commands after project creation run from the parent folder",
+      "step": "And phoenix-commands-run-from-the-parent-folder: the published \"elixir-phoenix-liveview\" starting point \"Phoenix JSON API application\" has exact commands:",
+      "files": {
+        "menu/generators/elixir-phoenix-liveview.json": {
+          "patch": "--- a/menu/generators/elixir-phoenix-liveview.json\n+++ b/menu/generators/elixir-phoenix-liveview.json\n@@ -91,7 +91,7 @@\n       \"commands\": [\n         \"mix archive.install hex phx_new --force\",\n         \"mix phx.new {{app}} --no-html --no-assets --install\",\n-        \"(cd {{app}} && mix deps.get)\"\n+        \"mix deps.get\"\n       ]\n     },\n     {\n"
+        }
+      }
+    },
+    {
+      "name": "plain Mix starting point keeps extra command",
+      "scenario": "The commands after project creation run from the parent folder",
+      "step": "And phoenix-commands-run-from-the-parent-folder: the published \"elixir-phoenix-liveview\" starting point \"Plain Mix library or supervised OTP service\" has exact commands:",
+      "files": {
+        "menu/generators/elixir-phoenix-liveview.json": {
+          "patch": "--- a/menu/generators/elixir-phoenix-liveview.json\n+++ b/menu/generators/elixir-phoenix-liveview.json\n@@ -119,7 +119,8 @@\n         \"Use --umbrella only for a justified multi-application boundary; do not introduce it as a default.\"\n       ],\n       \"commands\": [\n-        \"mix new {{app}}\"\n+        \"mix new {{app}}\",\n+        \"(cd {{app}} && mix test)\"\n       ]\n     }\n   ],\n"
+        }
+      }
+    }
+  ]
+}

@@ -64,9 +64,8 @@
       "commands": [
         "mix archive.install hex phx_new --force",
         "mix phx.new {{app}} --database postgres --install",
-        "cd {{app}}",
-        "yes y | mix phx.gen.auth Accounts User users",
-        "mix deps.get"
+        "(cd {{app}} && yes y | mix phx.gen.auth Accounts User users)",
+        "(cd {{app}} && mix deps.get)"
       ]
     },
     {
@@ -92,8 +91,7 @@
       "commands": [
         "mix archive.install hex phx_new --force",
         "mix phx.new {{app}} --no-html --no-assets --install",
-        "cd {{app}}",
-        "mix deps.get"
+        "(cd {{app}} && mix deps.get)"
       ]
     },
     {
@@ -121,8 +119,7 @@
         "Use --umbrella only for a justified multi-application boundary; do not introduce it as a default."
       ],
       "commands": [
-        "mix new {{app}}",
-        "cd {{app}}"
+        "mix new {{app}}"
       ]
     }
   ],
