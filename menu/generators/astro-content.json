@@ -1,7 +1,7 @@
 {
   "profile_id": "astro-content",
-  "reviewed_on": "2026-10-23",
-  "evidence_status": "documentation-reviewed; disposable create-astro basics scaffold, install, build and local dev HTTP smoke check executed",
+  "reviewed_on": "2026-12-20",
+  "evidence_status": "documentation-reviewed; executed 2026-12-20 on macOS (Darwin arm64) with Node 26.15.1 and npm 11.21.3: create-astro 5.3.3 basics scaffold, npm install, npm run build and local dev HTTP 200 smoke check",
   "starting_points": [
     {
       "name": "Official create-astro basics template",
@@ -14,7 +14,7 @@
       ],
       "steps": [
         "Use an unused source directory outside synchronized storage. Read project requirements and decide whether source content belongs in Git or an already-selected headless CMS.",
-        "Check current Astro Node requirements and inspect create-astro help before selecting flags. For the tested create-astro 5.3.1 CLI, the command below generated the basics template with no package installation, Git initialization or AI instruction files.",
+        "Check current Astro Node requirements and inspect create-astro help before selecting flags. For the tested create-astro 5.3.3 CLI, the command below generated the basics template with no package installation, Git initialization or AI instruction files.",
         "Install dependencies in the generated project with the selected package manager. Record resolved create-astro, Astro, Node and package-manager versions, commit the lockfile, and retain generated scripts and configuration.",
         "Create explicit page routes for content. If a collection should produce one URL per entry, define a schema and a dynamic route using getStaticPaths; collection files alone do not create pages.",
         "Review public routes, canonical site URL, trailing slashes, redirects, sitemap, 404 behavior and static asset paths before connecting the intended host."
@@ -42,9 +42,9 @@
         }
       ],
       "notes": [
-        "The tested CLI version was create-astro 5.3.1; it resolved Astro 7.4.2 from the template. The command-line `--no-ai` option came from the installed CLI help; confirm it remains supported before reusing this command.",
+        "The tested CLI version was create-astro 5.3.3; it resolved Astro 7.5.2 from the template, whose package.json declares engines node >=22.23.4. The command-line `--no-ai` option came from the installed CLI help; confirm it remains supported before reusing this command.",
         "Replace my-site with the intended unused directory. `@latest` is a scaffold-time lookup; pin the selected runtime through project policy and use the generated lockfile for later installs.",
-        "The disposable qualification used Node 24.21.0 and npm 11.19.0. It ran `npm ci`, `npm run build`, `npm run dev -- --host 127.0.0.1`, and fetched `/` with HTTP 200 and `text/html`. This only verifies the untouched basics starter, not an application, integration, CMS, adapter or production host.",
+        "The disposable qualification used Node 26.15.1 and npm 11.21.3. It ran `npm install`, `npm run build`, `npm run dev -- --host 127.0.0.1`, and fetched `/` with HTTP 200 and `text/html`. This only verifies the untouched basics starter, not an application, integration, CMS, adapter or production host.",
         "The project README remains the owner of purpose, start commands and content/workflow navigation. Do not create or rely on project AGENTS.md files."
       ]
     }
