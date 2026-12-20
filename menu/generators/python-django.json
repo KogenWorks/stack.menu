@@ -1,7 +1,7 @@
 {
   "profile_id": "python-django",
-  "reviewed_on": "2026-10-23",
-  "evidence_status": "documentation-reviewed; commands not executed",
+  "reviewed_on": "2026-12-20",
+  "evidence_status": "Executed 2026-12-20 on macOS 26.7.3 arm64 (Mac Studio), uv 0.14.0 (from PyPI), Python 3.15.0, Django 6.1.4: all four commands of the uv plus django-admin starting point ran (check, test with 0 tests, in-process WSGI GET / returned 200); djangorestframework 3.18.3, startapp, migrate --plan, makemigrations --check and check --deploy ran. makemigrations core fails until the app is added to INSTALLED_APPS. No production database, Celery or deployment run.",
   "starting_points": [
     {
       "name": "uv environment plus native Django project generator",
@@ -125,8 +125,8 @@
   ],
   "sources": [
     {
-      "title": "Django 6.0 project bootstrap and supported Python version",
-      "url": "https://docs.djangoproject.com/en/6.0/intro/tutorial01/"
+      "title": "Django 6.1 project bootstrap and supported Python version",
+      "url": "https://docs.djangoproject.com/en/6.1/intro/tutorial01/"
     },
     {
       "title": "Django REST framework quickstart and project setup",
@@ -158,19 +158,19 @@
     },
     {
       "title": "Django tutorial: startproject and startapp",
-      "url": "https://docs.djangoproject.com/en/6.0/intro/tutorial01/"
+      "url": "https://docs.djangoproject.com/en/6.1/intro/tutorial01/"
     },
     {
       "title": "Django tutorial: app registration and migrations",
-      "url": "https://docs.djangoproject.com/en/6.0/intro/tutorial02/"
+      "url": "https://docs.djangoproject.com/en/6.1/intro/tutorial02/"
     },
     {
       "title": "Django management command reference",
-      "url": "https://docs.djangoproject.com/en/6.0/ref/django-admin/"
+      "url": "https://docs.djangoproject.com/en/6.1/ref/django-admin/"
     },
     {
       "title": "Django production deployment checklist",
-      "url": "https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/"
+      "url": "https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/"
     },
     {
       "title": "uv command reference: explicit package and workspace options",

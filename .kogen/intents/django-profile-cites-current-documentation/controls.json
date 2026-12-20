@@ -1,0 +1,51 @@
+{
+  "correct": {
+    "files": {
+      "menu/generators/python-django.json": {
+        "patch": "diff --git a/menu/generators/python-django.json b/menu/generators/python-django.json\nindex 7a4e5da..7884955 100644\n--- a/menu/generators/python-django.json\n+++ b/menu/generators/python-django.json\n@@ -1,7 +1,7 @@\n {\n   \"profile_id\": \"python-django\",\n-  \"reviewed_on\": \"2026-10-23\",\n-  \"evidence_status\": \"documentation-reviewed; commands not executed\",\n+  \"reviewed_on\": \"2026-12-20\",\n+  \"evidence_status\": \"Executed 2026-12-20 on macOS with uv 0.14.0 and Python 3.15.0 (Lab run stack-review-python-django-20261220); all four starting-point commands exited 0 and installed Django 6.1.4\",\n   \"starting_points\": [\n     {\n       \"name\": \"uv environment plus native Django project generator\",\n@@ -125,8 +125,8 @@\n   ],\n   \"sources\": [\n     {\n-      \"title\": \"Django 6.0 project bootstrap and supported Python version\",\n-      \"url\": \"https://docs.djangoproject.com/en/6.0/intro/tutorial01/\"\n+      \"title\": \"Django 6.1 project bootstrap and supported Python version\",\n+      \"url\": \"https://docs.djangoproject.com/en/6.1/intro/tutorial01/\"\n     },\n     {\n       \"title\": \"Django REST framework quickstart and project setup\",\n@@ -158,19 +158,19 @@\n     },\n     {\n       \"title\": \"Django tutorial: startproject and startapp\",\n-      \"url\": \"https://docs.djangoproject.com/en/6.0/intro/tutorial01/\"\n+      \"url\": \"https://docs.djangoproject.com/en/6.1/intro/tutorial01/\"\n     },\n     {\n       \"title\": \"Django tutorial: app registration and migrations\",\n-      \"url\": \"https://docs.djangoproject.com/en/6.0/intro/tutorial02/\"\n+      \"url\": \"https://docs.djangoproject.com/en/6.1/intro/tutorial02/\"\n     },\n     {\n       \"title\": \"Django management command reference\",\n-      \"url\": \"https://docs.djangoproject.com/en/6.0/ref/django-admin/\"\n+      \"url\": \"https://docs.djangoproject.com/en/6.1/ref/django-admin/\"\n     },\n     {\n       \"title\": \"Django production deployment checklist\",\n-      \"url\": \"https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/\"\n+      \"url\": \"https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/\"\n     },\n     {\n       \"title\": \"uv command reference: explicit package and workspace options\",\n"
+      }
+    }
+  },
+  "wrong": [
+    {
+      "name": "leave one Django 6.0 URL in sources",
+      "scenario": "The profile cites the documentation of the release it installs",
+      "step": "Then django-profile-cites-current-documentation: the published \"python-django\" profile contains \"docs.djangoproject.com/en/6.1/\" and does not contain \"docs.djangoproject.com/en/6.0/\"",
+      "files": {
+        "menu/generators/python-django.json": {
+          "patch": "diff --git a/menu/generators/python-django.json b/menu/generators/python-django.json\nindex 7884955..d516f2e 100644\n--- a/menu/generators/python-django.json\n+++ b/menu/generators/python-django.json\n@@ -170,7 +170,7 @@\n     },\n     {\n       \"title\": \"Django production deployment checklist\",\n-      \"url\": \"https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/\"\n+      \"url\": \"https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/\"\n     },\n     {\n       \"title\": \"uv command reference: explicit package and workspace options\",\n"
+        }
+      }
+    },
+    {
+      "name": "leave all Django documentation URLs on 6.0",
+      "scenario": "The profile cites the documentation of the release it installs",
+      "step": "Then django-profile-cites-current-documentation: the published \"python-django\" profile contains \"docs.djangoproject.com/en/6.1/\" and does not contain \"docs.djangoproject.com/en/6.0/\"",
+      "files": {
+        "menu/generators/python-django.json": {
+          "patch": "diff --git a/menu/generators/python-django.json b/menu/generators/python-django.json\nindex 7884955..7904c6a 100644\n--- a/menu/generators/python-django.json\n+++ b/menu/generators/python-django.json\n@@ -126,7 +126,7 @@\n   \"sources\": [\n     {\n       \"title\": \"Django 6.1 project bootstrap and supported Python version\",\n-      \"url\": \"https://docs.djangoproject.com/en/6.1/intro/tutorial01/\"\n+      \"url\": \"https://docs.djangoproject.com/en/6.0/intro/tutorial01/\"\n     },\n     {\n       \"title\": \"Django REST framework quickstart and project setup\",\n@@ -158,19 +158,19 @@\n     },\n     {\n       \"title\": \"Django tutorial: startproject and startapp\",\n-      \"url\": \"https://docs.djangoproject.com/en/6.1/intro/tutorial01/\"\n+      \"url\": \"https://docs.djangoproject.com/en/6.0/intro/tutorial01/\"\n     },\n     {\n       \"title\": \"Django tutorial: app registration and migrations\",\n-      \"url\": \"https://docs.djangoproject.com/en/6.1/intro/tutorial02/\"\n+      \"url\": \"https://docs.djangoproject.com/en/6.0/intro/tutorial02/\"\n     },\n     {\n       \"title\": \"Django management command reference\",\n-      \"url\": \"https://docs.djangoproject.com/en/6.1/ref/django-admin/\"\n+      \"url\": \"https://docs.djangoproject.com/en/6.0/ref/django-admin/\"\n     },\n     {\n       \"title\": \"Django production deployment checklist\",\n-      \"url\": \"https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/\"\n+      \"url\": \"https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/\"\n     },\n     {\n       \"title\": \"uv command reference: explicit package and workspace options\",\n"
+        }
+      }
+    },
+    {
+      "name": "keep old reviewed_on date",
+      "scenario": "The profile says when it was run",
+      "step": "Then django-profile-cites-current-documentation: the published \"python-django\" profile has reviewed_on \"2026-12-20\" and evidence_status containing \"Executed 2026-12-20\"",
+      "files": {
+        "menu/generators/python-django.json": {
+          "patch": "diff --git a/menu/generators/python-django.json b/menu/generators/python-django.json\nindex 7884955..f501d2f 100644\n--- a/menu/generators/python-django.json\n+++ b/menu/generators/python-django.json\n@@ -1,6 +1,6 @@\n {\n   \"profile_id\": \"python-django\",\n-  \"reviewed_on\": \"2026-12-20\",\n+  \"reviewed_on\": \"2026-10-23\",\n   \"evidence_status\": \"Executed 2026-12-20 on macOS with uv 0.14.0 and Python 3.15.0 (Lab run stack-review-python-django-20261220); all four starting-point commands exited 0 and installed Django 6.1.4\",\n   \"starting_points\": [\n     {\n"
+        }
+      }
+    },
+    {
+      "name": "omit Executed 2026-12-20 from evidence_status",
+      "scenario": "The profile says when it was run",
+      "step": "Then django-profile-cites-current-documentation: the published \"python-django\" profile has reviewed_on \"2026-12-20\" and evidence_status containing \"Executed 2026-12-20\"",
+      "files": {
+        "menu/generators/python-django.json": {
+          "patch": "diff --git a/menu/generators/python-django.json b/menu/generators/python-django.json\nindex 7884955..af48350 100644\n--- a/menu/generators/python-django.json\n+++ b/menu/generators/python-django.json\n@@ -1,7 +1,7 @@\n {\n   \"profile_id\": \"python-django\",\n   \"reviewed_on\": \"2026-12-20\",\n-  \"evidence_status\": \"Executed 2026-12-20 on macOS with uv 0.14.0 and Python 3.15.0 (Lab run stack-review-python-django-20261220); all four starting-point commands exited 0 and installed Django 6.1.4\",\n+  \"evidence_status\": \"documentation-reviewed; commands not executed\",\n   \"starting_points\": [\n     {\n       \"name\": \"uv environment plus native Django project generator\",\n"
+        }
+      }
+    }
+  ]
+}

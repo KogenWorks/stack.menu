@@ -14,7 +14,7 @@ const firstThree = [
   '(cd {{app}} && uv add django && uv run django-admin startproject config . && uv run python manage.py check)',
   '(cd {{app}} && uv run python manage.py test)',
 ];
-const profileWithoutRunCommandAndNote = '7023a1bf92157621501e5aed7cc9a6ba97e70c9b86b9a7e432e772afbef7eaea';
+const profileWithoutRunCommandAndNote = '1af0fc02722b40d8a1debabd76713638e38f7afc6a31371efb6c1946750cd85f';
 const runserver = 'uv run python manage.py runserver 127.0.0.1:8000';
 const uvDir = path.join(os.tmpdir(), 'finish-django-generation-after-http-success-uv');
 const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -76,10 +76,17 @@ Then(P + 'the first three Django commands and the rest of the Django profile are
   assert.deepEqual(point.commands.slice(0, 3), firstThree, P + 'first three commands of ' + profile);
   assert.equal(point.commands.length, 4, P + 'command count of ' + profile);
   assert.equal(point.notes.length, 4, P + 'note count of ' + profile);
+  assert.equal(data.reviewed_on, '2026-12-20', P + 'reviewed_on of ' + profile);
+  assert.ok(typeof data.evidence_status === 'string' && data.evidence_status.includes('Executed 2026-12-20'), P + 'evidence_status of ' + profile);
+  const sourcesJson = JSON.stringify(data.sources);
+  assert.ok(sourcesJson.includes('docs.djangoproject.com/en/6.1/') && !sourcesJson.includes('docs.djangoproject.com/en/6.0/'), P + 'sources of ' + profile);
+  delete data.reviewed_on;
+  delete data.evidence_status;
+  delete data.sources;
   point.commands = point.commands.slice(0, 3);
   point.notes = point.notes.slice(0, 3);
   const digest = crypto.createHash('sha256').update(JSON.stringify(data)).digest('hex');
-  assert.equal(digest, profileWithoutRunCommandAndNote, P + 'profile apart from the fourth command and the fourth note changed');
+  assert.equal(digest, profileWithoutRunCommandAndNote, P + 'profile apart from the fourth command, fourth note, reviewed_on, evidence_status and sources changed');
 });
 
 Then(P + 'the fourth Django command serves the generated config.wsgi application once with wsgiref on loopback port 0 and releases its listener', { timeout: -1 }, function () {
