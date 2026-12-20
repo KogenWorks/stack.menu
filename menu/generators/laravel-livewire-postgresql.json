@@ -1,7 +1,7 @@
 {
   "profile_id": "laravel-livewire-postgresql",
-  "reviewed_on": "2026-10-23",
-  "evidence_status": "documentation-reviewed; commands not executed",
+  "reviewed_on": "2026-12-20",
+  "evidence_status": "Executed 2026-12-20 on macOS 26.7.3 arm64 (Mac Studio), PHP 8.6.1 (built from php.net source with pdo_pgsql), Composer 2.11.4, Node 24.21.0, PostgreSQL 17.11: composer global require laravel/installer installed Laravel Installer 5.33.0; laravel new generated Laravel 13.48.0 with Livewire 4.4.13, Fortify 1.45.0 and Pest 5.4.0; npm install, npm run build and php artisan test (38 passed) ran; createdb, php artisan migrate and the tests against a PostgreSQL test database also passed; pint, composer audit and npm audit clean. composer run dev was not run. The install:api, make:model and Livewire follow-ups were run.",
   "starting_points": [
     {
       "name": "Laravel installer with Livewire starter kit",
@@ -12,6 +12,7 @@
         "Configure ignored .env with the intended development database and secrets, review generated migrations, then migrate and build assets. Resume a failed installer database step from the generated project after correcting configuration; do not overwrite the project."
       ],
       "commands": [
+        "composer global require laravel/installer",
         "laravel new {{app}} --livewire --database=pgsql --pest --no-boost --no-interaction",
         "(cd {{app}} && npm install && npm run build)",
         "(cd {{app}} && php artisan test)",

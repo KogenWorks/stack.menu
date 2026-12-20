@@ -1,0 +1,51 @@
+{
+  "correct": {
+    "files": {
+      "menu/generators/laravel-livewire-postgresql.json": {
+        "patch": "--- a/menu/generators/laravel-livewire-postgresql.json\n+++ b/menu/generators/laravel-livewire-postgresql.json\n@@ -1,6 +1,6 @@\n {\n   \"profile_id\": \"laravel-livewire-postgresql\",\n-  \"reviewed_on\": \"2026-10-23\",\n-  \"evidence_status\": \"documentation-reviewed; commands not executed\",\n+  \"reviewed_on\": \"2026-12-20\",\n+  \"evidence_status\": \"Executed 2026-12-20 on macOS with PHP 8.6.1 and Composer 2.11.4; composer global require laravel/installer, laravel new, npm install, npm run build and php artisan test passed\",\n   \"starting_points\": [\n     {\n@@ -12,6 +12,7 @@\n         \"Configure ignored .env with the intended development database and secrets, review generated migrations, then migrate and build assets. Resume a failed installer database step from the generated project after correcting configuration; do not overwrite the project.\"\n       ],\n       \"commands\": [\n+        \"composer global require laravel/installer\",\n         \"laravel new {{app}} --livewire --database=pgsql --pest --no-boost --no-interaction\",\n         \"(cd {{app}} && npm install && npm run build)\",\n         \"(cd {{app}} && php artisan test)\",\n"
+      }
+    }
+  },
+  "wrong": [
+    {
+      "name": "omit composer global require laravel/installer",
+      "scenario": "The starting point installs the installer first",
+      "step": "Then laravel-starting-point-installs-its-installer: the published \"laravel-livewire-postgresql\" first starting point has first command \"composer global require laravel/installer\" followed by the \"laravel new\" command",
+      "files": {
+        "menu/generators/laravel-livewire-postgresql.json": {
+          "patch": "--- a/menu/generators/laravel-livewire-postgresql.json\n+++ b/menu/generators/laravel-livewire-postgresql.json\n@@ -12,7 +12,6 @@\n         \"Configure ignored .env with the intended development database and secrets, review generated migrations, then migrate and build assets. Resume a failed installer database step from the generated project after correcting configuration; do not overwrite the project.\"\n       ],\n       \"commands\": [\n-        \"composer global require laravel/installer\",\n         \"laravel new {{app}} --livewire --database=pgsql --pest --no-boost --no-interaction\",\n         \"(cd {{app}} && npm install && npm run build)\",\n         \"(cd {{app}} && php artisan test)\",\n"
+        }
+      }
+    },
+    {
+      "name": "omit laravel new command after installer",
+      "scenario": "The starting point installs the installer first",
+      "step": "Then laravel-starting-point-installs-its-installer: the published \"laravel-livewire-postgresql\" first starting point has first command \"composer global require laravel/installer\" followed by the \"laravel new\" command",
+      "files": {
+        "menu/generators/laravel-livewire-postgresql.json": {
+          "patch": "--- a/menu/generators/laravel-livewire-postgresql.json\n+++ b/menu/generators/laravel-livewire-postgresql.json\n@@ -13,7 +13,6 @@\n       ],\n       \"commands\": [\n         \"composer global require laravel/installer\",\n-        \"laravel new {{app}} --livewire --database=pgsql --pest --no-boost --no-interaction\",\n         \"(cd {{app}} && npm install && npm run build)\",\n         \"(cd {{app}} && php artisan test)\",\n         \"(cd {{app}} && composer run dev)\"\n"
+        }
+      }
+    },
+    {
+      "name": "keep old reviewed_on date",
+      "scenario": "The profile says when it was run",
+      "step": "Then laravel-starting-point-installs-its-installer: the published \"laravel-livewire-postgresql\" profile has reviewed_on \"2026-12-20\" and evidence_status containing \"Executed 2026-12-20\"",
+      "files": {
+        "menu/generators/laravel-livewire-postgresql.json": {
+          "patch": "--- a/menu/generators/laravel-livewire-postgresql.json\n+++ b/menu/generators/laravel-livewire-postgresql.json\n@@ -1,6 +1,6 @@\n {\n   \"profile_id\": \"laravel-livewire-postgresql\",\n-  \"reviewed_on\": \"2026-12-20\",\n+  \"reviewed_on\": \"2026-10-23\",\n   \"evidence_status\": \"Executed 2026-12-20 on macOS with PHP 8.6.1 and Composer 2.11.4; composer global require laravel/installer, laravel new, npm install, npm run build and php artisan test passed\",\n   \"starting_points\": [\n     {\n"
+        }
+      }
+    },
+    {
+      "name": "keep not-executed evidence_status",
+      "scenario": "The profile says when it was run",
+      "step": "Then laravel-starting-point-installs-its-installer: the published \"laravel-livewire-postgresql\" profile has reviewed_on \"2026-12-20\" and evidence_status containing \"Executed 2026-12-20\"",
+      "files": {
+        "menu/generators/laravel-livewire-postgresql.json": {
+          "patch": "--- a/menu/generators/laravel-livewire-postgresql.json\n+++ b/menu/generators/laravel-livewire-postgresql.json\n@@ -1,6 +1,6 @@\n {\n   \"profile_id\": \"laravel-livewire-postgresql\",\n   \"reviewed_on\": \"2026-12-20\",\n-  \"evidence_status\": \"Executed 2026-12-20 on macOS with PHP 8.6.1 and Composer 2.11.4; composer global require laravel/installer, laravel new, npm install, npm run build and php artisan test passed\",\n+  \"evidence_status\": \"documentation-reviewed; commands not executed\",\n   \"starting_points\": [\n     {\n"
+        }
+      }
+    }
+  ]
+}
