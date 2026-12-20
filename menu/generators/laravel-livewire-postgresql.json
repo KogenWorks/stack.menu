@@ -149,23 +149,23 @@
   "sources": [
     {
       "title": "Laravel 13 API routing and install:api behavior",
-      "url": "https://laravel.com/framework/docs/13.x/routing"
+      "url": "https://laravel.com/php/docs/13.x/routing"
     },
     {
       "title": "Laravel 13 Sanctum tokens, SPA sessions and CSRF",
-      "url": "https://laravel.com/framework/docs/13.x/sanctum"
+      "url": "https://laravel.com/php/docs/13.x/sanctum"
     },
     {
       "title": "Laravel 13 Passport and OAuth2 selection",
-      "url": "https://laravel.com/framework/docs/13.x/passport"
+      "url": "https://laravel.com/php/docs/13.x/passport"
     },
     {
       "title": "Laravel starter kits",
-      "url": "https://laravel.com/framework/docs/13.x/starter-kits"
+      "url": "https://laravel.com/php/docs/13.x/starter-kits"
     },
     {
       "title": "Laravel installation",
-      "url": "https://laravel.com/framework/docs/13.x/installation"
+      "url": "https://laravel.com/php/docs/13.x/installation"
     },
     {
       "title": "Laravel installer source: flags and optional commits",
@@ -173,11 +173,11 @@
     },
     {
       "title": "Eloquent model generation",
-      "url": "https://laravel.com/framework/docs/13.x/eloquent"
+      "url": "https://laravel.com/php/docs/13.x/eloquent"
     },
     {
       "title": "Laravel migrations",
-      "url": "https://laravel.com/framework/docs/13.x/migrations"
+      "url": "https://laravel.com/php/docs/13.x/migrations"
     },
     {
       "title": "Livewire 4 component generation",
@@ -185,15 +185,15 @@
     },
     {
       "title": "Laravel policy generation",
-      "url": "https://laravel.com/framework/docs/13.x/authorization"
+      "url": "https://laravel.com/php/docs/13.x/authorization"
     },
     {
       "title": "Laravel Boost",
-      "url": "https://laravel.com/framework/docs/13.x/boost"
+      "url": "https://laravel.com/php/docs/13.x/boost"
     },
     {
       "title": "Laravel Dusk",
-      "url": "https://laravel.com/framework/docs/13.x/dusk"
+      "url": "https://laravel.com/php/docs/13.x/dusk"
     }
   ],
   "integration_steps": [

@@ -285,79 +285,79 @@
   "sources": [
     {
       "title": "Mix new project task",
-      "url": "https://hexdocs.pm/mix/Mix.Tasks.New.html"
+      "url": "https://mix.hexdocs.pm/Mix.Tasks.New.html"
     },
     {
       "title": "Mix local Hex installer",
-      "url": "https://hexdocs.pm/mix/Mix.Tasks.Local.Hex.html"
+      "url": "https://mix.hexdocs.pm/Mix.Tasks.Local.Hex.html"
     },
     {
       "title": "Phoenix prerequisites and generator installation",
-      "url": "https://hexdocs.pm/phoenix/installation.html"
+      "url": "https://phoenix.hexdocs.pm/installation.html"
     },
     {
       "title": "Phoenix first application and generated setup",
-      "url": "https://hexdocs.pm/phoenix/up_and_running.html"
+      "url": "https://phoenix.hexdocs.pm/up_and_running.html"
     },
     {
       "title": "Phoenix new project task and switches",
-      "url": "https://hexdocs.pm/phoenix/Mix.Tasks.Phx.New.html"
+      "url": "https://phoenix.hexdocs.pm/Mix.Tasks.Phx.New.html"
     },
     {
       "title": "Phoenix authentication generator",
-      "url": "https://hexdocs.pm/phoenix/Mix.Tasks.Phx.Gen.Auth.html"
+      "url": "https://phoenix.hexdocs.pm/Mix.Tasks.Phx.Gen.Auth.html"
     },
     {
       "title": "Phoenix LiveView resource generator",
-      "url": "https://hexdocs.pm/phoenix/Mix.Tasks.Phx.Gen.Live.html"
+      "url": "https://phoenix.hexdocs.pm/Mix.Tasks.Phx.Gen.Live.html"
     },
     {
       "title": "Phoenix HTML resource generator",
-      "url": "https://hexdocs.pm/phoenix/Mix.Tasks.Phx.Gen.Html.html"
+      "url": "https://phoenix.hexdocs.pm/Mix.Tasks.Phx.Gen.Html.html"
     },
     {
       "title": "Phoenix JSON resource generator",
-      "url": "https://hexdocs.pm/phoenix/Mix.Tasks.Phx.Gen.Json.html"
+      "url": "https://phoenix.hexdocs.pm/Mix.Tasks.Phx.Gen.Json.html"
     },
     {
       "title": "Phoenix context generator",
-      "url": "https://hexdocs.pm/phoenix/Mix.Tasks.Phx.Gen.Context.html"
+      "url": "https://phoenix.hexdocs.pm/Mix.Tasks.Phx.Gen.Context.html"
     },
     {
       "title": "Phoenix schema generator",
-      "url": "https://hexdocs.pm/phoenix/Mix.Tasks.Phx.Gen.Schema.html"
+      "url": "https://phoenix.hexdocs.pm/Mix.Tasks.Phx.Gen.Schema.html"
     },
     {
       "title": "Ecto migration generator",
-      "url": "https://hexdocs.pm/ecto_sql/Mix.Tasks.Ecto.Gen.Migration.html"
+      "url": "https://ecto-sql.hexdocs.pm/Mix.Tasks.Ecto.Gen.Migration.html"
     },
     {
       "title": "Ecto migration behavior",
-      "url": "https://hexdocs.pm/ecto_sql/Ecto.Migration.html"
+      "url": "https://ecto-sql.hexdocs.pm/Ecto.Migration.html"
     },
     {
       "title": "Phoenix release generator",
-      "url": "https://hexdocs.pm/phoenix/Mix.Tasks.Phx.Gen.Release.html"
+      "url": "https://phoenix.hexdocs.pm/Mix.Tasks.Phx.Gen.Release.html"
     },
     {
       "title": "usage_rules configuration and dependency guidance",
-      "url": "https://hexdocs.pm/usage_rules/readme.html"
+      "url": "https://usage-rules.hexdocs.pm/readme.html"
     },
     {
       "title": "usage_rules synchronization task",
-      "url": "https://hexdocs.pm/usage_rules/Mix.Tasks.UsageRules.Sync.html"
+      "url": "https://usage-rules.hexdocs.pm/Mix.Tasks.UsageRules.Sync.html"
     },
     {
       "title": "Oban persistence and installation overview",
-      "url": "https://hexdocs.pm/oban/Oban.html"
+      "url": "https://oban.hexdocs.pm/Oban.html"
     },
     {
       "title": "PhoenixTest.Playwright setup and scope",
-      "url": "https://hexdocs.pm/phoenix_test_playwright/readme.html"
+      "url": "https://phoenix-test-playwright.hexdocs.pm/readme.html"
     },
     {
       "title": "Phoenix release deployment guide",
-      "url": "https://hexdocs.pm/phoenix/releases.html"
+      "url": "https://phoenix.hexdocs.pm/releases.html"
     }
   ]
 }
