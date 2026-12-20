@@ -115,7 +115,7 @@ test('Kotlin Android CLI supplies create, build, test and run commands', () => {
   const data = readJson('menu/generators/kotlin-compose-android.json');
   const point = data.starting_points.find(startingPoint => startingPoint.name === 'Official Android CLI project templates');
   assert.deepEqual(point.commands, [
-    'android create --name="{{app}}" --output="{{app}}"',
+    `android create --name="{{app}}" --output="{{app}}" && (cd "{{app}}" && perl -pi -e 's/gradle-[0-9.]+-bin[.]zip/gradle-9.9.4-bin.zip/; s/^distributionSha256Sum=.*/distributionSha256Sum=b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b/' gradle/wrapper/gradle-wrapper.properties && perl -pi -e 's/^androidGradlePlugin = .*/androidGradlePlugin = "9.5.3"/; s/^kotlin = .*/kotlin = "2.5.0"/; s/^androidxComposeBom = .*/androidxComposeBom = "2026.12.00"/; s/^androidxCore = .*/androidxCore = "1.20.0"/; s/^androidxLifecycle = .*/androidxLifecycle = "2.11.1"/; s/^androidxActivity = .*/androidxActivity = "1.13.1"/; s/^nav3Core = .*/nav3Core = "1.2.2"/; s/^lifecycleViewmodelNav3 = .*/lifecycleViewmodelNav3 = "2.11.1"/; s/^coroutines = .*/coroutines = "1.11.0"/' gradle/libs.versions.toml && perl -pi -e 's/compileSdk = 37$/compileSdk { version = release(37) { minorApiLevel = 2 } }/' app/build.gradle.kts)`,
     '(cd "{{app}}" && ./gradlew assembleDebug)',
     '(cd "{{app}}" && ./gradlew testDebugUnitTest)',
     '(cd "{{app}}" && android run :app)',

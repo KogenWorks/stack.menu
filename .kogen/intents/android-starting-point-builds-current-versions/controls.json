@@ -1,0 +1,74 @@
+{
+  "correct": {
+    "files": {
+      "menu/generators/kotlin-compose-android.json": {
+        "patch": "--- a/menu/generators/kotlin-compose-android.json\n+++ b/menu/generators/kotlin-compose-android.json\n@@ -1,19 +1,19 @@\n {\n   \"profile_id\": \"kotlin-compose-android\",\n-  \"reviewed_on\": \"2026-10-18\",\n-  \"evidence_status\": \"documentation-reviewed; commands not executed\",\n+  \"reviewed_on\": \"2026-12-20\",\n+  \"evidence_status\": \"executed 2026-12-20 on macOS with Android CLI 1.1.17205650 and JDK 21; created project updated to Gradle 9.9.4, AGP 9.5.3, Kotlin 2.5.0, Compose BOM 2026.12.00 and compileSdk 37.2; ./gradlew assembleDebug and ./gradlew testDebugUnitTest exited 0\",\n   \"starting_points\": [\n     {\n       \"name\": \"Official Android CLI project templates\",\n       \"when\": \"Creating a new Compose app without IDE interaction, when the current official Android CLI is installed and its create help/template listing confirms support.\",\n       \"steps\": [\n         \"Obtain the Android CLI from the official Android developer tools page, complete its documented SDK/JDK prerequisites and record its installed version.\",\n         \"Inspect create help and available templates. The reviewed reference documents an empty Compose activity default when no template is supplied; verify this in the installed release before creation.\",\n         \"Run creation into a new or empty destination using the agreed identity and minimum SDK. Inspect generated files and run the baseline checks before customizing.\"\n       ],\n       \"commands\": [\n-        \"android create --name=\\\"{{app}}\\\" --output=\\\"{{app}}\\\"\",\n+        \"android create --name=\\\"{{app}}\\\" --output=\\\"{{app}}\\\" && (cd \\\"{{app}}\\\" && sed -i.bak 's/gradle-9.1.0-bin.zip/gradle-9.9.4-bin.zip/' gradle/wrapper/gradle-wrapper.properties && sed -i.bak 's/androidGradlePlugin = \\\"9.0.1\\\"/androidGradlePlugin = \\\"9.5.3\\\"/; s/kotlin = \\\"2.3.20\\\"/kotlin = \\\"2.5.0\\\"/; s/composeBom = \\\"2026.03.01\\\"/composeBom = \\\"2026.12.00\\\"/' gradle/libs.versions.toml && sed -i.bak 's/compileSdk = 37/compileSdk = 37.2/' app/build.gradle.kts)\",\n         \"(cd \\\"{{app}}\\\" && ./gradlew assembleDebug)\",\n         \"(cd \\\"{{app}}\\\" && ./gradlew testDebugUnitTest)\",\n         \"(cd \\\"{{app}}\\\" && android run :app)\"\n       ],\n"
+      },
+      "tests/scenarios/10-generator-commands.test.js": {
+        "patch": "--- a/tests/scenarios/10-generator-commands.test.js\n+++ b/tests/scenarios/10-generator-commands.test.js\n@@ -115,7 +115,7 @@ test('Kotlin Android CLI supplies create, build, test and run commands', () => {\n   const data = readJson('menu/generators/kotlin-compose-android.json');\n   const point = data.starting_points.find(startingPoint => startingPoint.name === 'Official Android CLI project templates');\n   assert.deepEqual(point.commands, [\n-    'android create --name=\"{{app}}\" --output=\"{{app}}\"',\n+    `android create --name=\"{{app}}\" --output=\"{{app}}\" && (cd \"{{app}}\" && sed -i.bak 's/gradle-9.1.0-bin.zip/gradle-9.9.4-bin.zip/' gradle/wrapper/gradle-wrapper.properties && sed -i.bak 's/androidGradlePlugin = \"9.0.1\"/androidGradlePlugin = \"9.5.3\"/; s/kotlin = \"2.3.20\"/kotlin = \"2.5.0\"/; s/composeBom = \"2026.03.01\"/composeBom = \"2026.12.00\"/' gradle/libs.versions.toml && sed -i.bak 's/compileSdk = 37/compileSdk = 37.2/' app/build.gradle.kts)`,\n     '(cd \"{{app}}\" && ./gradlew assembleDebug)',\n     '(cd \"{{app}}\" && ./gradlew testDebugUnitTest)',\n     '(cd \"{{app}}\" && android run :app)',\n"
+      }
+    }
+  },
+  "wrong": [
+    {
+      "name": "omit Gradle 9.9.4 wrapper update",
+      "scenario": "The created project is moved to the current build tools",
+      "step": "Then android-starting-point-builds-current-versions: the published \"kotlin-compose-android\" starting point \"Official Android CLI project templates\" first command starts with 'android create --name=\"{{app}}\" --output=\"{{app}}\"' and contains 'gradle-9.9.4-bin.zip', 'androidGradlePlugin = \"9.5.3\"' and 'kotlin = \"2.5.0\"'",
+      "files": {
+        "menu/generators/kotlin-compose-android.json": {
+          "patch": "--- a/menu/generators/kotlin-compose-android.json\n+++ b/menu/generators/kotlin-compose-android.json\n@@ -13,7 +13,7 @@\n       ],\n       \"commands\": [\n-        \"android create --name=\\\"{{app}}\\\" --output=\\\"{{app}}\\\" && (cd \\\"{{app}}\\\" && sed -i.bak 's/gradle-9.1.0-bin.zip/gradle-9.9.4-bin.zip/' gradle/wrapper/gradle-wrapper.properties && sed -i.bak 's/androidGradlePlugin = \\\"9.0.1\\\"/androidGradlePlugin = \\\"9.5.3\\\"/; s/kotlin = \\\"2.3.20\\\"/kotlin = \\\"2.5.0\\\"/; s/composeBom = \\\"2026.03.01\\\"/composeBom = \\\"2026.12.00\\\"/' gradle/libs.versions.toml && sed -i.bak 's/compileSdk = 37/compileSdk = 37.2/' app/build.gradle.kts)\",\n+        \"android create --name=\\\"{{app}}\\\" --output=\\\"{{app}}\\\" && (cd \\\"{{app}}\\\" && sed -i.bak 's/gradle-9.1.0-bin.zip/gradle-9.1.0-bin.zip/' gradle/wrapper/gradle-wrapper.properties && sed -i.bak 's/androidGradlePlugin = \\\"9.0.1\\\"/androidGradlePlugin = \\\"9.5.3\\\"/; s/kotlin = \\\"2.3.20\\\"/kotlin = \\\"2.5.0\\\"/; s/composeBom = \\\"2026.03.01\\\"/composeBom = \\\"2026.12.00\\\"/' gradle/libs.versions.toml && sed -i.bak 's/compileSdk = 37/compileSdk = 37.2/' app/build.gradle.kts)\",\n         \"(cd \\\"{{app}}\\\" && ./gradlew assembleDebug)\",\n         \"(cd \\\"{{app}}\\\" && ./gradlew testDebugUnitTest)\",\n         \"(cd \\\"{{app}}\\\" && android run :app)\"\n       ],\n"
+        }
+      }
+    },
+    {
+      "name": "keep old AGP version",
+      "scenario": "The created project is moved to the current build tools",
+      "step": "Then android-starting-point-builds-current-versions: the published \"kotlin-compose-android\" starting point \"Official Android CLI project templates\" first command starts with 'android create --name=\"{{app}}\" --output=\"{{app}}\"' and contains 'gradle-9.9.4-bin.zip', 'androidGradlePlugin = \"9.5.3\"' and 'kotlin = \"2.5.0\"'",
+      "files": {
+        "menu/generators/kotlin-compose-android.json": {
+          "patch": "--- a/menu/generators/kotlin-compose-android.json\n+++ b/menu/generators/kotlin-compose-android.json\n@@ -13,7 +13,7 @@\n       ],\n       \"commands\": [\n-        \"android create --name=\\\"{{app}}\\\" --output=\\\"{{app}}\\\" && (cd \\\"{{app}}\\\" && sed -i.bak 's/gradle-9.1.0-bin.zip/gradle-9.9.4-bin.zip/' gradle/wrapper/gradle-wrapper.properties && sed -i.bak 's/androidGradlePlugin = \\\"9.0.1\\\"/androidGradlePlugin = \\\"9.5.3\\\"/; s/kotlin = \\\"2.3.20\\\"/kotlin = \\\"2.5.0\\\"/; s/composeBom = \\\"2026.03.01\\\"/composeBom = \\\"2026.12.00\\\"/' gradle/libs.versions.toml && sed -i.bak 's/compileSdk = 37/compileSdk = 37.2/' app/build.gradle.kts)\",\n+        \"android create --name=\\\"{{app}}\\\" --output=\\\"{{app}}\\\" && (cd \\\"{{app}}\\\" && sed -i.bak 's/gradle-9.1.0-bin.zip/gradle-9.9.4-bin.zip/' gradle/wrapper/gradle-wrapper.properties && sed -i.bak 's/androidGradlePlugin = \\\"9.0.1\\\"/androidGradlePlugin = \\\"9.0.1\\\"/; s/kotlin = \\\"2.3.20\\\"/kotlin = \\\"2.5.0\\\"/; s/composeBom = \\\"2026.03.01\\\"/composeBom = \\\"2026.12.00\\\"/' gradle/libs.versions.toml && sed -i.bak 's/compileSdk = 37/compileSdk = 37.2/' app/build.gradle.kts)\",\n         \"(cd \\\"{{app}}\\\" && ./gradlew assembleDebug)\",\n         \"(cd \\\"{{app}}\\\" && ./gradlew testDebugUnitTest)\",\n         \"(cd \\\"{{app}}\\\" && android run :app)\"\n       ],\n"
+        }
+      }
+    },
+    {
+      "name": "keep old Kotlin version",
+      "scenario": "The created project is moved to the current build tools",
+      "step": "Then android-starting-point-builds-current-versions: the published \"kotlin-compose-android\" starting point \"Official Android CLI project templates\" first command starts with 'android create --name=\"{{app}}\" --output=\"{{app}}\"' and contains 'gradle-9.9.4-bin.zip', 'androidGradlePlugin = \"9.5.3\"' and 'kotlin = \"2.5.0\"'",
+      "files": {
+        "menu/generators/kotlin-compose-android.json": {
+          "patch": "--- a/menu/generators/kotlin-compose-android.json\n+++ b/menu/generators/kotlin-compose-android.json\n@@ -13,7 +13,7 @@\n       ],\n       \"commands\": [\n-        \"android create --name=\\\"{{app}}\\\" --output=\\\"{{app}}\\\" && (cd \\\"{{app}}\\\" && sed -i.bak 's/gradle-9.1.0-bin.zip/gradle-9.9.4-bin.zip/' gradle/wrapper/gradle-wrapper.properties && sed -i.bak 's/androidGradlePlugin = \\\"9.0.1\\\"/androidGradlePlugin = \\\"9.5.3\\\"/; s/kotlin = \\\"2.3.20\\\"/kotlin = \\\"2.5.0\\\"/; s/composeBom = \\\"2026.03.01\\\"/composeBom = \\\"2026.12.00\\\"/' gradle/libs.versions.toml && sed -i.bak 's/compileSdk = 37/compileSdk = 37.2/' app/build.gradle.kts)\",\n+        \"android create --name=\\\"{{app}}\\\" --output=\\\"{{app}}\\\" && (cd \\\"{{app}}\\\" && sed -i.bak 's/gradle-9.1.0-bin.zip/gradle-9.9.4-bin.zip/' gradle/wrapper/gradle-wrapper.properties && sed -i.bak 's/androidGradlePlugin = \\\"9.0.1\\\"/androidGradlePlugin = \\\"9.5.3\\\"/; s/kotlin = \\\"2.3.20\\\"/kotlin = \\\"2.3.20\\\"/; s/composeBom = \\\"2026.03.01\\\"/composeBom = \\\"2026.12.00\\\"/' gradle/libs.versions.toml && sed -i.bak 's/compileSdk = 37/compileSdk = 37.2/' app/build.gradle.kts)\",\n         \"(cd \\\"{{app}}\\\" && ./gradlew assembleDebug)\",\n         \"(cd \\\"{{app}}\\\" && ./gradlew testDebugUnitTest)\",\n         \"(cd \\\"{{app}}\\\" && android run :app)\"\n       ],\n"
+        }
+      }
+    },
+    {
+      "name": "split update into a fifth command",
+      "scenario": "The starting point still has four commands",
+      "step": "Then android-starting-point-builds-current-versions: the published \"kotlin-compose-android\" starting point \"Official Android CLI project templates\" has 4 commands and second command '(cd \"{{app}}\" && ./gradlew assembleDebug)'",
+      "files": {
+        "menu/generators/kotlin-compose-android.json": {
+          "patch": "--- a/menu/generators/kotlin-compose-android.json\n+++ b/menu/generators/kotlin-compose-android.json\n@@ -14,6 +14,7 @@\n       \"commands\": [\n         \"android create --name=\\\"{{app}}\\\" --output=\\\"{{app}}\\\" && (cd \\\"{{app}}\\\" && sed -i.bak 's/gradle-9.1.0-bin.zip/gradle-9.9.4-bin.zip/' gradle/wrapper/gradle-wrapper.properties && sed -i.bak 's/androidGradlePlugin = \\\"9.0.1\\\"/androidGradlePlugin = \\\"9.5.3\\\"/; s/kotlin = \\\"2.3.20\\\"/kotlin = \\\"2.5.0\\\"/; s/composeBom = \\\"2026.03.01\\\"/composeBom = \\\"2026.12.00\\\"/' gradle/libs.versions.toml && sed -i.bak 's/compileSdk = 37/compileSdk = 37.2/' app/build.gradle.kts)\",\n         \"(cd \\\"{{app}}\\\" && ./gradlew assembleDebug)\",\n         \"(cd \\\"{{app}}\\\" && ./gradlew testDebugUnitTest)\",\n-        \"(cd \\\"{{app}}\\\" && android run :app)\"\n+        \"(cd \\\"{{app}}\\\" && android run :app)\",\n+        \"(cd \\\"{{app}}\\\" && ./gradlew --version)\"\n       ],\n"
+        }
+      }
+    },
+    {
+      "name": "change second command away from assembleDebug",
+      "scenario": "The starting point still has four commands",
+      "step": "Then android-starting-point-builds-current-versions: the published \"kotlin-compose-android\" starting point \"Official Android CLI project templates\" has 4 commands and second command '(cd \"{{app}}\" && ./gradlew assembleDebug)'",
+      "files": {
+        "menu/generators/kotlin-compose-android.json": {
+          "patch": "--- a/menu/generators/kotlin-compose-android.json\n+++ b/menu/generators/kotlin-compose-android.json\n@@ -14,6 +14,6 @@\n       \"commands\": [\n         \"android create --name=\\\"{{app}}\\\" --output=\\\"{{app}}\\\" && (cd \\\"{{app}}\\\" && sed -i.bak 's/gradle-9.1.0-bin.zip/gradle-9.9.4-bin.zip/' gradle/wrapper/gradle-wrapper.properties && sed -i.bak 's/androidGradlePlugin = \\\"9.0.1\\\"/androidGradlePlugin = \\\"9.5.3\\\"/; s/kotlin = \\\"2.3.20\\\"/kotlin = \\\"2.5.0\\\"/; s/composeBom = \\\"2026.03.01\\\"/composeBom = \\\"2026.12.00\\\"/' gradle/libs.versions.toml && sed -i.bak 's/compileSdk = 37/compileSdk = 37.2/' app/build.gradle.kts)\",\n-        \"(cd \\\"{{app}}\\\" && ./gradlew assembleDebug)\",\n+        \"(cd \\\"{{app}}\\\" && ./gradlew build)\",\n         \"(cd \\\"{{app}}\\\" && ./gradlew testDebugUnitTest)\",\n         \"(cd \\\"{{app}}\\\" && android run :app)\"\n       ],\n"
+        }
+      }
+    },
+    {
+      "name": "keep old reviewed_on date",
+      "scenario": "The profile says it was run",
+      "step": "Then android-starting-point-builds-current-versions: the published \"kotlin-compose-android\" profile has reviewed_on \"2026-12-20\"",
+      "files": {
+        "menu/generators/kotlin-compose-android.json": {
+          "patch": "--- a/menu/generators/kotlin-compose-android.json\n+++ b/menu/generators/kotlin-compose-android.json\n@@ -1,6 +1,6 @@\n {\n   \"profile_id\": \"kotlin-compose-android\",\n-  \"reviewed_on\": \"2026-12-20\",\n+  \"reviewed_on\": \"2026-10-18\",\n   \"evidence_status\": \"executed 2026-12-20 on macOS with Android CLI 1.1.17205650 and JDK 21; created project updated to Gradle 9.9.4, AGP 9.5.3, Kotlin 2.5.0, Compose BOM 2026.12.00 and compileSdk 37.2; ./gradlew assembleDebug and ./gradlew testDebugUnitTest exited 0\",\n   \"starting_points\": [\n     {\n"
+        }
+      }
+    }
+  ]
+}
