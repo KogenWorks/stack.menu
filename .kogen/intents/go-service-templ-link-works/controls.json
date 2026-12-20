@@ -1,0 +1,41 @@
+{
+  "correct": {
+    "files": {
+      "menu/generators/go-service.json": {
+        "patch": "--- a/menu/generators/go-service.json\n+++ b/menu/generators/go-service.json\n@@ -129,7 +129,7 @@\n     },\n     {\n       \"title\": \"templ CLI\",\n-      \"url\": \"https://templ.guide/commands-and-tools/cli\"\n+      \"url\": \"https://templ.guide/developer-tools/cli/\"\n     },\n     {\n       \"title\": \"GoReleaser quick start\",\n"
+      }
+    }
+  },
+  "wrong": [
+    {
+      "name": "leave dead templ CLI URL",
+      "scenario": "The profile links to the live page",
+      "step": "Then go-service-templ-link-works: the published \"go-service\" generator profile contains \"https://templ.guide/developer-tools/cli/\" and does not contain \"https://templ.guide/commands-and-tools/cli\"",
+      "files": {
+        "menu/generators/go-service.json": {
+          "patch": "--- a/menu/generators/go-service.json\n+++ b/menu/generators/go-service.json\n@@ -129,7 +129,7 @@\n     },\n     {\n       \"title\": \"templ CLI\",\n-      \"url\": \"https://templ.guide/developer-tools/cli/\"\n+      \"url\": \"https://templ.guide/commands-and-tools/cli\"\n     },\n     {\n       \"title\": \"GoReleaser quick start\",\n"
+        }
+      }
+    },
+    {
+      "name": "omit trailing slash on templ CLI URL",
+      "scenario": "The profile links to the live page",
+      "step": "Then go-service-templ-link-works: the published \"go-service\" generator profile contains \"https://templ.guide/developer-tools/cli/\" and does not contain \"https://templ.guide/commands-and-tools/cli\"",
+      "files": {
+        "menu/generators/go-service.json": {
+          "patch": "--- a/menu/generators/go-service.json\n+++ b/menu/generators/go-service.json\n@@ -129,7 +129,7 @@\n     },\n     {\n       \"title\": \"templ CLI\",\n-      \"url\": \"https://templ.guide/developer-tools/cli/\"\n+      \"url\": \"https://templ.guide/developer-tools/cli\"\n     },\n     {\n       \"title\": \"GoReleaser quick start\",\n"
+        }
+      }
+    },
+    {
+      "name": "keep both dead and live templ CLI URLs",
+      "scenario": "The profile links to the live page",
+      "step": "Then go-service-templ-link-works: the published \"go-service\" generator profile contains \"https://templ.guide/developer-tools/cli/\" and does not contain \"https://templ.guide/commands-and-tools/cli\"",
+      "files": {
+        "menu/generators/go-service.json": {
+          "patch": "--- a/menu/generators/go-service.json\n+++ b/menu/generators/go-service.json\n@@ -129,7 +129,11 @@\n     },\n     {\n       \"title\": \"templ CLI\",\n       \"url\": \"https://templ.guide/developer-tools/cli/\"\n+    },\n+    {\n+      \"title\": \"templ CLI (old)\",\n+      \"url\": \"https://templ.guide/commands-and-tools/cli\"\n     },\n     {\n       \"title\": \"GoReleaser quick start\",\n"
+        }
+      }
+    }
+  ]
+}

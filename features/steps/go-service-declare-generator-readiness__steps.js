@@ -17,7 +17,7 @@ const commands = [
     "(cd {{app}} && go test ./...)",
     "(cd {{app}} && go run .)",
 ];
-const profileWithoutDeclaration = '8e1379da374e6114ee4133d53d41b2ab8de5b72eb91cc376297907b321f36623';
+const profileWithoutDeclaration = '4eeca8c4f872c286f92f9a0f2892c6e22c04b6616fdb87cdd8f69f9cd58ffd95';
 const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const skip = /(^|\/)(node_modules|dist|\.generated|\.git|\.kogen)(\/|$)/;
 let built = null;
