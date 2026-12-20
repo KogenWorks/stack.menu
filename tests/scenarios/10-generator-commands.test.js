@@ -47,7 +47,14 @@ test('Rails Hotwire supplies create, build, test and run commands', () => {
     '(cd {{app}} && bin/rails server)',
   ]);
   const api = data.starting_points.find(startingPoint => startingPoint.name === 'Rails API-only application');
-  assert.equal(Object.hasOwn(api, 'commands'), false);
+  assert.deepEqual(api.commands, [
+    'gem install rails --no-document',
+    'rails new {{app}} --api --database=postgresql',
+    "(cd {{app}} && sed -i.bak '/image_processing/s/~> 1.2/~> 2.3/' Gemfile && rm Gemfile.bak && bundle update image_processing)",
+    '(cd {{app}} && bundle install && bin/rails db:prepare)',
+    '(cd {{app}} && bin/rails test)',
+    '(cd {{app}} && bin/rails server)',
+  ]);
 });
 
 test('Go service supplies create, build, test and run commands', () => {

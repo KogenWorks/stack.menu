@@ -44,6 +44,14 @@
     {
       "name": "Rails API-only application",
       "when": "Choose for a new API-first backend whose clients consume JSON; this is a distinct application mode from the normal Rails/Hotwire web application above.",
+      "commands": [
+        "gem install rails --no-document",
+        "rails new {{app}} --api --database=postgresql",
+        "(cd {{app}} && sed -i.bak '/image_processing/s/~> 1.2/~> 2.3/' Gemfile && rm Gemfile.bak && bundle update image_processing)",
+        "(cd {{app}} && bundle install && bin/rails db:prepare)",
+        "(cd {{app}} && bin/rails test)",
+        "(cd {{app}} && bin/rails server)"
+      ],
       "steps": [
         "Select a supported Rails/Ruby release and inspect the installed `rails new --help`; the current Rails 8.1 guide documents the --api mode.",
         "Generate into a new absent directory with PostgreSQL and API mode, then inspect generated middleware, controller base class, resource generators, database setup and tests.",

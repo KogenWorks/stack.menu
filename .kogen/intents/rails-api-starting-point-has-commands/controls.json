@@ -1,0 +1,74 @@
+{
+  "correct": {
+    "files": {
+      "menu/generators/rails-hotwire-postgresql.json": {
+        "patch": "--- a/menu/generators/rails-hotwire-postgresql.json\n+++ b/menu/generators/rails-hotwire-postgresql.json\n@@ -44,6 +44,14 @@\n     {\n       \"name\": \"Rails API-only application\",\n       \"when\": \"Choose for a new API-first backend whose clients consume JSON; this is a distinct application mode from the normal Rails/Hotwire web application above.\",\n+      \"commands\": [\n+        \"gem install rails --no-document\",\n+        \"rails new {{app}} --api --database=postgresql\",\n+        \"(cd {{app}} && sed -i.bak '/image_processing/s/~> 1.2/~> 2.3/' Gemfile && rm Gemfile.bak && bundle update image_processing)\",\n+        \"(cd {{app}} && bundle install && bin/rails db:prepare)\",\n+        \"(cd {{app}} && bin/rails test)\",\n+        \"(cd {{app}} && bin/rails server)\"\n+      ],\n       \"steps\": [\n         \"Select a supported Rails/Ruby release and inspect the installed `rails new --help`; the current Rails 8.1 guide documents the --api mode.\",\n         \"Generate into a new absent directory with PostgreSQL and API mode, then inspect generated middleware, controller base class, resource generators, database setup and tests.\",\n"
+      },
+      "tests/scenarios/10-generator-commands.test.js": {
+        "patch": "--- a/tests/scenarios/10-generator-commands.test.js\n+++ b/tests/scenarios/10-generator-commands.test.js\n@@ -48,4 +48,11 @@\n   ]);\n   const api = data.starting_points.find(startingPoint => startingPoint.name === 'Rails API-only application');\n-  assert.equal(Object.hasOwn(api, 'commands'), false);\n+  assert.deepEqual(api.commands, [\n+    'gem install rails --no-document',\n+    'rails new {{app}} --api --database=postgresql',\n+    \"(cd {{app}} && sed -i.bak '/image_processing/s/~> 1.2/~> 2.3/' Gemfile && rm Gemfile.bak && bundle update image_processing)\",\n+    '(cd {{app}} && bundle install && bin/rails db:prepare)',\n+    '(cd {{app}} && bin/rails test)',\n+    '(cd {{app}} && bin/rails server)',\n+  ]);\n });\n"
+      }
+    }
+  },
+  "wrong": [
+    {
+      "name": "omit api commands",
+      "scenario": "Rails API-only starting point supplies the six commands in order",
+      "step": "Then rails-api-starting-point-has-commands: the starting point \"Rails API-only application\" has these exact commands in order:",
+      "files": {
+        "menu/generators/rails-hotwire-postgresql.json": {
+          "patch": "--- a/menu/generators/rails-hotwire-postgresql.json\n+++ b/menu/generators/rails-hotwire-postgresql.json\n@@ -44,14 +44,6 @@\n     {\n       \"name\": \"Rails API-only application\",\n       \"when\": \"Choose for a new API-first backend whose clients consume JSON; this is a distinct application mode from the normal Rails/Hotwire web application above.\",\n-      \"commands\": [\n-        \"gem install rails --no-document\",\n-        \"rails new {{app}} --api --database=postgresql\",\n-        \"(cd {{app}} && sed -i.bak '/image_processing/s/~> 1.2/~> 2.3/' Gemfile && rm Gemfile.bak && bundle update image_processing)\",\n-        \"(cd {{app}} && bundle install && bin/rails db:prepare)\",\n-        \"(cd {{app}} && bin/rails test)\",\n-        \"(cd {{app}} && bin/rails server)\"\n-      ],\n       \"steps\": [\n         \"Select a supported Rails/Ruby release and inspect the installed `rails new --help`; the current Rails 8.1 guide documents the --api mode.\",\n         \"Generate into a new absent directory with PostgreSQL and API mode, then inspect generated middleware, controller base class, resource generators, database setup and tests.\",\n"
+        }
+      }
+    },
+    {
+      "name": "omit image_processing update in api commands",
+      "scenario": "Rails API-only starting point supplies the six commands in order",
+      "step": "Then rails-api-starting-point-has-commands: the starting point \"Rails API-only application\" has these exact commands in order:",
+      "files": {
+        "menu/generators/rails-hotwire-postgresql.json": {
+          "patch": "--- a/menu/generators/rails-hotwire-postgresql.json\n+++ b/menu/generators/rails-hotwire-postgresql.json\n@@ -47,8 +47,7 @@\n       \"commands\": [\n         \"gem install rails --no-document\",\n         \"rails new {{app}} --api --database=postgresql\",\n-        \"(cd {{app}} && sed -i.bak '/image_processing/s/~> 1.2/~> 2.3/' Gemfile && rm Gemfile.bak && bundle update image_processing)\",\n         \"(cd {{app}} && bundle install && bin/rails db:prepare)\",\n         \"(cd {{app}} && bin/rails test)\",\n         \"(cd {{app}} && bin/rails server)\"\n       ],\n"
+        }
+      }
+    },
+    {
+      "name": "omit --api flag in api commands",
+      "scenario": "Rails API-only starting point supplies the six commands in order",
+      "step": "Then rails-api-starting-point-has-commands: the starting point \"Rails API-only application\" has these exact commands in order:",
+      "files": {
+        "menu/generators/rails-hotwire-postgresql.json": {
+          "patch": "--- a/menu/generators/rails-hotwire-postgresql.json\n+++ b/menu/generators/rails-hotwire-postgresql.json\n@@ -47,5 +47,5 @@\n       \"commands\": [\n         \"gem install rails --no-document\",\n-        \"rails new {{app}} --api --database=postgresql\",\n+        \"rails new {{app}} --database=postgresql\",\n         \"(cd {{app}} && sed -i.bak '/image_processing/s/~> 1.2/~> 2.3/' Gemfile && rm Gemfile.bak && bundle update image_processing)\",\n         \"(cd {{app}} && bundle install && bin/rails db:prepare)\",\n"
+        }
+      }
+    },
+    {
+      "name": "alter first starting point commands",
+      "scenario": "Rails API-only starting point supplies the six commands in order",
+      "step": "And rails-api-starting-point-has-commands: the starting point \"rails new PostgreSQL application\" has these exact commands in order:",
+      "files": {
+        "menu/generators/rails-hotwire-postgresql.json": {
+          "patch": "--- a/menu/generators/rails-hotwire-postgresql.json\n+++ b/menu/generators/rails-hotwire-postgresql.json\n@@ -9,6 +9,6 @@\n       \"commands\": [\n         \"gem install rails --no-document\",\n-        \"rails new {{app}} --database=postgresql\",\n+        \"rails new {{app}} --api --database=postgresql\",\n         \"(cd {{app}} && sed -i.bak '/image_processing/s/~> 1.2/~> 2.3/' Gemfile && rm Gemfile.bak && bundle update image_processing)\",\n         \"(cd {{app}} && bundle install && bin/rails db:prepare)\",\n         \"(cd {{app}} && bin/rails test)\",\n"
+        }
+      }
+    },
+    {
+      "name": "keep old absent-commands assertion in scenario test",
+      "scenario": "Rails scenario test enforces the API-only commands list",
+      "step": "Then rails-api-starting-point-has-commands: the test \"Rails Hotwire supplies create, build, test and run commands\" passes on the current profile and fails when the \"Rails API-only application\" commands are absent or missing the image_processing update",
+      "files": {
+        "tests/scenarios/10-generator-commands.test.js": {
+          "patch": "--- a/tests/scenarios/10-generator-commands.test.js\n+++ b/tests/scenarios/10-generator-commands.test.js\n@@ -48,11 +48,4 @@\n   ]);\n   const api = data.starting_points.find(startingPoint => startingPoint.name === 'Rails API-only application');\n-  assert.deepEqual(api.commands, [\n-    'gem install rails --no-document',\n-    'rails new {{app}} --api --database=postgresql',\n-    \"(cd {{app}} && sed -i.bak '/image_processing/s/~> 1.2/~> 2.3/' Gemfile && rm Gemfile.bak && bundle update image_processing)\",\n-    '(cd {{app}} && bundle install && bin/rails db:prepare)',\n-    '(cd {{app}} && bin/rails test)',\n-    '(cd {{app}} && bin/rails server)',\n-  ]);\n+  assert.equal(Object.hasOwn(api, 'commands'), false);\n });\n"
+        }
+      }
+    },
+    {
+      "name": "delete api commands assertion without asserting exact list",
+      "scenario": "Rails scenario test enforces the API-only commands list",
+      "step": "Then rails-api-starting-point-has-commands: the test \"Rails Hotwire supplies create, build, test and run commands\" passes on the current profile and fails when the \"Rails API-only application\" commands are absent or missing the image_processing update",
+      "files": {
+        "tests/scenarios/10-generator-commands.test.js": {
+          "patch": "--- a/tests/scenarios/10-generator-commands.test.js\n+++ b/tests/scenarios/10-generator-commands.test.js\n@@ -48,11 +48,3 @@\n   ]);\n   const api = data.starting_points.find(startingPoint => startingPoint.name === 'Rails API-only application');\n-  assert.deepEqual(api.commands, [\n-    'gem install rails --no-document',\n-    'rails new {{app}} --api --database=postgresql',\n-    \"(cd {{app}} && sed -i.bak '/image_processing/s/~> 1.2/~> 2.3/' Gemfile && rm Gemfile.bak && bundle update image_processing)\",\n-    '(cd {{app}} && bundle install && bin/rails db:prepare)',\n-    '(cd {{app}} && bin/rails test)',\n-    '(cd {{app}} && bin/rails server)',\n-  ]);\n });\n"
+        }
+      }
+    }
+  ]
+}
