@@ -1,13 +1,14 @@
 {
   "profile_id": "typescript-next-node",
-  "reviewed_on": "2026-10-23",
-  "evidence_status": "documentation-reviewed; commands not executed",
+  "reviewed_on": "2026-12-20",
+  "evidence_status": "documentation-reviewed; executed 2026-12-20 on macOS (Darwin arm64) with Node 26.15.1 and npm 11.21.3: create-next-app 16.5.3 scaffold, dependency upgrade, npm run build, npm run lint and local dev HTTP 200 smoke check",
   "starting_points": [
     {
       "name": "create-next-app",
       "when": "A new full-stack React/Next.js application; do not rerun over an existing application.",
       "commands": [
         "npx --yes create-next-app@latest {{app}} --ts --eslint --app --src-dir --use-npm --disable-git --no-agents-md --no-agent-feedback --yes",
+        "(cd {{app}} && npm install --save-dev typescript@6.0 @types/node@latest tailwindcss@latest @tailwindcss/turbopack@latest)",
         "(cd {{app}} && npm run build)",
         "(cd {{app}} && npm run lint)",
         "(cd {{app}} && npm run dev -- --hostname 127.0.0.1)"

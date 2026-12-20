@@ -138,6 +138,7 @@ test('TypeScript Next.js Node supplies create, build, test and run commands', ()
   const point = data.starting_points.find(startingPoint => startingPoint.name === 'create-next-app');
   assert.deepEqual(point.commands, [
     'npx --yes create-next-app@latest {{app}} --ts --eslint --app --src-dir --use-npm --disable-git --no-agents-md --no-agent-feedback --yes',
+    '(cd {{app}} && npm install --save-dev typescript@6.0 @types/node@latest tailwindcss@latest @tailwindcss/turbopack@latest)',
     '(cd {{app}} && npm run build)',
     '(cd {{app}} && npm run lint)',
     '(cd {{app}} && npm run dev -- --hostname 127.0.0.1)',

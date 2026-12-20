@@ -1,0 +1,64 @@
+{
+  "correct": {
+    "files": {
+      "menu/generators/typescript-next-node.json": {
+        "patch": "--- a/menu/generators/typescript-next-node.json\n+++ b/menu/generators/typescript-next-node.json\n@@ -1,14 +1,15 @@\n {\n   \"profile_id\": \"typescript-next-node\",\n-  \"reviewed_on\": \"2026-10-23\",\n-  \"evidence_status\": \"documentation-reviewed; commands not executed\",\n+  \"reviewed_on\": \"2026-12-20\",\n+  \"evidence_status\": \"executed 2026-12-20 on macOS with Node 26.15.1 and Node 24.21.0; scaffolded, upgraded to typescript 6.0.3, @types/node 26.6.12 and tailwindcss 4.3.5, built and linted with exit 0\",\n   \"starting_points\": [\n     {\n       \"name\": \"create-next-app\",\n       \"when\": \"A new full-stack React/Next.js application; do not rerun over an existing application.\",\n       \"commands\": [\n         \"npx --yes create-next-app@latest {{app}} --ts --eslint --app --src-dir --use-npm --disable-git --no-agents-md --no-agent-feedback --yes\",\n+        \"(cd {{app}} && npm install --save-dev typescript@6.0 @types/node@latest tailwindcss@latest @tailwindcss/turbopack@latest)\",\n         \"(cd {{app}} && npm run build)\",\n         \"(cd {{app}} && npm run lint)\",\n         \"(cd {{app}} && npm run dev -- --hostname 127.0.0.1)\"\n       ],\n"
+      },
+      "tests/scenarios/10-generator-commands.test.js": {
+        "patch": "--- a/tests/scenarios/10-generator-commands.test.js\n+++ b/tests/scenarios/10-generator-commands.test.js\n@@ -138,6 +138,7 @@ test('TypeScript Next.js Node supplies create, build, test and run commands', ()\n   const point = data.starting_points.find(startingPoint => startingPoint.name === 'create-next-app');\n   assert.deepEqual(point.commands, [\n     'npx --yes create-next-app@latest {{app}} --ts --eslint --app --src-dir --use-npm --disable-git --no-agents-md --no-agent-feedback --yes',\n+    '(cd {{app}} && npm install --save-dev typescript@6.0 @types/node@latest tailwindcss@latest @tailwindcss/turbopack@latest)',\n     '(cd {{app}} && npm run build)',\n     '(cd {{app}} && npm run lint)',\n     '(cd {{app}} && npm run dev -- --hostname 127.0.0.1)',\n"
+      }
+    }
+  },
+  "wrong": [
+    {
+      "name": "omit upgrade command",
+      "scenario": "The app is upgraded right after it is scaffolded",
+      "step": "Then next-starting-point-current-versions: the published \"typescript-next-node\" starting point \"create-next-app\" has second command \"(cd {{app}} && npm install --save-dev typescript@6.0 @types/node@latest tailwindcss@latest @tailwindcss/turbopack@latest)\" followed by \"(cd {{app}} && npm run build)\"",
+      "files": {
+        "menu/generators/typescript-next-node.json": {
+          "patch": "--- a/menu/generators/typescript-next-node.json\n+++ b/menu/generators/typescript-next-node.json\n@@ -8,8 +8,7 @@\n       \"when\": \"A new full-stack React/Next.js application; do not rerun over an existing application.\",\n       \"commands\": [\n         \"npx --yes create-next-app@latest {{app}} --ts --eslint --app --src-dir --use-npm --disable-git --no-agents-md --no-agent-feedback --yes\",\n-        \"(cd {{app}} && npm install --save-dev typescript@6.0 @types/node@latest tailwindcss@latest @tailwindcss/turbopack@latest)\",\n         \"(cd {{app}} && npm run build)\",\n         \"(cd {{app}} && npm run lint)\",\n         \"(cd {{app}} && npm run dev -- --hostname 127.0.0.1)\"\n       ],\n"
+        }
+      }
+    },
+    {
+      "name": "replace build command instead of inserting before it",
+      "scenario": "The app is upgraded right after it is scaffolded",
+      "step": "Then next-starting-point-current-versions: the published \"typescript-next-node\" starting point \"create-next-app\" has second command \"(cd {{app}} && npm install --save-dev typescript@6.0 @types/node@latest tailwindcss@latest @tailwindcss/turbopack@latest)\" followed by \"(cd {{app}} && npm run build)\"",
+      "files": {
+        "menu/generators/typescript-next-node.json": {
+          "patch": "--- a/menu/generators/typescript-next-node.json\n+++ b/menu/generators/typescript-next-node.json\n@@ -9,7 +9,6 @@\n       \"commands\": [\n         \"npx --yes create-next-app@latest {{app}} --ts --eslint --app --src-dir --use-npm --disable-git --no-agents-md --no-agent-feedback --yes\",\n         \"(cd {{app}} && npm install --save-dev typescript@6.0 @types/node@latest tailwindcss@latest @tailwindcss/turbopack@latest)\",\n-        \"(cd {{app}} && npm run build)\",\n         \"(cd {{app}} && npm run lint)\",\n         \"(cd {{app}} && npm run dev -- --hostname 127.0.0.1)\"\n       ],\n"
+        }
+      }
+    },
+    {
+      "name": "place upgrade command after build command",
+      "scenario": "The app is upgraded right after it is scaffolded",
+      "step": "Then next-starting-point-current-versions: the published \"typescript-next-node\" starting point \"create-next-app\" has second command \"(cd {{app}} && npm install --save-dev typescript@6.0 @types/node@latest tailwindcss@latest @tailwindcss/turbopack@latest)\" followed by \"(cd {{app}} && npm run build)\"",
+      "files": {
+        "menu/generators/typescript-next-node.json": {
+          "patch": "--- a/menu/generators/typescript-next-node.json\n+++ b/menu/generators/typescript-next-node.json\n@@ -8,8 +8,8 @@\n       \"when\": \"A new full-stack React/Next.js application; do not rerun over an existing application.\",\n       \"commands\": [\n         \"npx --yes create-next-app@latest {{app}} --ts --eslint --app --src-dir --use-npm --disable-git --no-agents-md --no-agent-feedback --yes\",\n-        \"(cd {{app}} && npm install --save-dev typescript@6.0 @types/node@latest tailwindcss@latest @tailwindcss/turbopack@latest)\",\n         \"(cd {{app}} && npm run build)\",\n+        \"(cd {{app}} && npm install --save-dev typescript@6.0 @types/node@latest tailwindcss@latest @tailwindcss/turbopack@latest)\",\n         \"(cd {{app}} && npm run lint)\",\n         \"(cd {{app}} && npm run dev -- --hostname 127.0.0.1)\"\n       ],\n"
+        }
+      }
+    },
+    {
+      "name": "keep old reviewed_on date",
+      "scenario": "The profile says it was run",
+      "step": "Then next-starting-point-current-versions: the published \"typescript-next-node\" profile has reviewed_on \"2026-12-20\" and evidence_status containing \"executed 2026-12-20\"",
+      "files": {
+        "menu/generators/typescript-next-node.json": {
+          "patch": "--- a/menu/generators/typescript-next-node.json\n+++ b/menu/generators/typescript-next-node.json\n@@ -1,6 +1,6 @@\n {\n   \"profile_id\": \"typescript-next-node\",\n-  \"reviewed_on\": \"2026-12-20\",\n+  \"reviewed_on\": \"2026-10-23\",\n   \"evidence_status\": \"executed 2026-12-20 on macOS with Node 26.15.1 and Node 24.21.0; scaffolded, upgraded to typescript 6.0.3, @types/node 26.6.12 and tailwindcss 4.3.5, built and linted with exit 0\",\n   \"starting_points\": [\n     {\n"
+        }
+      }
+    },
+    {
+      "name": "keep not-executed evidence_status",
+      "scenario": "The profile says it was run",
+      "step": "Then next-starting-point-current-versions: the published \"typescript-next-node\" profile has reviewed_on \"2026-12-20\" and evidence_status containing \"executed 2026-12-20\"",
+      "files": {
+        "menu/generators/typescript-next-node.json": {
+          "patch": "--- a/menu/generators/typescript-next-node.json\n+++ b/menu/generators/typescript-next-node.json\n@@ -1,6 +1,6 @@\n {\n   \"profile_id\": \"typescript-next-node\",\n   \"reviewed_on\": \"2026-12-20\",\n-  \"evidence_status\": \"executed 2026-12-20 on macOS with Node 26.15.1 and Node 24.21.0; scaffolded, upgraded to typescript 6.0.3, @types/node 26.6.12 and tailwindcss 4.3.5, built and linted with exit 0\",\n+  \"evidence_status\": \"documentation-reviewed; commands not executed\",\n   \"starting_points\": [\n     {\n"
+        }
+      }
+    }
+  ]
+}
