@@ -39,7 +39,9 @@ test('Rails Hotwire supplies create, build, test and run commands', () => {
   const data = readJson('menu/generators/rails-hotwire-postgresql.json');
   const point = data.starting_points.find(startingPoint => startingPoint.name === 'rails new PostgreSQL application');
   assert.deepEqual(point.commands, [
+    'gem install rails --no-document',
     'rails new {{app}} --database=postgresql',
+    "(cd {{app}} && sed -i.bak '/image_processing/s/~> 1.2/~> 2.3/' Gemfile && rm Gemfile.bak && bundle update image_processing)",
     '(cd {{app}} && bundle install && bin/rails db:prepare)',
     '(cd {{app}} && bin/rails test)',
     '(cd {{app}} && bin/rails server)',

@@ -1,0 +1,64 @@
+{
+  "correct": {
+    "files": {
+      "menu/generators/rails-hotwire-postgresql.json": {
+        "patch": "--- a/menu/generators/rails-hotwire-postgresql.json\n+++ b/menu/generators/rails-hotwire-postgresql.json\n@@ -1,14 +1,16 @@\n {\n   \"profile_id\": \"rails-hotwire-postgresql\",\n-  \"reviewed_on\": \"2026-10-23\",\n-  \"evidence_status\": \"documentation-reviewed; commands not executed\",\n+  \"reviewed_on\": \"2026-12-20\",\n+  \"evidence_status\": \"Executed 2026-12-20 on macOS with Ruby 4.0.10 and Rails 8.1.4.1; gem install rails --no-document, rails new, image_processing update, bin/bundler-audit and bin/ci passed\",\n   \"starting_points\": [\n     {\n       \"name\": \"rails new PostgreSQL application\",\n       \"when\": \"A new server-rendered Rails application with the normal Hotwire stack.\",\n       \"commands\": [\n+        \"gem install rails --no-document\",\n         \"rails new {{app}} --database=postgresql\",\n+        \"(cd {{app}} && sed -i.bak '/image_processing/s/~> 1.2/~> 2.3/' Gemfile && rm Gemfile.bak && bundle update image_processing)\",\n         \"(cd {{app}} && bundle install && bin/rails db:prepare)\",\n         \"(cd {{app}} && bin/rails test)\",\n         \"(cd {{app}} && bin/rails server)\"\n       ],\n"
+      },
+      "tests/scenarios/10-generator-commands.test.js": {
+        "patch": "--- a/tests/scenarios/10-generator-commands.test.js\n+++ b/tests/scenarios/10-generator-commands.test.js\n@@ -40,7 +40,9 @@ test('Rails Hotwire supplies create, build, test and run commands', () => {\n   const point = data.starting_points.find(startingPoint => startingPoint.name === 'rails new PostgreSQL application');\n   assert.deepEqual(point.commands, [\n+    'gem install rails --no-document',\n     'rails new {{app}} --database=postgresql',\n+    \"(cd {{app}} && sed -i.bak '/image_processing/s/~> 1.2/~> 2.3/' Gemfile && rm Gemfile.bak && bundle update image_processing)\",\n     '(cd {{app}} && bundle install && bin/rails db:prepare)',\n     '(cd {{app}} && bin/rails test)',\n     '(cd {{app}} && bin/rails server)',\n   ]);\n"
+      }
+    }
+  },
+  "wrong": [
+    {
+      "name": "omit gem install rails command",
+      "scenario": "The starting point installs Rails first",
+      "step": "Then rails-starting-point-installs-rails-audit-clean: the published \"rails-hotwire-postgresql\" first starting point has first command \"gem install rails --no-document\"",
+      "files": {
+        "menu/generators/rails-hotwire-postgresql.json": {
+          "patch": "--- a/menu/generators/rails-hotwire-postgresql.json\n+++ b/menu/generators/rails-hotwire-postgresql.json\n@@ -8,7 +8,6 @@\n       \"when\": \"A new server-rendered Rails application with the normal Hotwire stack.\",\n       \"commands\": [\n-        \"gem install rails --no-document\",\n         \"rails new {{app}} --database=postgresql\",\n         \"(cd {{app}} && sed -i.bak '/image_processing/s/~> 1.2/~> 2.3/' Gemfile && rm Gemfile.bak && bundle update image_processing)\",\n         \"(cd {{app}} && bundle install && bin/rails db:prepare)\",\n         \"(cd {{app}} && bin/rails test)\",\n"
+        }
+      }
+    },
+    {
+      "name": "omit bundle update image_processing command",
+      "scenario": "The starting point raises the vulnerable gem",
+      "step": "Then rails-starting-point-installs-rails-audit-clean: the published \"rails-hotwire-postgresql\" first starting point has a command containing \"bundle update image_processing\" after the \"rails new\" command",
+      "files": {
+        "menu/generators/rails-hotwire-postgresql.json": {
+          "patch": "--- a/menu/generators/rails-hotwire-postgresql.json\n+++ b/menu/generators/rails-hotwire-postgresql.json\n@@ -9,7 +9,6 @@\n       \"commands\": [\n         \"gem install rails --no-document\",\n         \"rails new {{app}} --database=postgresql\",\n-        \"(cd {{app}} && sed -i.bak '/image_processing/s/~> 1.2/~> 2.3/' Gemfile && rm Gemfile.bak && bundle update image_processing)\",\n         \"(cd {{app}} && bundle install && bin/rails db:prepare)\",\n         \"(cd {{app}} && bin/rails test)\",\n         \"(cd {{app}} && bin/rails server)\"\n"
+        }
+      }
+    },
+    {
+      "name": "place bundle update image_processing before rails new",
+      "scenario": "The starting point raises the vulnerable gem",
+      "step": "Then rails-starting-point-installs-rails-audit-clean: the published \"rails-hotwire-postgresql\" first starting point has a command containing \"bundle update image_processing\" after the \"rails new\" command",
+      "files": {
+        "menu/generators/rails-hotwire-postgresql.json": {
+          "patch": "--- a/menu/generators/rails-hotwire-postgresql.json\n+++ b/menu/generators/rails-hotwire-postgresql.json\n@@ -9,7 +9,7 @@\n       \"commands\": [\n         \"gem install rails --no-document\",\n-        \"rails new {{app}} --database=postgresql\",\n         \"(cd {{app}} && sed -i.bak '/image_processing/s/~> 1.2/~> 2.3/' Gemfile && rm Gemfile.bak && bundle update image_processing)\",\n+        \"rails new {{app}} --database=postgresql\",\n         \"(cd {{app}} && bundle install && bin/rails db:prepare)\",\n         \"(cd {{app}} && bin/rails test)\",\n         \"(cd {{app}} && bin/rails server)\"\n"
+        }
+      }
+    },
+    {
+      "name": "keep old reviewed_on date",
+      "scenario": "The profile says when it was run",
+      "step": "Then rails-starting-point-installs-rails-audit-clean: the published \"rails-hotwire-postgresql\" profile has reviewed_on \"2026-12-20\" and evidence_status containing \"Executed 2026-12-20\"",
+      "files": {
+        "menu/generators/rails-hotwire-postgresql.json": {
+          "patch": "--- a/menu/generators/rails-hotwire-postgresql.json\n+++ b/menu/generators/rails-hotwire-postgresql.json\n@@ -1,6 +1,6 @@\n {\n   \"profile_id\": \"rails-hotwire-postgresql\",\n-  \"reviewed_on\": \"2026-12-20\",\n+  \"reviewed_on\": \"2026-10-23\",\n   \"evidence_status\": \"Executed 2026-12-20 on macOS with Ruby 4.0.10 and Rails 8.1.4.1; gem install rails --no-document, rails new, image_processing update, bin/bundler-audit and bin/ci passed\",\n   \"starting_points\": [\n     {\n"
+        }
+      }
+    },
+    {
+      "name": "keep not-executed evidence_status",
+      "scenario": "The profile says when it was run",
+      "step": "Then rails-starting-point-installs-rails-audit-clean: the published \"rails-hotwire-postgresql\" profile has reviewed_on \"2026-12-20\" and evidence_status containing \"Executed 2026-12-20\"",
+      "files": {
+        "menu/generators/rails-hotwire-postgresql.json": {
+          "patch": "--- a/menu/generators/rails-hotwire-postgresql.json\n+++ b/menu/generators/rails-hotwire-postgresql.json\n@@ -1,6 +1,6 @@\n {\n   \"profile_id\": \"rails-hotwire-postgresql\",\n   \"reviewed_on\": \"2026-12-20\",\n-  \"evidence_status\": \"Executed 2026-12-20 on macOS with Ruby 4.0.10 and Rails 8.1.4.1; gem install rails --no-document, rails new, image_processing update, bin/bundler-audit and bin/ci passed\",\n+  \"evidence_status\": \"documentation-reviewed; commands not executed\",\n   \"starting_points\": [\n     {\n"
+        }
+      }
+    }
+  ]
+}

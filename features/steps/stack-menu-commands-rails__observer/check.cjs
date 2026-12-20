@@ -20,7 +20,8 @@ function check(file, mode = 'all') {
   }
   if (mode === 'all' || mode === 'noninteractive') {
     if (/\b(?:read|select)\b/.test(text)) throw Error('interactive command');
-    for (const command of commands.slice(1)) if (!/\bcd\s+["']?\{\{app\}\}/.test(command)) throw Error('command does not target generated project');
+    const createIndex = commands.findIndex(c => /\brails\s+new\b/.test(c));
+    for (const command of commands.slice(createIndex >= 0 ? createIndex + 1 : 1)) if (!/\bcd\s+["']?\{\{app\}\}/.test(command)) throw Error('command does not target generated project');
   }
 }
 try { check(process.argv[2], process.argv[3]); console.log('commands accepted'); }
