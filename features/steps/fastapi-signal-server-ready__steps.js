@@ -16,7 +16,7 @@ const commands = [
   `(cd {{app}} && uv run python -c "from fastapi.testclient import TestClient; from main import app; response = TestClient(app).get('/'); assert response.status_code == 200")`,
   '(cd {{app}} && uv run fastapi dev --host 127.0.0.1)',
 ];
-const profileWithoutDeclaration = 'e8cceffa9edb615814937d89262358d4e5de8413b504b928fd54b536b9cdf220';
+const profileWithoutDeclaration = '999e0bfe5fefb0f5bf405d48bcc21e670cc04145b8630a283a744e10695c25ad';
 const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const skip = /(^|\/)(node_modules|dist|\.generated|\.git|\.kogen)(\/|$)/;
 let built = null;
@@ -54,10 +54,18 @@ Then(P + 'the declared run_ready address is the one served by the fourth FastAPI
 
 Then(P + 'the four FastAPI commands and the rest of the FastAPI profile are unchanged', { timeout: -1 }, function () {
   const data = readJson(profile);
-  assert.deepEqual(data.starting_points[0].commands, commands, P + 'FastAPI commands');
-  delete data.starting_points[0].run_ready;
+  const point = data.starting_points[0];
+  assert.deepEqual(point.commands, commands, P + 'FastAPI commands');
+  assert.equal(data.reviewed_on, '2026-12-20', P + 'reviewed_on of ' + profile);
+  assert.ok(typeof data.evidence_status === 'string' && !data.evidence_status.includes('commands not executed'), P + 'evidence_status of ' + profile);
+  assert.equal(point.notes.length, 3, P + 'note count of ' + profile);
+  assert.ok(typeof point.notes[0] === 'string' && !point.notes[0].includes('0.0.7 release') && point.notes[0].includes('0.0.10 release'), P + 'first note of ' + profile);
+  delete point.run_ready;
+  delete data.reviewed_on;
+  delete data.evidence_status;
+  point.notes = point.notes.slice(1);
   const digest = crypto.createHash('sha256').update(JSON.stringify(data)).digest('hex');
-  assert.equal(digest, profileWithoutDeclaration, P + 'FastAPI profile apart from run_ready changed');
+  assert.equal(digest, profileWithoutDeclaration, P + 'FastAPI profile apart from run_ready, reviewed_on, evidence_status and first note changed');
 });
 
 Then(P + 'run_ready is declared only on the first FastAPI starting point and the existing Go service declaration', { timeout: -1 }, function () {

@@ -17,7 +17,7 @@ const commands = [
     "(cd {{app}} && go test ./...)",
     "(cd {{app}} && go run .)",
 ];
-const profileWithoutDeclaration = 'ea05be4a28c17a0d58910cbb628719d8f82463783b4bc942ca410f848bd9f57a';
+const profileWithoutDeclaration = '8e1379da374e6114ee4133d53d41b2ab8de5b72eb91cc376297907b321f36623';
 const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const skip = /(^|\/)(node_modules|dist|\.generated|\.git|\.kogen)(\/|$)/;
 let built = null;
@@ -46,9 +46,13 @@ Then(P + 'the declared run_ready matches the address and response of the generat
 Then(P + 'the four Go service commands and the rest of the Go service profile are unchanged', { timeout: -1 }, function () {
   const data = readJson(profile);
   assert.deepEqual(data.starting_points[0].commands, commands, P + 'Go service commands');
+  assert.equal(data.reviewed_on, '2026-12-20', P + 'reviewed_on of ' + profile);
+  assert.ok(typeof data.evidence_status === 'string' && !data.evidence_status.includes('commands not executed'), P + 'evidence_status of ' + profile);
   delete data.starting_points[0].run_ready;
+  delete data.reviewed_on;
+  delete data.evidence_status;
   const digest = crypto.createHash('sha256').update(JSON.stringify(data)).digest('hex');
-  assert.equal(digest, profileWithoutDeclaration, P + 'Go service profile apart from run_ready changed');
+  assert.equal(digest, profileWithoutDeclaration, P + 'Go service profile apart from run_ready, reviewed_on and evidence_status changed');
 });
 
 Then(P + 'run_ready is declared only on the first Go service starting point and the Go CLI profile has none', { timeout: -1 }, function () {

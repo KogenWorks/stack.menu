@@ -1,7 +1,7 @@
 {
   "profile_id": "go-service",
-  "reviewed_on": "2026-10-18",
-  "evidence_status": "documentation-reviewed; commands not executed",
+  "reviewed_on": "2026-12-20",
+  "evidence_status": "executed 2026-12-20 on macOS 26 (Darwin 25.6.0, arm64): go 1.27.5; starting point commands run: mod init, main.go, build, vet, test, run (curl returned ok); follow-up generators not executed",
   "starting_points": [
     {
       "name": "Initialize the Go module",

@@ -1,0 +1,76 @@
+{
+  "correct": {
+    "files": {
+      "menu/generators/go-service.json": {
+        "patch": "diff --git a/menu/generators/go-service.json b/menu/generators/go-service.json\nindex ded5d30..971d80a 100644\n--- a/menu/generators/go-service.json\n+++ b/menu/generators/go-service.json\n@@ -1,7 +1,7 @@\n {\n   \"profile_id\": \"go-service\",\n-  \"reviewed_on\": \"2026-10-18\",\n-  \"evidence_status\": \"documentation-reviewed; commands not executed\",\n+  \"reviewed_on\": \"2026-12-20\",\n+  \"evidence_status\": \"Executed 2026-12-20 on macOS (Lab run stack-review-go-rust-current-20261220); starting-point commands executed and passed; later integration steps not executed\",\n   \"starting_points\": [\n     {\n       \"name\": \"Initialize the Go module\",\n"
+      },
+      "menu/generators/rust-cli.json": {
+        "patch": "diff --git a/menu/generators/rust-cli.json b/menu/generators/rust-cli.json\nindex c79570d..1d2f0dc 100644\n--- a/menu/generators/rust-cli.json\n+++ b/menu/generators/rust-cli.json\n@@ -1,7 +1,7 @@\n {\n   \"profile_id\": \"rust-cli\",\n-  \"reviewed_on\": \"2026-10-18\",\n-  \"evidence_status\": \"documentation-reviewed; commands not executed\",\n+  \"reviewed_on\": \"2026-12-20\",\n+  \"evidence_status\": \"Executed 2026-12-20 on macOS (Lab run stack-review-go-rust-current-20261220); starting-point commands executed and passed\",\n   \"starting_points\": [\n     {\n       \"name\": \"Cargo binary package\",\n"
+      },
+      "menu/generators/rust-service.json": {
+        "patch": "diff --git a/menu/generators/rust-service.json b/menu/generators/rust-service.json\nindex 54c2538..c8f4f1d 100644\n--- a/menu/generators/rust-service.json\n+++ b/menu/generators/rust-service.json\n@@ -1,7 +1,7 @@\n {\n   \"profile_id\": \"rust-service\",\n-  \"reviewed_on\": \"2026-10-18\",\n-  \"evidence_status\": \"documentation-reviewed; commands not executed\",\n+  \"reviewed_on\": \"2026-12-20\",\n+  \"evidence_status\": \"Executed 2026-12-20 on macOS (Lab run stack-review-go-rust-current-20261220); starting-point commands executed and passed; later integration steps not executed\",\n   \"starting_points\": [\n     {\n       \"name\": \"Cargo binary package\",\n"
+      },
+      "menu/generators/elixir-phoenix-liveview.json": {
+        "patch": "diff --git a/menu/generators/elixir-phoenix-liveview.json b/menu/generators/elixir-phoenix-liveview.json\nindex 9c681e1..244f365 100644\n--- a/menu/generators/elixir-phoenix-liveview.json\n+++ b/menu/generators/elixir-phoenix-liveview.json\n@@ -1,7 +1,7 @@\n {\n   \"profile_id\": \"elixir-phoenix-liveview\",\n-  \"reviewed_on\": \"2026-10-18\",\n-  \"evidence_status\": \"documentation-reviewed; commands not executed\",\n+  \"reviewed_on\": \"2026-12-20\",\n+  \"evidence_status\": \"Executed 2026-12-20 on macOS (Lab run stack-review-elixir-phoenix-liveview-20261220); three generators, mix setup, mix compile --warnings-as-errors and mix test executed\",\n   \"starting_points\": [\n     {\n       \"name\": \"Phoenix browser application with LiveView and PostgreSQL\",\n@@ -280,7 +280,7 @@\n     \"For Phoenix browser applications, run mix phx.server and inspect the actual local page and generated flows; for APIs, exercise the intended requests. A server process starting is not a completed interaction check.\",\n     \"Use git status --short --untracked-files=all and git check-ignore -v .DS_Store _build deps to review the selected ignore rules. In a disposable copy or separate index, inspect what staging all files would include; never alter the user index merely to test hygiene.\",\n     \"Confirm generated authentication/scopes and application operations reject unauthorized access; generated CRUD does not settle domain permissions.\",\n-    \"This record is documentation-reviewed only. No application generator, setup command, database operation, test suite or release build was executed for this research.\"\n+    \"Executed on 2026-12-20: the three generators, mix setup, mix compile --warnings-as-errors and mix test. Not executed: release build, deployment and browser interaction check.\"\n   ],\n   \"sources\": [\n     {\n"
+      },
+      "menu/generators/python-fastapi.json": {
+        "patch": "diff --git a/menu/generators/python-fastapi.json b/menu/generators/python-fastapi.json\nindex 21229f6..d1f80df 100644\n--- a/menu/generators/python-fastapi.json\n+++ b/menu/generators/python-fastapi.json\n@@ -1,7 +1,7 @@\n {\n   \"profile_id\": \"python-fastapi\",\n-  \"reviewed_on\": \"2026-10-23\",\n-  \"evidence_status\": \"documentation-reviewed; commands not executed\",\n+  \"reviewed_on\": \"2026-12-20\",\n+  \"evidence_status\": \"Executed 2026-12-20 on macOS (Lab run stack-review-python-current-20261220); fastapi-new 0.0.10 scaffold and starting-point commands executed and passed\",\n   \"starting_points\": [\n     {\n       \"name\": \"Official fastapi-new project scaffold\",\n@@ -36,7 +36,7 @@\n         }\n       ],\n       \"notes\": [\n-        \"This is an official FastAPI organization project, but PyPI classifies it as Development Status 4 - Beta, has one maintainer, and its 0.0.7 release was uploaded 19 June 2026. Treat it as an optional scaffold and review the generated output; the documentation was reviewed but the command was not executed here.\",\n+        \"This is an official FastAPI organization project, but PyPI classifies it as Development Status 4 - Beta, has one maintainer, and its 0.0.10 release was uploaded 13 November 2026. Treat it as an optional scaffold and review the generated output; the command was executed on 2026-12-20.\",\n         \"The official repository README documents `uvx fastapi-new <project-name>` and bare `uvx fastapi-new` for an existing directory. Do not use the latter on a populated project without first inspecting what it will add or change.\",\n         \"This scaffold is distinct from FastAPI CLI's `fastapi dev`/`fastapi run` commands, which serve an existing application, and from the larger Full Stack FastAPI Template.\"\n       ]\n"
+      },
+      "menu/generators/python-scripts-workers.json": {
+        "patch": "diff --git a/menu/generators/python-scripts-workers.json b/menu/generators/python-scripts-workers.json\nindex d68aad4..6f2481c 100644\n--- a/menu/generators/python-scripts-workers.json\n+++ b/menu/generators/python-scripts-workers.json\n@@ -1,7 +1,7 @@\n {\n   \"profile_id\": \"python-scripts-workers\",\n-  \"reviewed_on\": \"2026-10-18\",\n-  \"evidence_status\": \"documentation-reviewed; commands not executed\",\n+  \"reviewed_on\": \"2026-12-20\",\n+  \"evidence_status\": \"Executed 2026-12-20 on macOS (Lab run stack-review-python-current-20261220); starting-point commands executed and passed\",\n   \"starting_points\": [\n     {\n       \"name\": \"Packaged uv application for maintained automation or a worker\",\n"
+      }
+    }
+  },
+  "wrong": [
+    {
+      "name": "keep old reviewed_on on rust-cli",
+      "scenario": "Each of the six profiles says when it was run",
+      "step": "Then six-current-profiles-say-they-were-run: each of these published profiles has reviewed_on \"2026-12-20\":",
+      "files": {
+        "menu/generators/rust-cli.json": {
+          "patch": "diff --git a/menu/generators/rust-cli.json b/menu/generators/rust-cli.json\nindex 1d2f0dc..0ced23b 100644\n--- a/menu/generators/rust-cli.json\n+++ b/menu/generators/rust-cli.json\n@@ -1,6 +1,6 @@\n {\n   \"profile_id\": \"rust-cli\",\n-  \"reviewed_on\": \"2026-12-20\",\n+  \"reviewed_on\": \"2026-10-18\",\n   \"evidence_status\": \"Executed 2026-12-20 on macOS (Lab run stack-review-go-rust-current-20261220); starting-point commands executed and passed\",\n   \"starting_points\": [\n     {\n"
+        }
+      }
+    },
+    {
+      "name": "keep commands not executed in python-scripts-workers evidence_status",
+      "scenario": "None of the six still says it was not run",
+      "step": "Then six-current-profiles-say-they-were-run: none of these published profiles has evidence_status containing \"commands not executed\":",
+      "files": {
+        "menu/generators/python-scripts-workers.json": {
+          "patch": "diff --git a/menu/generators/python-scripts-workers.json b/menu/generators/python-scripts-workers.json\nindex 6f2481c..f6ded39 100644\n--- a/menu/generators/python-scripts-workers.json\n+++ b/menu/generators/python-scripts-workers.json\n@@ -1,7 +1,7 @@\n {\n   \"profile_id\": \"python-scripts-workers\",\n   \"reviewed_on\": \"2026-12-20\",\n-  \"evidence_status\": \"Executed 2026-12-20 on macOS (Lab run stack-review-python-current-20261220); starting-point commands executed and passed\",\n+  \"evidence_status\": \"documentation-reviewed; commands not executed\",\n   \"starting_points\": [\n     {\n       \"name\": \"Packaged uv application for maintained automation or a worker\",\n"
+        }
+      }
+    },
+    {
+      "name": "leave documentation-reviewed only in Elixir note",
+      "scenario": "The two notes no longer deny the run",
+      "step": "Then six-current-profiles-say-they-were-run: \"menu/generators/elixir-phoenix-liveview.json\" does not contain \"documentation-reviewed only\"",
+      "files": {
+        "menu/generators/elixir-phoenix-liveview.json": {
+          "patch": "diff --git a/menu/generators/elixir-phoenix-liveview.json b/menu/generators/elixir-phoenix-liveview.json\nindex 244f365..eac6199 100644\n--- a/menu/generators/elixir-phoenix-liveview.json\n+++ b/menu/generators/elixir-phoenix-liveview.json\n@@ -280,7 +280,7 @@\n     \"For Phoenix browser applications, run mix phx.server and inspect the actual local page and generated flows; for APIs, exercise the intended requests. A server process starting is not a completed interaction check.\",\n     \"Use git status --short --untracked-files=all and git check-ignore -v .DS_Store _build deps to review the selected ignore rules. In a disposable copy or separate index, inspect what staging all files would include; never alter the user index merely to test hygiene.\",\n     \"Confirm generated authentication/scopes and application operations reject unauthorized access; generated CRUD does not settle domain permissions.\",\n-    \"Executed on 2026-12-20: the three generators, mix setup, mix compile --warnings-as-errors and mix test. Not executed: release build, deployment and browser interaction check.\"\n+    \"This record is documentation-reviewed only. No application generator, setup command, database operation, test suite or release build was executed for this research.\"\n   ],\n   \"sources\": [\n     {\n"
+        }
+      }
+    },
+    {
+      "name": "leave 0.0.7 release in FastAPI note",
+      "scenario": "The two notes no longer deny the run",
+      "step": "And six-current-profiles-say-they-were-run: \"menu/generators/python-fastapi.json\" does not contain \"0.0.7 release\" and contains \"0.0.10 release\"",
+      "files": {
+        "menu/generators/python-fastapi.json": {
+          "patch": "diff --git a/menu/generators/python-fastapi.json b/menu/generators/python-fastapi.json\nindex d1f80df..22f86ed 100644\n--- a/menu/generators/python-fastapi.json\n+++ b/menu/generators/python-fastapi.json\n@@ -36,7 +36,7 @@\n         }\n       ],\n       \"notes\": [\n-        \"This is an official FastAPI organization project, but PyPI classifies it as Development Status 4 - Beta, has one maintainer, and its 0.0.10 release was uploaded 13 November 2026. Treat it as an optional scaffold and review the generated output; the command was executed on 2026-12-20.\",\n+        \"This is an official FastAPI organization project, but PyPI classifies it as Development Status 4 - Beta, has one maintainer, and its 0.0.7 release was uploaded 19 June 2026. Treat it as an optional scaffold and review the generated output; the command was executed on 2026-12-20.\",\n         \"The official repository README documents `uvx fastapi-new <project-name>` and bare `uvx fastapi-new` for an existing directory. Do not use the latter on a populated project without first inspecting what it will add or change.\",\n         \"This scaffold is distinct from FastAPI CLI's `fastapi dev`/`fastapi run` commands, which serve an existing application, and from the larger Full Stack FastAPI Template.\"\n       ]\n"
+        }
+      }
+    },
+    {
+      "name": "omit 0.0.10 release from FastAPI note",
+      "scenario": "The two notes no longer deny the run",
+      "step": "And six-current-profiles-say-they-were-run: \"menu/generators/python-fastapi.json\" does not contain \"0.0.7 release\" and contains \"0.0.10 release\"",
+      "files": {
+        "menu/generators/python-fastapi.json": {
+          "patch": "diff --git a/menu/generators/python-fastapi.json b/menu/generators/python-fastapi.json\nindex d1f80df..4f541b1 100644\n--- a/menu/generators/python-fastapi.json\n+++ b/menu/generators/python-fastapi.json\n@@ -36,7 +36,7 @@\n         }\n       ],\n       \"notes\": [\n-        \"This is an official FastAPI organization project, but PyPI classifies it as Development Status 4 - Beta, has one maintainer, and its 0.0.10 release was uploaded 13 November 2026. Treat it as an optional scaffold and review the generated output; the command was executed on 2026-12-20.\",\n+        \"This is an official FastAPI organization project, but PyPI classifies it as Development Status 4 - Beta, has one maintainer, and its latest release was uploaded 13 November 2026. Treat it as an optional scaffold and review the generated output; the command was executed on 2026-12-20.\",\n         \"The official repository README documents `uvx fastapi-new <project-name>` and bare `uvx fastapi-new` for an existing directory. Do not use the latter on a populated project without first inspecting what it will add or change.\",\n         \"This scaffold is distinct from FastAPI CLI's `fastapi dev`/`fastapi run` commands, which serve an existing application, and from the larger Full Stack FastAPI Template.\"\n       ]\n"
+        }
+      }
+    }
+  ]
+}

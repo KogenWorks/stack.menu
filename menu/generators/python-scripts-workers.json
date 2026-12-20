@@ -1,7 +1,7 @@
 {
   "profile_id": "python-scripts-workers",
-  "reviewed_on": "2026-10-18",
-  "evidence_status": "documentation-reviewed; commands not executed",
+  "reviewed_on": "2026-12-20",
+  "evidence_status": "Executed 2026-12-20 on macOS 26.7.3 arm64 (Mac Studio), uv 0.14.0 (from PyPI), Python 3.15.0: all four commands of the packaged uv application ran (uv init --app --package, uv sync, uv build, uv run --locked and uv run printed Hello from the app); the inline-script starting point (uv init --script, uv add --script httpx 0.29.0, uv lock --script, uv run --locked) ran. The scaffold ships no tests. Alembic follow-up not run.",
   "starting_points": [
     {
       "name": "Packaged uv application for maintained automation or a worker",

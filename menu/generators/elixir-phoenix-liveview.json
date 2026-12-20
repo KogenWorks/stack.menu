@@ -1,7 +1,7 @@
 {
   "profile_id": "elixir-phoenix-liveview",
-  "reviewed_on": "2026-10-18",
-  "evidence_status": "documentation-reviewed; commands not executed",
+  "reviewed_on": "2026-12-20",
+  "evidence_status": "Executed 2026-12-20 on macOS 26.7.3 arm64 (Mac Studio), Elixir 1.20.4/OTP 29.1.1, PostgreSQL 17.11: mix archive.install hex phx_new --force installed phx_new 1.8.19; all three starting points generated; browser app (Phoenix 1.8.19, LiveView 1.2.18) ran phx.gen.auth, mix setup, mix compile --warnings-as-errors and mix test (112 passed); JSON API and plain Mix projects compiled and tests passed; phx.gen.live generated. No browser journey, release build or deployment run.",
   "starting_points": [
     {
       "name": "Phoenix browser application with LiveView and PostgreSQL",
@@ -280,7 +280,7 @@
     "For Phoenix browser applications, run mix phx.server and inspect the actual local page and generated flows; for APIs, exercise the intended requests. A server process starting is not a completed interaction check.",
     "Use git status --short --untracked-files=all and git check-ignore -v .DS_Store _build deps to review the selected ignore rules. In a disposable copy or separate index, inspect what staging all files would include; never alter the user index merely to test hygiene.",
     "Confirm generated authentication/scopes and application operations reject unauthorized access; generated CRUD does not settle domain permissions.",
-    "This record is documentation-reviewed only. No application generator, setup command, database operation, test suite or release build was executed for this research."
+    "Executed for this record on 20 December 2026: the three generators, `mix setup` against a throwaway PostgreSQL, `mix compile --warnings-as-errors` and `mix test`. No release build, deployment or browser interaction check was executed."
   ],
   "sources": [
     {

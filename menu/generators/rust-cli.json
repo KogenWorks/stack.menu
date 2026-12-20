@@ -1,7 +1,7 @@
 {
   "profile_id": "rust-cli",
-  "reviewed_on": "2026-10-18",
-  "evidence_status": "documentation-reviewed; commands not executed",
+  "reviewed_on": "2026-12-20",
+  "evidence_status": "executed 2026-12-20 on macOS 26 (Darwin 25.6.0, arm64): rustc/cargo 1.100.1 (edition 2024, Cargo.lock v4); starting point commands run: cargo new --bin, build, test, run, clippy, fmt --check; follow-up generators not executed",
   "starting_points": [
     {
       "name": "Cargo binary package",

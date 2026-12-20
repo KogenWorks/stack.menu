@@ -1,7 +1,7 @@
 {
   "profile_id": "python-fastapi",
-  "reviewed_on": "2026-10-23",
-  "evidence_status": "documentation-reviewed; commands not executed",
+  "reviewed_on": "2026-12-20",
+  "evidence_status": "Executed 2026-12-20 on macOS 26.7.3 arm64 (Mac Studio), uv 0.14.0 (from PyPI), Python 3.15.0: uvx fastapi-new 0.0.10 scaffold generated, uv sync --locked ran, the TestClient GET / check returned 200 and fastapi dev served / and /openapi.json; resolved fastapi 0.168.3, fastapi-cli 0.0.34, starlette 1.11.2, pydantic 2.14.4, uvicorn 0.58.0 (all current on PyPI). The scaffold ships no tests. Alembic follow-up installed (alembic 1.20.1, sqlalchemy 2.1.10) and alembic init ran; autogenerate against a database was not run.",
   "starting_points": [
     {
       "name": "Official fastapi-new project scaffold",
@@ -36,7 +36,7 @@
         }
       ],
       "notes": [
-        "This is an official FastAPI organization project, but PyPI classifies it as Development Status 4 - Beta, has one maintainer, and its 0.0.7 release was uploaded 19 June 2026. Treat it as an optional scaffold and review the generated output; the documentation was reviewed but the command was not executed here.",
+        "This is an official FastAPI organization project, but PyPI classifies it as Development Status 4 - Beta, has one maintainer, and its 0.0.10 release was uploaded 13 November 2026. Treat it as an optional scaffold and review the generated output; on 20 December 2026 the command was executed here and the generated app answered on its root route.",
         "The official repository README documents `uvx fastapi-new <project-name>` and bare `uvx fastapi-new` for an existing directory. Do not use the latter on a populated project without first inspecting what it will add or change.",
         "This scaffold is distinct from FastAPI CLI's `fastapi dev`/`fastapi run` commands, which serve an existing application, and from the larger Full Stack FastAPI Template."
       ]
