@@ -1,0 +1,49 @@
+{
+  "correct": {
+    "files": {
+      "package.json": "{\n  \"name\": \"stack-menu\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"engines\": {\n    \"node\": \">=22.12.0\",\n    \"npm\": \">=9.6.5\"\n  },\n  \"scripts\": {\n    \"build\": \"python3 scripts/build-menu.py && node scripts/build-schema.mjs && tailwindcss -c tailwind.config.mjs -i src/tailwind.css -o .generated/tailwind.css --minify && astro build && python3 scripts/build-agent-content.py && python3 scripts/finalize.py\",\n    \"check\": \"npm run build && node --test --test-reporter=spec 'tests/scenarios/*.test.js' && python3 -I tests/scenarios/compiler_validation.py positive .\",\n    \"check:agent\": \"npm run build && python3 scripts/check-agent-recommendations.py\",\n    \"preview\": \"node scripts/preview.mjs\",\n    \"export:share\": \"node scripts/export-share.mjs\"\n  },\n  \"dependencies\": {\n    \"astro\": \"7.3.8\",\n    \"sharp\": \"0.35.5\"\n  },\n  \"devDependencies\": {\n    \"tailwindcss\": \"3.4.17\",\n    \"wrangler\": \"4.150.0\"\n  }\n}\n"
+    }
+  },
+  "wrong": [
+    {
+      "name": "check script still runs check-agent-recommendations",
+      "scenario": "The default check does not need a language model",
+      "step": "Then default-check-gives-the-same-result-each-run: the check script exits with status 0",
+      "files": {
+        "package.json": "{\n  \"name\": \"stack-menu\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"engines\": {\n    \"node\": \">=22.12.0\",\n    \"npm\": \">=9.6.5\"\n  },\n  \"scripts\": {\n    \"build\": \"python3 scripts/build-menu.py && node scripts/build-schema.mjs && tailwindcss -c tailwind.config.mjs -i src/tailwind.css -o .generated/tailwind.css --minify && astro build && python3 scripts/build-agent-content.py && python3 scripts/finalize.py\",\n    \"check\": \"npm run build && node --test --test-reporter=spec 'tests/scenarios/*.test.js' && python3 -I tests/scenarios/compiler_validation.py positive . && python3 scripts/check-agent-recommendations.py --if-enabled\",\n    \"check:agent\": \"npm run build && python3 scripts/check-agent-recommendations.py\",\n    \"preview\": \"node scripts/preview.mjs\",\n    \"export:share\": \"node scripts/export-share.mjs\"\n  },\n  \"dependencies\": {\n    \"astro\": \"7.3.8\",\n    \"sharp\": \"0.35.5\"\n  },\n  \"devDependencies\": {\n    \"tailwindcss\": \"3.4.17\",\n    \"wrangler\": \"4.150.0\"\n  }\n}\n"
+      }
+    },
+    {
+      "name": "check script drops compiler validation",
+      "scenario": "The default check does not need a language model",
+      "step": "And default-check-gives-the-same-result-each-run: the check output shows the site build, scenario tests and compiler validation passed",
+      "files": {
+        "package.json": "{\n  \"name\": \"stack-menu\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"engines\": {\n    \"node\": \">=22.12.0\",\n    \"npm\": \">=9.6.5\"\n  },\n  \"scripts\": {\n    \"build\": \"python3 scripts/build-menu.py && node scripts/build-schema.mjs && tailwindcss -c tailwind.config.mjs -i src/tailwind.css -o .generated/tailwind.css --minify && astro build && python3 scripts/build-agent-content.py && python3 scripts/finalize.py\",\n    \"check\": \"npm run build && node --test --test-reporter=spec 'tests/scenarios/*.test.js'\",\n    \"check:agent\": \"npm run build && python3 scripts/check-agent-recommendations.py\",\n    \"preview\": \"node scripts/preview.mjs\",\n    \"export:share\": \"node scripts/export-share.mjs\"\n  },\n  \"dependencies\": {\n    \"astro\": \"7.3.8\",\n    \"sharp\": \"0.35.5\"\n  },\n  \"devDependencies\": {\n    \"tailwindcss\": \"3.4.17\",\n    \"wrangler\": \"4.150.0\"\n  }\n}\n"
+      }
+    },
+    {
+      "name": "check script drops scenario tests",
+      "scenario": "The default check does not need a language model",
+      "step": "And default-check-gives-the-same-result-each-run: the check output shows the site build, scenario tests and compiler validation passed",
+      "files": {
+        "package.json": "{\n  \"name\": \"stack-menu\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"engines\": {\n    \"node\": \">=22.12.0\",\n    \"npm\": \">=9.6.5\"\n  },\n  \"scripts\": {\n    \"build\": \"python3 scripts/build-menu.py && node scripts/build-schema.mjs && tailwindcss -c tailwind.config.mjs -i src/tailwind.css -o .generated/tailwind.css --minify && astro build && python3 scripts/build-agent-content.py && python3 scripts/finalize.py\",\n    \"check\": \"npm run build && python3 -I tests/scenarios/compiler_validation.py positive .\",\n    \"check:agent\": \"npm run build && python3 scripts/check-agent-recommendations.py\",\n    \"preview\": \"node scripts/preview.mjs\",\n    \"export:share\": \"node scripts/export-share.mjs\"\n  },\n  \"dependencies\": {\n    \"astro\": \"7.3.8\",\n    \"sharp\": \"0.35.5\"\n  },\n  \"devDependencies\": {\n    \"tailwindcss\": \"3.4.17\",\n    \"wrangler\": \"4.150.0\"\n  }\n}\n"
+      }
+    },
+    {
+      "name": "check:agent script is altered",
+      "scenario": "The eval stays available on its own command",
+      "step": "Then default-check-gives-the-same-result-each-run: the check:agent script in package.json is \"npm run build && python3 scripts/check-agent-recommendations.py\"",
+      "files": {
+        "package.json": "{\n  \"name\": \"stack-menu\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"engines\": {\n    \"node\": \">=22.12.0\",\n    \"npm\": \">=9.6.5\"\n  },\n  \"scripts\": {\n    \"build\": \"python3 scripts/build-menu.py && node scripts/build-schema.mjs && tailwindcss -c tailwind.config.mjs -i src/tailwind.css -o .generated/tailwind.css --minify && astro build && python3 scripts/build-agent-content.py && python3 scripts/finalize.py\",\n    \"check\": \"npm run build && node --test --test-reporter=spec 'tests/scenarios/*.test.js' && python3 -I tests/scenarios/compiler_validation.py positive .\",\n    \"check:agent\": \"npm run build\",\n    \"preview\": \"node scripts/preview.mjs\",\n    \"export:share\": \"node scripts/export-share.mjs\"\n  },\n  \"dependencies\": {\n    \"astro\": \"7.3.8\",\n    \"sharp\": \"0.35.5\"\n  },\n  \"devDependencies\": {\n    \"tailwindcss\": \"3.4.17\",\n    \"wrangler\": \"4.150.0\"\n  }\n}\n"
+      }
+    },
+    {
+      "name": "check script still mentions check-agent-recommendations",
+      "scenario": "The eval stays available on its own command",
+      "step": "And default-check-gives-the-same-result-each-run: the check script in package.json does not contain \"check-agent-recommendations\"",
+      "files": {
+        "package.json": "{\n  \"name\": \"stack-menu\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"engines\": {\n    \"node\": \">=22.12.0\",\n    \"npm\": \">=9.6.5\"\n  },\n  \"scripts\": {\n    \"build\": \"python3 scripts/build-menu.py && node scripts/build-schema.mjs && tailwindcss -c tailwind.config.mjs -i src/tailwind.css -o .generated/tailwind.css --minify && astro build && python3 scripts/build-agent-content.py && python3 scripts/finalize.py\",\n    \"check\": \"npm run build && node --test --test-reporter=spec 'tests/scenarios/*.test.js' && python3 -I tests/scenarios/compiler_validation.py positive . && true # check-agent-recommendations\",\n    \"check:agent\": \"npm run build && python3 scripts/check-agent-recommendations.py\",\n    \"preview\": \"node scripts/preview.mjs\",\n    \"export:share\": \"node scripts/export-share.mjs\"\n  },\n  \"dependencies\": {\n    \"astro\": \"7.3.8\",\n    \"sharp\": \"0.35.5\"\n  },\n  \"devDependencies\": {\n    \"tailwindcss\": \"3.4.17\",\n    \"wrangler\": \"4.150.0\"\n  }\n}\n"
+      }
+    }
+  ]
+}
