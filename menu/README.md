@@ -19,6 +19,8 @@ Imported architecture/migration records retain their 11 October source date and 
 
 `recommendations.json` owns task-based editorial defaults, why/tradeoffs and conditional alternatives. The chooser, context router and generated agent selection workflow use that policy; it does not replace hard constraints or authorize a rewrite. Full guides remain available for explicitly chosen stacks and migration references.
 
+Defaults are open-source or self-hosted tools wherever a team can reasonably run them. A managed service never becomes a default through payment: a paid placement for one is optional, labelled **Paid sponsor of stack.menu**, and never replaces the default. Where self-hosting is not viable, such as payments, email relay and domain registration, any pick the guide makes is unpaid. Sponsorship never changes recommendations or rankings.
+
 
 ## Current recommendation and rewrite-source owners
 
