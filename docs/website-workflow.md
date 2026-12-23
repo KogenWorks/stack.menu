@@ -2,7 +2,7 @@
 
 [Project home](../README.md) · [Implementation scope](current-state.md) · [Content inputs](../menu/README.md)
 
-Start at the checkout root with Node 24 (minimum 22.12), npm 9.6.5+ and Python 3.9+. The lockfile and `.node-version` record the build inputs. The production site is [stack.menu](https://stack.menu/); the repository is [KogenAI/stack.menu](https://github.com/KogenAI/stack.menu).
+Start at the checkout root with Node 24 (minimum 22.12), npm 9.6.5+ and Python 3.9+. The lockfile and `.node-version` record the build inputs. The production site is [stack.menu](https://stack.menu/); the repository is [KogenWorks/stack.menu](https://github.com/KogenWorks/stack.menu).
 
 ## Content owners
 
@@ -68,7 +68,7 @@ Outputs: reviewed editable generator records, synchronized representations and a
 
 ## Repository commits
 
-For `KogenAI/stack.menu`, use short sentence-case imperative subjects, at most 50 characters, with signed commits and one commit per complete problem. Verified 18 October 2026: the preceding history contained only `b73921ad95e33099f8373296ae30cb2cfd233da2` (`Initial commit`), so no broader convention was established. Almir accepted `Require official generators in stack guides` for the generator-guidance change and explicitly requested its push. Commit/push authorization remains specific to each requested change.
+For `KogenWorks/stack.menu`, use short sentence-case imperative subjects, at most 50 characters, with signed commits and one commit per complete problem. Verified 18 October 2026: the preceding history contained only `b73921ad95e33099f8373296ae30cb2cfd233da2` (`Initial commit`), so no broader convention was established. Almir accepted `Require official generators in stack guides` for the generator-guidance change and explicitly requested its push. Commit/push authorization remains specific to each requested change.
 
 ## Refresh Oghogho’s presentation
 
