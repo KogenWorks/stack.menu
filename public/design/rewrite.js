@@ -31,8 +31,9 @@
       fetch(BASE + 'rewrite/contracts.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
       fetch(BASE + 'selection-index.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
       import('/design/migration-fit.js'),
-      fetch(BASE + 'rewrite/sources.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    ]).then(function (res) { start(res[0], res[1], res[2].assessMigration, res[3]); }).catch(function () {
+      fetch(BASE + 'rewrite/sources.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+      import('/design/outbound-links.js')
+    ]).then(function (res) { start(res[0], res[1], res[2].assessMigration, res[3], res[4]); }).catch(function () {
       // Error state: the records could not be read; the files themselves stay linked
       document.querySelectorAll('[data-picker]').forEach(function (p) { p.innerHTML = '<button type="button" class="picker-btn" disabled><span class="ph">Unavailable</span></button>'; });
       out.innerHTML = '<div class="guide-wrap" style="padding-block:48px 112px"><div class="state"><h2>The rewrite records didn’t load</h2><p>Open them directly instead: <a href="' + BASE + 'rewrite/guide.md">rewrite guide.md</a> · <a href="' + BASE + 'rewrite/contracts.json">contracts.json</a> · <a href="/rewrite/sources.json">source records.json</a></p></div></div>';
@@ -121,7 +122,7 @@
       return { set: function (v) { value = v; show(); }, btn: btn };
     }
 
-    function start(R, index, assessMigration, sourceIndex) {
+    function start(R, index, assessMigration, sourceIndex, links) {
       var byId = Object.create(null), targets = Object.create(null);
       index.profiles.forEach(function (p) { byId[p.id] = p; targets[p.id] = p; });
       var sourceProfiles = index.profiles.concat(sourceIndex.sources.map(function (p) {
@@ -328,7 +329,7 @@
           }, function () { status.textContent = 'Copy failed. Select the brief and copy it manually.'; });
         });
         document.getElementById('brief-dl').addEventListener('click', function () {
-          var blob = new Blob([getMarkdown()], { type: 'text/markdown' }), anchor = document.createElement('a');
+          var blob = new Blob([links.tagMarkdown(getMarkdown())], { type: 'text/markdown' }), anchor = document.createElement('a');
           anchor.href = URL.createObjectURL(blob); anchor.download = filename;
           document.body.appendChild(anchor); anchor.click(); anchor.remove();
           setTimeout(function () { URL.revokeObjectURL(anchor.href); }, 1000);
@@ -340,7 +341,7 @@
           '<p>This is an assessment request. The actual application inventory and responsibility decisions still need investigation.</p></section></div>' +
           '<div class="plan-side"><h2 class="plan-title">' + esc(source.title) + '</h2><div class="panel panel-brief"><div class="brief-wrap"><div class="brief-bar"><span class="brief-title">Agent assessment brief</span>' +
           '<button type="button" class="cmd-btn" id="brief-copy">' + ICON.copy + '<span>Copy</span></button></div>' +
-          '<div class="brief-text"><pre class="mono" id="brief-text">' + esc(assessmentText(source)) + '</pre></div></div>' +
+          '<div class="brief-text"><pre class="mono" id="brief-text">' + esc(links.tagMarkdown(assessmentText(source))) + '</pre></div></div>' +
           '<button type="button" class="btn-secondary w-full" id="brief-dl">' + ICON.download + 'Download assessment .md</button><div class="brief-files">' +
           (source.markdown_url ? extLink('', source.markdown_url, 'Source guide') : '') + extLink('', BASE + 'rewrite/guide.md', 'Rewrite guide .md') + extLink('', BASE + 'rewrite/contracts.json', 'Contracts .json') +
           '</div></div><p class="sr-status" id="copy-status" aria-live="polite"></p></div></div></div>';
@@ -389,7 +390,7 @@
           side = '<div class="plan-side"><h2 class="plan-title">' + esc(src.title) + '<span class="sr-only"> to </span>' + ICON.arrow + esc(tgt.title) + '</h2>' +
             '<div class="panel panel-brief"><div class="brief-wrap"><div class="brief-bar"><span class="brief-title">Agent brief</span>' +
             '<button type="button" class="cmd-btn" id="brief-copy">' + ICON.copy + '<span>Copy</span></button></div>' +
-            '<div class="brief-text"><pre class="mono" id="brief-text">' + esc(briefText(src, tgt)) + '</pre></div></div>' +
+            '<div class="brief-text"><pre class="mono" id="brief-text">' + esc(links.tagMarkdown(briefText(src, tgt))) + '</pre></div></div>' +
             '<button type="button" class="btn-secondary w-full" id="brief-dl">' + ICON.download + 'Download brief .md</button>' +
             '<div class="brief-files">' + (src.markdown_url ? extLink('', src.markdown_url, 'Source guide') : '') + extLink('', tgt.markdown_url, 'Target stack guide') + extLink('', BASE + 'rewrite/guide.md', 'Rewrite guide .md') + extLink('', BASE + 'rewrite/contracts.json', 'Contracts .json') + '</div>' +
             '</div><p class="sr-status" id="copy-status" aria-live="polite"></p></div>';
@@ -404,7 +405,7 @@
             html += '<section class="guide-section" aria-labelledby="h-note"><h2 id="h-note" class="guide-h2">Research note for this pair</h2>' +
               '<p class="guide-caption">Specific to ' + esc(src.title) + ' → ' + esc(tgt.title) + '. Read it before you choose how to move this part.</p>' +
               '<div class="acc"><details><summary><span class="acc-text"><span class="acc-title m">' + esc(note.title) + '</span></span>' + ICON.chev('acc-chev') + '</summary>' +
-              '<div class="acc-body plain"><p>' + esc(note.body) + '</p><div class="note-sources">' + note.sources.map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(u) + '<span class="sr-only"> (opens in a new tab)</span></a>'; }).join('') + '</div></div></details></div></section>';
+              '<div class="acc-body plain"><p>' + esc(note.body) + '</p><div class="note-sources">' + note.sources.map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(links.cleanAddress(u)) + '<span class="sr-only"> (opens in a new tab)</span></a>'; }).join('') + '</div></div></details></div></section>';
           }
 
           html += '<section class="guide-section" aria-labelledby="h-steps"><h2 id="h-steps" class="guide-h2">Steps for every transition</h2>' +
@@ -447,7 +448,7 @@
         } else if (event.target.name === 'mode') {
           state.mode = event.target.value;
           var pre = document.getElementById('brief-text');
-          if (pre) pre.textContent = briefText(currentSource(), targets[state.to]);
+          if (pre) pre.textContent = links.tagMarkdown(briefText(currentSource(), targets[state.to]));
           sync();
         }
       });

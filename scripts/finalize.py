@@ -1,5 +1,5 @@
 from pathlib import Path
-import json,re,xml.etree.ElementTree as ET,hashlib
+import json,re,subprocess,xml.etree.ElementTree as ET,hashlib
 R=Path(__file__).resolve().parent.parent;out=R/'dist'
 # Keep complete curated guide twins for direct use. Negotiated page Markdown mirrors its HTML.
 (out/'agents/routing.md').write_text((R/'content/routing.md').read_text())
@@ -43,6 +43,8 @@ for page in sorted(out.rglob('*.html')):
  canonicals+=[f'{path}\n  Link: <{canonical[1]}>; rel="canonical"\n' for path in paths]
 with (out/'_headers').open('a') as headers:headers.write(''.join(canonicals))
 if (out/'_headers').read_text().count('\n/')+(out/'_headers').read_text().count('\nhttps:')+1>100:raise ValueError('Pages allows 100 header rules')
+# Published links that leave stack.menu name it as their source; this runs once every file is in place.
+subprocess.run(['node',str(R/'scripts/tag-outbound-links.mjs'),str(out)],check=True)
 # Frozen build digest for local review; private evidence does not enter dist.
 files={p.relative_to(out).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(out.rglob('*')) if p.is_file()}
 (R/'.generated/build-digest.json').write_text(json.dumps(files,indent=2)+'\n')

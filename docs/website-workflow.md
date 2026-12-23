@@ -26,6 +26,8 @@ Start at the checkout root with Node 24 (minimum 22.12), npm 9.6.5+ and Python 3
 
 Contact facts must match the product's maintained public routes and [Optimum Tech's published identity](https://optimum.ba/). The [Elixir Menu contact page](https://elixir.menu/contact/) supplies the existing tool-correction structure. Keep each mailbox's purpose explicit, use visible email addresses, and label the mailing address accurately. Update the contact snapshot first; the HTML, JSON export, structured metadata and generated Markdown share it. A mailto link is not delivery evidence.
 
+Outbound links carry `utm_source=stackmenu`. Keep stored addresses clean: [`lib/outbound-links.js`](../lib/outbound-links.js) holds the rule and its exceptions, applied to the build output by [`scripts/tag-outbound-links.mjs`](../scripts/tag-outbound-links.mjs), to `/route` answers and to browser-built briefs. A new exception is a new entry in that list.
+
 ## Ordered local refresh
 
 1. Edit the affected owner. Preserve original research dates, provenance and third-party LICENSE/NOTICE files. A build uses checked-in snapshots and needs no other project checkout. To import revised maintained sources explicitly, use `python3 scripts/import-inputs.py --research <packet-directory> --elixir <Elixir-Menu-checkout> --snapshot-date <YYYY-MM-DD>` with the actual source directories; review changed facts and hashes before building.

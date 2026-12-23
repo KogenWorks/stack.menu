@@ -5,23 +5,38 @@ import path from 'node:path';
 import {resolveRecommendation} from '../../lib/recommendation-policy.js';
 import {root, readJson, readText} from './helpers.js';
 
+// Published outbound links carry the source; the stored records stay clean. Taking the
+// parameter back out leaves everything else to compare with them.
+const untag = text => text.replace(/[?&]utm_source=stackmenu(?=["#)\s;]|$)/gm, '');
+// In JSON only a whole address is a link, so commands and longer text are compared as published.
+const readClean = relative => JSON.parse(readText(relative), (key, value) =>
+  typeof value === 'string' && /^https?:\/\/\S+$/.test(value) ? untag(value) : value);
+// Every stored source address, as published, names stack.menu.
+const assertTagged = published => {
+  const urls = [...published.matchAll(/"url": ?"(https?:[^"]+)"/g)].map(match => match[1]);
+  assert.ok(urls.length > 0, 'the record publishes source addresses');
+  for (const url of urls) assert.match(url, /[?&]utm_source=stackmenu(#|$)/);
+};
+
 const exists = url => fs.existsSync(path.join(root, 'dist', url.replace(/^\//, '').replace(/\/$/, '/index.html')));
 
 test('scenario 8: dist representations agree with their sources', () => {
   assert.ok(fs.existsSync(path.join(root, 'dist')), 'dist/ is built before this check');
   const policy = readJson('menu/recommendations.json');
-  assert.deepEqual(JSON.parse(readText('dist/recommendations.json')), policy);
+  assert.deepEqual(readClean('dist/recommendations.json'), policy);
+  assertTagged(readText('dist/recommendations.json'));
 
-  const generators = readJson('dist/generators.json').profiles;
+  const generators = readClean('dist/generators.json').profiles;
   for (const file of fs.readdirSync(path.join(root, 'menu/generators')).filter(file => file.endsWith('.json'))) {
     const source = readJson(`menu/generators/${file}`);
-    const published = readJson(`dist/generators/${source.profile_id}.json`);
+    const published = readClean(`dist/generators/${source.profile_id}.json`);
     assert.deepEqual(published, source, `${file} is published without changes`);
     assert.deepEqual(generators[source.profile_id], published, `${file} agrees with generators.json`);
   }
 
   const choose = readText('dist/choose.md');
-  const lines = choose.split('\n');
+  assert.ok(choose.includes('(https://docs.astro.build/en/guides/content-collections/?utm_source=stackmenu)'), 'choose.md source links are tagged');
+  const lines = untag(choose).split('\n');
   const render = alternatives => alternatives.flatMap(a => [
     `- ${a.label}${a.profile_id ? ` \`${a.profile_id}\`` : ''}: ${a.choose_when} Tradeoff: ${a.caveat}`,
     '  Sources: ' + a.sources.map(s => `[${s.title}](${s.url})`).join('; ')

@@ -1,7 +1,8 @@
 /* Progressive enhancement only: the full guide and text brief are in HTML. */
-(() => {
+(async () => {
   const guide = document.querySelector('.stack-guide');
   if (!guide) return;
+  const { tagMarkdown } = await import('/design/outbound-links.js');
   const output = guide.querySelector('#guide-brief');
   const baseline = output.textContent;
   const inputs = [...guide.querySelectorAll('input[name="brief-tool"]')];
@@ -15,7 +16,7 @@
       return ['## ' + card.querySelector('.tool-job').textContent + ': ' + card.querySelector('.tool-name').textContent,
         card.querySelector('.tool-why').textContent, card.querySelector('.tool-limits').textContent, ...sources].join('\n\n');
     });
-    output.textContent = baseline + (tools.length ? '\n\n# Selected tools\n\n' + tools.join('\n\n') : '');
+    output.textContent = tagMarkdown(baseline + (tools.length ? '\n\n# Selected tools\n\n' + tools.join('\n\n') : ''));
     count.textContent = chosen.length ? `${chosen.length} tool${chosen.length === 1 ? '' : 's'} included in your brief.` : 'Select tools to tailor this brief.';
     status.textContent = '';
   };

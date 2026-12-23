@@ -45,6 +45,7 @@ def prepare(root, out, pages, records, write, shell):
           json.dumps(canonical, ensure_ascii=False).replace('</', '<\\/') + ';\n')
     write('design/migration-fit.js', (root / 'lib/migration-fit.js').read_text())
     write('design/recommendation-policy.js', (root / 'lib/recommendation-policy.js').read_text())
+    write('design/outbound-links.js', (root / 'lib/outbound-links.js').read_text())
     from rewrite_sources import load_sources
     rewrite_sources = load_sources(root, records)
     source_links = '<ul class="stack-server-links">' + ''.join('<li><a href="' + escape(item['guide_url']) + '">' + escape(item['title']) + '</a></li>' for item in rewrite_sources.values()) + '</ul>'

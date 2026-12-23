@@ -25,7 +25,10 @@ test('scenario 6: handler statuses and GET parity with routeContext', async () =
   for (const [query, input] of queries) {
     const res = await call(onRequest, request(query));
     assert.equal(res.status, 200, query);
-    assert.deepEqual(res.body, routeContext(input), query);
+    // The answer is the routed context with its outbound links naming stack.menu as their source.
+    const answer = JSON.stringify(res.body);
+    assert.deepEqual(JSON.parse(answer.replace(/[?&]utm_source=stackmenu(?=["#])/g, '')), routeContext(input), query);
+    for (const [, url] of answer.matchAll(/"url":"(https?:[^"]+)"/g)) assert.match(url, /[?&]utm_source=stackmenu(#|$)/, query);
   }
 });
 

@@ -1,6 +1,7 @@
 import {routeContext,fields} from '../lib/router.js';
+import {tagJson} from '../lib/outbound-links.js';
 const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex'};
-const reply=(data,status=200,extra={})=>new Response(JSON.stringify(data,null,2)+'\n',{status,headers:{...headers,...extra}});
+const reply=(data,status=200,extra={})=>new Response(tagJson(JSON.stringify(data,null,2))+'\n',{status,headers:{...headers,...extra}});
 export async function onRequest({request}){
  if(request.method==='HEAD'){
   const response=await onRequest({request:new Request(request,{method:'GET'})});
