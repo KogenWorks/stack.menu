@@ -14,7 +14,9 @@ const canonical=new URL(route,'https://stack.menu').href;
 const markdown=route==='/'?'/agent-content/index.md':'/agent-content'+route.replace(/\/$/,'')+'.md';
 const siteDescription='Tools and guidance for choosing, building with or reconsidering an application stack using your own agent.';
 const missing=title==='Page not found';
-const website={'@type':'WebSite',name:'stack.menu',url:'https://stack.menu/',description:siteDescription};
+const publisher={'@type':'Organization','@id':'https://optimum.ba/#organization',name:'Optimum Tech, LLC',url:'https://optimum.ba/',brand:{'@type':'Brand',name:'Kogen Works'}};
+const author={'@type':'Person','@id':'https://almirsarajcic.com/#person',name:'Almir Sarajčić',url:'https://almirsarajcic.com/'};
+const website={'@type':'WebSite',name:'stack.menu',url:'https://stack.menu/',description:siteDescription,publisher,author};
 const schema=title==='Contact' ? {'@context':'https://schema.org','@graph':[website,contact,{'@type':'ContactPage',name:'Contact · stack.menu',url:canonical,description,mainEntity:{'@id':contact['@id']}}]} : {'@context':'https://schema.org',...website};
 ---
 <!doctype html><html lang="en"><head>

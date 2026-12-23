@@ -1,5 +1,5 @@
 from pathlib import Path
-import json,xml.etree.ElementTree as ET,hashlib
+import json,re,xml.etree.ElementTree as ET,hashlib
 R=Path(__file__).resolve().parent.parent;out=R/'dist'
 # Keep complete curated guide twins for direct use. Negotiated page Markdown mirrors its HTML.
 (out/'agents/routing.md').write_text((R/'content/routing.md').read_text())
@@ -17,6 +17,7 @@ policy=json.loads((R/'lib/security-policy.json').read_text())['policy']
 (out/'_headers').write_text('''/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
   Content-Security-Policy: {POLICY}
 /*.md
   Content-Type: text/markdown; charset=utf-8
@@ -31,6 +32,17 @@ https://:project.pages.dev/*
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
 '''.replace('{POLICY}',policy))
+canonicals=[]
+for page in sorted(out.rglob('*.html')):
+ if page.name=='404.html':continue
+ canonical=re.search(r'<link rel="canonical" href="([^"]+)"',page.read_text())
+ if not canonical:continue
+ relative=page.relative_to(out).as_posix().removesuffix('/index.html').removesuffix('.html')
+ name=('index' if relative=='index' else relative)+'.md';mirror=out/'agent-content'/name;twin=out/name
+ paths=['/agent-content/'+name]+(['/'+name] if twin.read_text()==mirror.read_text() else [])
+ canonicals+=[f'{path}\n  Link: <{canonical[1]}>; rel="canonical"\n' for path in paths]
+with (out/'_headers').open('a') as headers:headers.write(''.join(canonicals))
+if (out/'_headers').read_text().count('\n/')+(out/'_headers').read_text().count('\nhttps:')+1>100:raise ValueError('Pages allows 100 header rules')
 # Frozen build digest for local review; private evidence does not enter dist.
 files={p.relative_to(out).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(out.rglob('*')) if p.is_file()}
 (R/'.generated/build-digest.json').write_text(json.dumps(files,indent=2)+'\n')
