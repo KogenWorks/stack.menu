@@ -8,18 +8,27 @@ Feature: Phoenix commands run from the parent folder
     Then phoenix-commands-run-from-the-parent-folder: no starting point of the published "elixir-phoenix-liveview" profile has a command equal to "cd {{app}}"
 
   Scenario: The commands after project creation run from the parent folder
-    Then phoenix-commands-run-from-the-parent-folder: the published "elixir-phoenix-liveview" first starting point commands end with "(cd {{app}} && yes y | mix phx.gen.auth Accounts User users)" and "(cd {{app}} && mix deps.get)"
+    Then phoenix-commands-run-from-the-parent-folder: the published "elixir-phoenix-liveview" first starting point commands end with:
+      """
+      [
+        "(cd {{app}} && yes y | mix phx.gen.auth Accounts User users)",
+        "(cd {{app}} && mix deps.get)",
+        "(cd {{app}} && ...)"
+      ]
+      """
     And phoenix-commands-run-from-the-parent-folder: the published "elixir-phoenix-liveview" starting point "Phoenix JSON API application" has exact commands:
       """
       [
         "mix archive.install hex phx_new --force",
         "mix phx.new {{app}} --no-html --no-assets --install",
-        "(cd {{app}} && mix deps.get)"
+        "(cd {{app}} && mix deps.get)",
+        "(cd {{app}} && ...)"
       ]
       """
     And phoenix-commands-run-from-the-parent-folder: the published "elixir-phoenix-liveview" starting point "Plain Mix library or supervised OTP service" has exact commands:
       """
       [
-        "mix new {{app}}"
+        "mix new {{app}}",
+        "(cd {{app}} && ...)"
       ]
       """

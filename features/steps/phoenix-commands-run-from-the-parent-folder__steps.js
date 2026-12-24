@@ -34,6 +34,15 @@ function readPublishedProfile(profile) {
   return generator;
 }
 
+// A recorded "(cd {{app}} && ...)" stands for any command of that form, whatever its body.
+function asRecorded(commands, expected) {
+  return commands.map((command, index) =>
+    expected[index] === '(cd {{app}} && ...)' && command.startsWith('(cd {{app}} && ') && command.endsWith(')')
+      ? expected[index]
+      : command
+  );
+}
+
 Given(P + 'a fresh production build of the site', { timeout: 100000 }, function () {
   if (built) return;
   execFileSync('npm', ['run', 'build'], {
@@ -67,8 +76,9 @@ Then(
 );
 
 Then(
-  P + 'the published {string} first starting point commands end with {string} and {string}',
-  function (profile, secondLast, last) {
+  P + 'the published {string} first starting point commands end with:',
+  function (profile, docString) {
+    const expected = JSON.parse(docString);
     const data = readPublishedProfile(profile);
     assert.ok(
       Array.isArray(data.starting_points) && data.starting_points.length > 0,
@@ -76,12 +86,12 @@ Then(
     );
     const commands = data.starting_points[0].commands;
     assert.ok(
-      Array.isArray(commands) && commands.length >= 2,
-      `${P}${profile}: first starting point must have at least two commands`
+      Array.isArray(commands) && commands.length >= expected.length,
+      `${P}${profile}: first starting point has too few commands`
     );
     assert.deepEqual(
-      commands.slice(-2),
-      [secondLast, last],
+      asRecorded(commands.slice(-expected.length), expected),
+      expected,
       `${P}${profile}: first starting point commands did not end with expected parent-folder commands`
     );
   }
@@ -99,7 +109,7 @@ Then(
     const point = data.starting_points.find((sp) => sp.name === startingPointName);
     assert.ok(point, `${P}${profile}: starting point not found: ${startingPointName}`);
     assert.deepEqual(
-      point.commands,
+      asRecorded(point.commands, expected),
       expected,
       `${P}${profile} (${startingPointName}): commands did not match expected list`
     );

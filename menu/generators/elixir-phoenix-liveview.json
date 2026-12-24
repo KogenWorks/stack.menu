@@ -1,7 +1,7 @@
 {
   "profile_id": "elixir-phoenix-liveview",
   "reviewed_on": "2026-12-20",
-  "evidence_status": "Executed 2026-12-20 on macOS 26.7.3 arm64 (Mac Studio), Elixir 1.20.4/OTP 29.1.1, PostgreSQL 17.11: mix archive.install hex phx_new --force installed phx_new 1.8.19; all three starting points generated; browser app (Phoenix 1.8.19, LiveView 1.2.18) ran phx.gen.auth, mix setup, mix compile --warnings-as-errors and mix test (112 passed); JSON API and plain Mix projects compiled and tests passed; phx.gen.live generated. No browser journey, release build or deployment run.",
+  "evidence_status": "Executed 2026-12-20 on macOS 26.7.3 arm64 (Mac Studio), Elixir 1.20.4/OTP 29.1.1, PostgreSQL 17.11: mix archive.install hex phx_new --force installed phx_new 1.8.19; all three starting points generated; browser app (Phoenix 1.8.19, LiveView 1.2.18) ran phx.gen.auth, mix setup, mix compile --warnings-as-errors and mix test (112 passed); JSON API and plain Mix projects compiled and tests passed; phx.gen.live generated. No browser journey, release build or deployment run. The added check files, without UnlistedStartHelper, were run on 24 December 2026 with Elixir 1.20.4 on generated browser (with authentication), JSON API and plain Mix projects; make check passed, and a failing test made it fail.",
   "starting_points": [
     {
       "name": "Phoenix browser application with LiveView and PostgreSQL",
@@ -54,6 +54,11 @@
           "run": "mix setup",
           "cwd": "my_app project root, after inspecting the generated alias and configuring local database access",
           "purpose": "Run the generated setup alias"
+        },
+        {
+          "run": "make check",
+          "cwd": "my_app project root, after the added check step and local test database configuration",
+          "purpose": "Added by the last command of this starting point: a Makefile, scripts/check.sh, .credo.exs with the KogenCredo test checks, the two Credo dependencies, async: true on test case modules and a README Check section. make check runs format, compile with warnings as errors, Credo and the tests side by side and reports each step"
         }
       ],
       "notes": [
@@ -65,7 +70,8 @@
         "mix archive.install hex phx_new --force",
         "mix phx.new {{app}} --database postgres --install",
         "(cd {{app}} && yes y | mix phx.gen.auth Accounts User users)",
-        "(cd {{app}} && mix deps.get)"
+        "(cd {{app}} && mix deps.get)",
+        "(cd {{app}} && mkdir -p scripts &&\ncat >Makefile <<'EOF' &&\n.PHONY: check\nexport ELIXIR_ERL_OPTIONS = +sbwt none +sbwtdcpu none +sbwtdio none\n\ncheck:\n\tsh scripts/check.sh 'mix format --check-formatted' 'mix compile --warnings-as-errors' 'mix credo --strict' 'mix test'\nEOF\ncat >scripts/check.sh <<'EOF' &&\nwork=$(mktemp -d) || exit 1\ntrap 'rm -rf \"$work\"' EXIT\npids=\nn=0\nfor step do\n  n=$((n + 1))\n  sh -c \"$step\" >\"$work/$n\" 2>&1 &\n  pids=\"$pids $!\"\ndone\nn=0\nfailed=0\nsummary=\nfor pid in $pids; do\n  n=$((n + 1))\n  step=$1\n  shift\n  if wait \"$pid\"; then\n    summary=\"${summary}pass  $step\n\"\n  else\n    cat \"$work/$n\"\n    summary=\"${summary}FAIL  $step\n\"\n    failed=1\n  fi\ndone\nprintf '%s' \"$summary\"\nexit \"$failed\"\nEOF\ncat >.credo.exs <<'EOF' &&\n%{\n  configs: [\n    %{\n      name: \"default\",\n      strict: true,\n      checks: %{\n        enabled: [\n          {KogenCredo.Check.Warning.TestStartsOsProcess, [start_calls: []]},\n          {KogenCredo.Check.Warning.UnlistedStartHelper, [start_calls: []]},\n          {KogenCredo.Check.Warning.SingletonTestGroup, []},\n          {KogenCredo.Check.Warning.SharedResourceGroup, []},\n          {KogenCredo.Check.Warning.GlobalStateInAsync, []},\n          {KogenCredo.Check.Warning.SerialReason, []},\n          {KogenCredo.Check.Warning.TestModuleShape, [max_tests: 40]},\n          {KogenCredo.Check.Warning.UnboundedWait, []},\n          {KogenCredo.Check.Warning.NoCredoDisable, []}\n        ]\n      }\n    }\n  ]\n}\nEOF\nperl -0pi -e 's#defp deps do\\n\\s*\\[\\n#$&      {:credo, \"~> 1.7\", only: [:dev, :test], runtime: false},\n      {:kogen_credo,\n       git: \"https://github.com/KogenWorks/kogen_credo.git\",\n       ref: \"222dd132ad1cb104d32886116bde6e0986239a48\",\n       only: [:dev, :test],\n       runtime: false},\n#' mix.exs &&\ngrep -q kogen_credo mix.exs &&\nfind test -name '*_test.exs' -exec perl -pi -e 's/^(\\s*use\\s+(?:[\\w.]*(?:ConnCase|DataCase)|ExUnit\\.Case))[ \\t]*$/$1, async: true/' {} + &&\ncat >>README.md <<'EOF' &&\n\n## Check\n\nRun `make check`. Tests run in the test VM. Packaging or a release build is a step of its own beside the tests, never inside a test.\nEOF\nmix deps.get && mix format mix.exs)"
       ]
     },
     {
@@ -81,6 +87,11 @@
           "run": "mix phx.new my_app --no-html --no-assets --install",
           "cwd": "parent directory of the new my_app directory",
           "purpose": "Generate an API skeleton without HTML views or asset build tools"
+        },
+        {
+          "run": "make check",
+          "cwd": "my_app project root, after the added check step and local test database configuration",
+          "purpose": "Added by the last command of this starting point: a Makefile, scripts/check.sh, .credo.exs with the KogenCredo test checks, the two Credo dependencies, async: true on test case modules and a README Check section. make check runs format, compile with warnings as errors, Credo and the tests side by side and reports each step"
         }
       ],
       "notes": [
@@ -91,7 +102,8 @@
       "commands": [
         "mix archive.install hex phx_new --force",
         "mix phx.new {{app}} --no-html --no-assets --install",
-        "(cd {{app}} && mix deps.get)"
+        "(cd {{app}} && mix deps.get)",
+        "(cd {{app}} && mkdir -p scripts &&\ncat >Makefile <<'EOF' &&\n.PHONY: check\nexport ELIXIR_ERL_OPTIONS = +sbwt none +sbwtdcpu none +sbwtdio none\n\ncheck:\n\tsh scripts/check.sh 'mix format --check-formatted' 'mix compile --warnings-as-errors' 'mix credo --strict' 'mix test'\nEOF\ncat >scripts/check.sh <<'EOF' &&\nwork=$(mktemp -d) || exit 1\ntrap 'rm -rf \"$work\"' EXIT\npids=\nn=0\nfor step do\n  n=$((n + 1))\n  sh -c \"$step\" >\"$work/$n\" 2>&1 &\n  pids=\"$pids $!\"\ndone\nn=0\nfailed=0\nsummary=\nfor pid in $pids; do\n  n=$((n + 1))\n  step=$1\n  shift\n  if wait \"$pid\"; then\n    summary=\"${summary}pass  $step\n\"\n  else\n    cat \"$work/$n\"\n    summary=\"${summary}FAIL  $step\n\"\n    failed=1\n  fi\ndone\nprintf '%s' \"$summary\"\nexit \"$failed\"\nEOF\ncat >.credo.exs <<'EOF' &&\n%{\n  configs: [\n    %{\n      name: \"default\",\n      strict: true,\n      checks: %{\n        enabled: [\n          {KogenCredo.Check.Warning.TestStartsOsProcess, [start_calls: []]},\n          {KogenCredo.Check.Warning.UnlistedStartHelper, [start_calls: []]},\n          {KogenCredo.Check.Warning.SingletonTestGroup, []},\n          {KogenCredo.Check.Warning.SharedResourceGroup, []},\n          {KogenCredo.Check.Warning.GlobalStateInAsync, []},\n          {KogenCredo.Check.Warning.SerialReason, []},\n          {KogenCredo.Check.Warning.TestModuleShape, [max_tests: 40]},\n          {KogenCredo.Check.Warning.UnboundedWait, []},\n          {KogenCredo.Check.Warning.NoCredoDisable, []}\n        ]\n      }\n    }\n  ]\n}\nEOF\nperl -0pi -e 's#defp deps do\\n\\s*\\[\\n#$&      {:credo, \"~> 1.7\", only: [:dev, :test], runtime: false},\n      {:kogen_credo,\n       git: \"https://github.com/KogenWorks/kogen_credo.git\",\n       ref: \"222dd132ad1cb104d32886116bde6e0986239a48\",\n       only: [:dev, :test],\n       runtime: false},\n#' mix.exs &&\ngrep -q kogen_credo mix.exs &&\nfind test -name '*_test.exs' -exec perl -pi -e 's/^(\\s*use\\s+(?:[\\w.]*(?:ConnCase|DataCase)|ExUnit\\.Case))[ \\t]*$/$1, async: true/' {} + &&\ncat >>README.md <<'EOF' &&\n\n## Check\n\nRun `make check`. Tests run in the test VM. Packaging or a release build is a step of its own beside the tests, never inside a test.\nEOF\nmix deps.get && mix format mix.exs)"
       ]
     },
     {
@@ -112,6 +124,11 @@
           "run": "mix new my_library",
           "cwd": "parent directory of the new my_library directory",
           "purpose": "Generate a plain Elixir project; pass --sup as an optional flag for an OTP application callback and supervision tree"
+        },
+        {
+          "run": "make check",
+          "cwd": "my_library (or my_service) project root, after the added check step",
+          "purpose": "Added by the last command of this starting point: a Makefile, scripts/check.sh, .credo.exs with the KogenCredo test checks, the two Credo dependencies, async: true on test case modules and a README Check section. make check runs format, compile with warnings as errors, Credo and the tests side by side and reports each step"
         }
       ],
       "notes": [
@@ -119,7 +136,8 @@
         "Use --umbrella only for a justified multi-application boundary; do not introduce it as a default."
       ],
       "commands": [
-        "mix new {{app}}"
+        "mix new {{app}}",
+        "(cd {{app}} && mkdir -p scripts &&\ncat >Makefile <<'EOF' &&\n.PHONY: check\nexport ELIXIR_ERL_OPTIONS = +sbwt none +sbwtdcpu none +sbwtdio none\n\ncheck:\n\tsh scripts/check.sh 'mix format --check-formatted' 'mix compile --warnings-as-errors' 'mix credo --strict' 'mix test'\nEOF\ncat >scripts/check.sh <<'EOF' &&\nwork=$(mktemp -d) || exit 1\ntrap 'rm -rf \"$work\"' EXIT\npids=\nn=0\nfor step do\n  n=$((n + 1))\n  sh -c \"$step\" >\"$work/$n\" 2>&1 &\n  pids=\"$pids $!\"\ndone\nn=0\nfailed=0\nsummary=\nfor pid in $pids; do\n  n=$((n + 1))\n  step=$1\n  shift\n  if wait \"$pid\"; then\n    summary=\"${summary}pass  $step\n\"\n  else\n    cat \"$work/$n\"\n    summary=\"${summary}FAIL  $step\n\"\n    failed=1\n  fi\ndone\nprintf '%s' \"$summary\"\nexit \"$failed\"\nEOF\ncat >.credo.exs <<'EOF' &&\n%{\n  configs: [\n    %{\n      name: \"default\",\n      strict: true,\n      checks: %{\n        enabled: [\n          {KogenCredo.Check.Warning.TestStartsOsProcess, [start_calls: []]},\n          {KogenCredo.Check.Warning.UnlistedStartHelper, [start_calls: []]},\n          {KogenCredo.Check.Warning.SingletonTestGroup, []},\n          {KogenCredo.Check.Warning.SharedResourceGroup, []},\n          {KogenCredo.Check.Warning.GlobalStateInAsync, []},\n          {KogenCredo.Check.Warning.SerialReason, []},\n          {KogenCredo.Check.Warning.TestModuleShape, [max_tests: 40]},\n          {KogenCredo.Check.Warning.UnboundedWait, []},\n          {KogenCredo.Check.Warning.NoCredoDisable, []}\n        ]\n      }\n    }\n  ]\n}\nEOF\nperl -0pi -e 's#defp deps do\\n\\s*\\[\\n#$&      {:credo, \"~> 1.7\", only: [:dev, :test], runtime: false},\n      {:kogen_credo,\n       git: \"https://github.com/KogenWorks/kogen_credo.git\",\n       ref: \"222dd132ad1cb104d32886116bde6e0986239a48\",\n       only: [:dev, :test],\n       runtime: false},\n#' mix.exs &&\ngrep -q kogen_credo mix.exs &&\nfind test -name '*_test.exs' -exec perl -pi -e 's/^(\\s*use\\s+(?:[\\w.]*(?:ConnCase|DataCase)|ExUnit\\.Case))[ \\t]*$/$1, async: true/' {} + &&\ncat >>README.md <<'EOF' &&\n\n## Check\n\nRun `make check`. Tests run in the test VM. Packaging or a release build is a step of its own beside the tests, never inside a test.\nEOF\nmix deps.get && mix format mix.exs)"
       ]
     }
   ],
