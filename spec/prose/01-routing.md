@@ -1,0 +1,17 @@
+# Context routing and recommendation policy
+
+Deterministic routing contract implemented in `lib/router.js`, `lib/recommendation-policy.js`, `lib/migration-fit.js`, and `functions/route.js`.
+
+**ROUT-1 — Task defaults, overrides, and legacy aliases.** Choosing by curated task (`content-site`, `web-product`, `live-web`, `admin-web`, `browser-client`, `api-service`, `cli`, `automation`, and conditional `cross-platform-mobile` with a pending shared-vs-native scope question) returns the editorial primary from `menu/recommendations.json`, applies reviewed `ecosystem` and `mobile_platform` overrides, maps legacy aliases (`python-api`, `react-fullstack`, `ios`, `android`) to their canonical task and preference, and rejects conflicting explicit preferences on an alias.
+
+**ROUT-2 — Hard constraints and web-only UI filtering.** Hard constraints (`static_only`, `offline_edits`) exclude non-conforming profiles from `candidates` and report an infeasible `recommendation.primary` with `feasible: false` and a hard-constraint nudge rather than silently substituting another profile. The `ui` preference filters candidates only when `component` is explicitly `web`.
+
+**ROUT-3 — Recommendation roles and catalogue order.** When `goal: choose` resolves a task, every candidate carries `recommendation_role` (`primary`, `alternative`, or `null`) while keeping catalogue order and dropping no feasible profile; infeasible primaries/alternatives and null-profile alternatives are never marked. `goal: build`, `goal: migrate`, and untasked `choose` omit `recommendation` and `recommendation_role`. The route `schema_version` remains `1.1`.
+
+**ROUT-4 — Chosen stack preservation.** `goal: build` with any curated `existing_stack` preserves that single profile in `candidates`, omits `recommendation`, leads with a preserve nudge, and refuses to substitute another stack under conflicting task, ecosystem, or component hints (including keeping `expo-react-native` when `component: ios` is supplied).
+
+**ROUT-5 — Migration role assessment and rewrite sources.** `goal: migrate` asks installed-version upgrade questions for identical source/target profiles; preserves both source and target resources and asks clarification questions when target roles do not cover source roles; accepts curated source-only rewrite entries (`wordpress`, `woocommerce`, `create-react-app`, `angularjs`, `vue-2`) as `existing_stack` while rejecting them as `target_stack` and never listing them in `candidates`; and marks unlisted sources `unknown_source: true` with research questions and no language-guessed guide.
+
+**ROUT-6 — Uncurated desktop guidance.** `component: desktop` and `use_case: desktop-app` return an uncurated `recommendation.primary` (`curated: false`, `feasible: null`, `conditional: false`) backed by the null-profile lead `tauri-2-desktop`, empty `candidates`, a coverage-gap nudge, and a consequential question; no curated profile or generator exists for desktop frameworks.
+
+**ROUT-7 — HTTP `/route` endpoint contract.** `functions/route.js` answers bare `GET /route` with the contract document; answers `GET` queries and `POST application/json` with `routeContext` output whose outbound links are tagged (`Cache-Control: no-store`, `X-Robots-Tag: noindex`); mirrors `GET` status and headers with an empty body on `HEAD`; and returns `400` on invalid fields/enums/JSON/duplicate query keys, `413` over 16 KiB, `415` on non-JSON `POST`, and `405` with `Allow: GET, HEAD, POST` on unsupported methods.
