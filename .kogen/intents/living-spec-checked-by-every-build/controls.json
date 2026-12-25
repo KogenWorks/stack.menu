@@ -1,0 +1,25 @@
+{
+  "deferred": "The living specification spans 12 new files under spec/ (exceeding the 8-file per-control cap) plus two protected replacements in protected-changes.json (.kogen/project.yaml and .kogen/intents/stack-menu-make-check-entry/acceptance.feature), so the Build writes the spec/ implementation while Kogen applies protected-changes.json.",
+  "unproven": [
+    {
+      "scenario": "Offline traceability and Gherkin scenario verification in spec/spec.test.mjs",
+      "needs": ".kogen/project.yaml"
+    },
+    {
+      "scenario": "Automatic rebuild on missing or stale build outputs in spec/ensure-build.mjs",
+      "needs": ".kogen/project.yaml"
+    },
+    {
+      "scenario": "Living specification feature files express lasting falsifiable promises without pinned sponsors or transient marketing copy",
+      "needs": ".kogen/project.yaml"
+    },
+    {
+      "scenario": ".kogen/project.yaml registers the spec check running sh spec/check.sh",
+      "needs": ".kogen/project.yaml"
+    },
+    {
+      "scenario": "Earlier Intent stack-menu-make-check-entry records the updated .kogen/project.yaml SHA-256",
+      "needs": ".kogen/intents/stack-menu-make-check-entry/acceptance.feature"
+    }
+  ]
+}

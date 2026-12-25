@@ -18,4 +18,4 @@ Feature: One make check entry point
     Then stack-menu-make-check-entry: README.md tells the reader to run `make check` before finishing a change
 
   Scenario: Nothing else changes
-    Then stack-menu-make-check-entry: .kogen/project.yaml has the SHA-256 4e0b2b460b66419850ecf2645e0178dfbb01a91aa069e3478514249072a20b73
+    Then stack-menu-make-check-entry: .kogen/project.yaml has the SHA-256 738af2efe74ef54a1e03b07659ac221ce5666b7aaecad187f260cb05c0d71eaa
