@@ -48,6 +48,9 @@ def prepare(root,out,pages,records,write,shell):
     one=shell('One framework stack guide',(root/'src/design/one.html').read_text(),page='language-guide')
     one['description']='Alpha overview of the One framework (onestack.dev): architecture, per-platform maturity status, platform support, quick start, upgrade notes, and comparison with curated stack.menu profiles.'
     write('one/index.html',one)
+    laravel_rust=shell('Laravel for Rust stack guide',(root/'src/design/laravel-rust.html').read_text(),page='language-guide')
+    laravel_rust['description']='Beta overview of Laravel for Rust: Axum and Tokio foundation, installation prerequisites, PostgreSQL and Inertia defaults, porting notes, and comparison with curated stack.menu guides.'
+    write('laravel-rust/index.html',laravel_rust)
     from design_elixir import prepare as elixir_guide
     elixir_guide(root,out,pages,records,write,shell)
     from design_interactive import prepare as interactive

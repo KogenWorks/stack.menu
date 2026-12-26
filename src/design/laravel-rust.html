@@ -1,0 +1,66 @@
+<main id="main">
+  <article class="container pt-16 pb-20 md:pt-24 md:pb-28">
+    <div class="mx-auto max-w-[760px]">
+      <a class="text-sm text-mute underline underline-offset-4" href="/">← stack.menu</a>
+      <p class="eyebrow mt-10 text-mute">Language stack guide · beta</p>
+      <h1 class="display mt-2 text-ink">Laravel for Rust</h1>
+      <p class="mt-4 text-[18px] leading-7 text-body">Laravel for Rust (<a class="text-[var(--link)] underline underline-offset-4" href="https://laravel.com/rust">laravel.com/rust</a>) is an official Laravel project bringing a full-stack web framework to Rust on top of Axum and Tokio. Source review date: <strong>2026-12-26</strong>.</p>
+
+      <div class="mt-6 rounded-xl border border-hairline bg-elevated p-5" role="note" aria-label="Beta status notice">
+        <p class="text-[15px] font-semibold text-ink">Beta status</p>
+        <p class="mt-2 text-[15px] leading-6 text-body">The maker states directly: "Laravel for Rust is currently in beta. Releases before 1.0 may include breaking changes to APIs and configuration."</p>
+      </div>
+
+      <section class="mt-8" aria-labelledby="sources-top">
+        <h2 id="sources-top" class="text-[20px] font-semibold text-ink">Primary sources and repository facts</h2>
+        <ul class="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-6 text-body">
+          <li>Overview: <a class="text-[var(--link)] underline underline-offset-4" href="https://laravel.com/rust">https://laravel.com/rust</a></li>
+          <li>Installation docs: <a class="text-[var(--link)] underline underline-offset-4" href="https://laravel.com/rust/docs/installation">https://laravel.com/rust/docs/installation</a></li>
+          <li>Beta announcement: <a class="text-[var(--link)] underline underline-offset-4" href="https://laravel.com/blog/introducing-laravel-for-rust">https://laravel.com/blog/introducing-laravel-for-rust</a></li>
+          <li>Source repository: <a class="text-[var(--link)] underline underline-offset-4" href="https://github.com/laravel/rust-framework">https://github.com/laravel/rust-framework</a></li>
+        </ul>
+        <p class="mt-4 text-[15px] leading-6 text-body">Facts reviewed on 2026-12-26: announced on 2026-12-01 as the first beta, latest tag <code>v0.6.0</code> on 2026-12-26, MIT license, and deployment documented for a Linux server or Laravel Cloud. This guide summarizes published primary sources only; it makes no performance, production readiness, or compatibility claims beyond those sources and claims no independent run of any command.</p>
+      </section>
+
+      <section class="mt-10" aria-labelledby="framework-scope">
+        <h2 id="framework-scope" class="text-[22px] font-semibold text-ink">Framework scope and defaults</h2>
+        <p class="mt-3 text-[16px] leading-7 text-body">According to the <a class="text-[var(--link)] underline underline-offset-4" href="https://laravel.com/blog/introducing-laravel-for-rust">2026-12-01 announcement</a> and <a class="text-[var(--link)] underline underline-offset-4" href="https://laravel.com/rust">overview page</a>, Laravel for Rust is a full-stack framework built on Axum and Tokio with built-in modules for routing, validation, models, queues, authentication, mail, and testing.</p>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-[16px] leading-7 text-body">
+          <li>Database default: new applications default to PostgreSQL.</li>
+          <li>Frontend defaults: new applications default to Inertia, React, TypeScript, Tailwind, and Vite Plus.</li>
+          <li>Deployment targets documented by the project: a Linux server or Laravel Cloud.</li>
+          <li>License and release state on 2026-12-26: MIT license, latest tag <code>v0.6.0</code>.</li>
+        </ul>
+      </section>
+
+      <section class="mt-10" aria-labelledby="installation">
+        <h2 id="installation" class="text-[22px] font-semibold text-ink">Requirements and installation</h2>
+        <p class="mt-3 text-[16px] leading-7 text-body">The <a class="text-[var(--link)] underline underline-offset-4" href="https://laravel.com/rust/docs/installation">installation guide</a> lists Rust 1.99 or later, Node.js, and Git as prerequisites. The documented commands to install the Laravel CLI and scaffold a Rust project are shown below as published (not independently executed for this guide):</p>
+        <pre class="mt-4 overflow-x-auto rounded-lg border border-hairline bg-elevated p-4 text-[14px] leading-6 text-ink"><code>curl -fsSL https://laravel.com/install.sh | sh
+laravel new example-app --rust</code></pre>
+      </section>
+
+      <section class="mt-10" aria-labelledby="parity-and-porting">
+        <h2 id="parity-and-porting" class="text-[22px] font-semibold text-ink">Feature parity notes and porting from PHP Laravel</h2>
+        <p class="mt-3 text-[16px] leading-7 text-body">The 2026-12-01 announcement states: "near feature parity to Laravel PHP, and the small gaps that remain will be closed within the coming weeks". The announcement does not enumerate those gaps, and the primary pages read on 2026-12-26 do not publish a list of unsupported features.</p>
+        <p class="mt-3 text-[16px] leading-7 text-body">Editorial advice from stack.menu: treat moving an existing PHP Laravel application to Laravel for Rust as an application port rather than an in-place upgrade. Before committing to a port, inventory PHP packages, Livewire components, session handling, and queued jobs; no compatibility between PHP Laravel packages or runtime internals and Laravel for Rust is established.</p>
+      </section>
+
+      <section class="mt-10" aria-labelledby="comparison">
+        <h2 id="comparison" class="text-[22px] font-semibold text-ink">When to try Laravel for Rust versus curated stack.menu guides</h2>
+        <p class="mt-3 text-[16px] leading-7 text-body">Laravel for Rust is not one of the 16 curated profiles or recommendations on stack.menu. Consider trying it in isolated prototypes or evaluation branches if your team wants to test Laravel conventions on Axum and Tokio with PostgreSQL and Inertia, and can accept pre-1.0 breaking changes and unlisted parity gaps.</p>
+        <p class="mt-3 text-[16px] leading-7 text-body">For production applications today, compare against the relevant curated guides on stack.menu:</p>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-[16px] leading-7 text-body">
+          <li>PHP Laravel web applications: <a class="text-[var(--link)] underline underline-offset-4" href="/stacks/laravel-livewire-postgresql/">/stacks/laravel-livewire-postgresql/</a> when you want the established PHP Laravel ecosystem, Livewire, and PostgreSQL without beta API churn.</li>
+          <li>Rust backend services: <a class="text-[var(--link)] underline underline-offset-4" href="/stacks/rust-service/">/stacks/rust-service/</a> when you need a production Rust HTTP service built on standard Rust service crates rather than a pre-1.0 full-stack framework.</li>
+        </ul>
+        <p class="mt-3 text-[15px] leading-6 text-mute">This comparison is based on published scope and maturity only. It makes no performance, production readiness, or compatibility claims beyond the primary sources and reports no independent command runs.</p>
+      </section>
+
+      <section class="mt-10 border-t border-hairline pt-6" aria-labelledby="independence">
+        <h2 id="independence" class="text-[18px] font-semibold text-ink">Independence and sponsorship</h2>
+        <p class="mt-2 text-[15px] leading-6 text-body">Defaults on stack.menu are open-source or self-hosted where practical. No sponsor is active on <code>/laravel-rust/</code>. Any future optional placement is labeled <strong>Paid sponsor of stack.menu</strong> and never replaces a default recommendation.</p>
+      </section>
+    </div>
+  </article>
+</main>
