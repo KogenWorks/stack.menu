@@ -45,6 +45,8 @@ def prepare(root,out,pages,records,write,shell):
     blood=shell('Blood programming language stack guide',(root/'src/design/blood.html').read_text(),page='language-guide')
     blood['description']='Pre-alpha overview of the Blood programming language: ownership checks, typed effects, verification, standard library packages, editor workflow, and comparison with Go, Rust, and Elixir.'
     write('blood/index.html',blood)
+    from design_elixir import prepare as elixir_guide
+    elixir_guide(root,out,pages,records,write,shell)
     from design_interactive import prepare as interactive
     interactive(root,out,pages,records,write,shell)
     from design_guides import prepare as guides
