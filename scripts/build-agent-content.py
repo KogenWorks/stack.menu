@@ -77,6 +77,7 @@ for resource in dist.glob('*.json'):
 # Existing themed exports and instructions remain authored; append a dedicated, discoverable guide.
 llms=dist/'llms.txt';existing=llms.read_text() if llms.exists() else '# '+config['name']+'\n\n'+config['description']+'\n'
 if '## When to use' not in existing:existing+='\n## When to use\n\n'+config['whenToUse']+'\n\n'
+existing+='\n## Language stack guides\n\n- [Blood programming language guide](/blood/): Early pre-alpha systems language with compile-time ownership checks, typed effects, property-based testing, and finite model checking. Markdown: [blood.md](/blood.md)\n'
 existing+='\n## Public site resources\n\n- [Homepage Markdown](/agent-content/index.md)\n- [About](/about/)\n- [Contact](/contact/)\n- [Contact details JSON](/contact.json)\n- [Privacy](/privacy/)\n- [Sponsorship](/sponsors/)\n- [Sitemap](/sitemap.xml)\n'
 llms.write_text(existing)
 headers=dist/'_headers';body=headers.read_text() if headers.exists() else ''

@@ -42,6 +42,9 @@ def prepare(root,out,pages,records,write,shell):
     sponsors=shell('Sponsor stack.menu',(root/'src/design/sponsors.html').read_text(),page='sponsor')
     sponsors['description']='What sponsorship includes and how stack.menu keeps recommendations independent.'
     write('sponsors/index.html',sponsors)
+    blood=shell('Blood programming language stack guide',(root/'src/design/blood.html').read_text(),page='language-guide')
+    blood['description']='Pre-alpha overview of the Blood programming language: ownership checks, typed effects, verification, standard library packages, editor workflow, and comparison with Go, Rust, and Elixir.'
+    write('blood/index.html',blood)
     from design_interactive import prepare as interactive
     interactive(root,out,pages,records,write,shell)
     from design_guides import prepare as guides

@@ -1,0 +1,93 @@
+<main id="main">
+  <article class="container pt-16 pb-20 md:pt-24 md:pb-28">
+    <div class="mx-auto max-w-[760px]">
+      <a class="text-sm text-mute underline underline-offset-4" href="/">← stack.menu</a>
+      <p class="eyebrow mt-10 text-mute">Language stack guide · pre-alpha</p>
+      <h1 class="display mt-2 text-ink">Blood programming language</h1>
+      <p class="mt-4 text-[18px] leading-7 text-body">Blood is an early pre-alpha systems programming language with compile-time ownership checks, typed effects, structured concurrency, and built-in verification tools. Source review date: <strong>2026-12-26</strong>.</p>
+
+      <div class="mt-6 rounded-xl border border-hairline bg-elevated p-5" role="note" aria-label="Pre-alpha status warning">
+        <p class="text-[15px] font-semibold text-ink">Pre-alpha status: do not use in production</p>
+        <p class="mt-2 text-[15px] leading-6 text-body">Blood is pre-alpha software. Do not use it in production. There is no backward compatibility guarantee before 1.0, there are known gaps in the ownership checker, and cryptography and TLS implementations are unaudited.</p>
+      </div>
+
+      <section class="mt-8" aria-labelledby="sources-top">
+        <h2 id="sources-top" class="text-[20px] font-semibold text-ink">Primary sources and repository facts</h2>
+        <ul class="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-6 text-body">
+          <li>Website: <a class="text-[var(--link)] underline underline-offset-4" href="https://blood-lang.org/">https://blood-lang.org/</a></li>
+          <li>Agent guide: <a class="text-[var(--link)] underline underline-offset-4" href="https://blood-lang.org/llms.txt">https://blood-lang.org/llms.txt</a></li>
+          <li>Source repository: <a class="text-[var(--link)] underline underline-offset-4" href="https://github.com/anomalyco/blood">https://github.com/anomalyco/blood</a></li>
+        </ul>
+        <p class="mt-4 text-[15px] leading-6 text-body">Facts reviewed on 2026-12-26: MIT license, default branch <code>dev</code>, about 12k GitHub stars, examples documented on Blood 0.0.19, and cache directory moved to <code>~/.cache/blood</code> in v0.0.23. This guide summarizes published documentation and does not claim independent execution of Blood examples.</p>
+      </section>
+
+      <section class="mt-10" aria-labelledby="language-design">
+        <h2 id="language-design" class="text-[22px] font-semibold text-ink">Language design</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-[16px] leading-7 text-body">
+          <li>Systems language with compile-time ownership checks, no garbage collector, and no lifetime parameters.</li>
+          <li>Typed effects declared with <code>needs { ... }</code>, with <code>provide</code> for replacing services in tests.</li>
+          <li>Structured concurrency with <code>race</code> for competing concurrent operations.</li>
+          <li>Compile-time code generation via <code>@derive</code>, including <code>std.Json</code>, <code>http.Api</code>, <code>sql.Row</code>, and CLI parsing.</li>
+        </ul>
+      </section>
+
+      <section class="mt-10" aria-labelledby="testing-verification">
+        <h2 id="testing-verification" class="text-[22px] font-semibold text-ink">Testing and verification</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-[16px] leading-7 text-body">
+          <li>Incremental checks and tests with <code>blood check</code> and <code>blood test</code>.</li>
+          <li>Property-based testing with shrinking and deterministic reproduction via <code>--replay</code>.</li>
+          <li>Finite model checking through <code>verify</code>.</li>
+        </ul>
+      </section>
+
+      <section class="mt-10" aria-labelledby="compilation-targets">
+        <h2 id="compilation-targets" class="text-[22px] font-semibold text-ink">Compilation targets</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-[16px] leading-7 text-body">
+          <li>Native code for macOS 15+ Apple Silicon, Linux x86-64/arm64, and experimental Windows x86-64.</li>
+          <li>WebAssembly output, which requires <code>wasm-ld</code>.</li>
+        </ul>
+      </section>
+
+      <section class="mt-10" aria-labelledby="stdlib-packages">
+        <h2 id="stdlib-packages" class="text-[22px] font-semibold text-ink">Standard library and first-party packages</h2>
+        <p class="mt-3 text-[16px] leading-7 text-body">Blood organizes core libraries and first-party packages into the following areas:</p>
+        <h3 class="mt-6 text-[17px] font-semibold text-ink">Apps and terminals</h3>
+        <p class="mt-2 text-[16px] leading-7 text-body"><code>ui</code> provides GPU-backed native windows. On macOS it requires Xcode CLT 16.3+. On Linux it requires Clang 19+, Vulkan, <code>wgpu-native</code> v29, Wayland, XCB, xkbcommon, FreeType, HarfBuzz, and Fontconfig. Browser apps target <code>ui.web</code>. Terminal packages include <code>tui</code>, <code>terminal</code>, <code>vt</code>, and <code>motion</code>.</p>
+        <h3 class="mt-6 text-[17px] font-semibold text-ink">Databases</h3>
+        <p class="mt-2 text-[16px] leading-7 text-body">Database and storage packages include <code>sql</code>, <code>bsqlite</code> (a SQLite implementation written in Blood), <code>pg</code>, <code>redis</code>, and <code>kv</code>.</p>
+        <h3 class="mt-6 text-[17px] font-semibold text-ink">Networking and observability</h3>
+        <p class="mt-2 text-[16px] leading-7 text-body">Networking and telemetry packages include <code>http</code>, <code>grpc</code>, <code>jsonrpc</code>, <code>otel</code>, and <code>metrics</code>.</p>
+        <h3 class="mt-6 text-[17px] font-semibold text-ink">Data formats, compression, text, and media</h3>
+        <p class="mt-2 text-[16px] leading-7 text-body">Formats and serialization: <code>toml</code>, <code>yaml</code>, <code>csv</code>, <code>cbor</code>, <code>msgpack</code>, <code>proto</code>, and <code>md</code>. Compression and archives: <code>std.compress</code> (deflate, gzip, zstd), <code>lz4</code>, <code>xz</code>, <code>snappy</code>, <code>zip</code>, and <code>tar</code>. Text and media: <code>regex</code>, <code>diff</code>, <code>fuzzy</code>, <code>syntax</code>, <code>image</code>, <code>audio</code>, <code>color</code>, and <code>math</code>.</p>
+      </section>
+
+      <section class="mt-10" aria-labelledby="agent-editor-workflow">
+        <h2 id="agent-editor-workflow" class="text-[22px] font-semibold text-ink">Agent and editor workflow</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-[16px] leading-7 text-body">
+          <li>Agent skill and reference: <code>skills/blood/SKILL.md</code> and <a class="text-[var(--link)] underline underline-offset-4" href="https://blood-lang.org/llms.txt">https://blood-lang.org/llms.txt</a>.</li>
+          <li>Built-in CLI documentation commands: <code>blood guide</code> and <code>blood guide std</code>.</li>
+          <li>Language server: <code>blood lsp</code>.</li>
+          <li>Editor configurations under <code>editors/</code> for VS Code, Zed, Neovim, and Sublime Text.</li>
+          <li>Contribution model: the repository currently accepts issues for bug reports and ideas rather than outside pull requests.</li>
+        </ul>
+      </section>
+
+      <section class="mt-10" aria-labelledby="comparison">
+        <h2 id="comparison" class="text-[22px] font-semibold text-ink">When to evaluate Blood versus Go, Rust, or Elixir</h2>
+        <p class="mt-3 text-[16px] leading-7 text-body">Blood is not included in the 16 curated production profiles on stack.menu. Evaluate it today for isolated experiments, prototypes, learning typed effects and finite model checking, and local CLI or WebAssembly trials where breaking changes and unaudited security code are acceptable.</p>
+        <p class="mt-3 text-[16px] leading-7 text-body">For production software today, choose a mature stack with stable releases, audited cryptography, and established operational tooling. Relevant curated guides on stack.menu:</p>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-[16px] leading-7 text-body">
+          <li>Go: <a class="text-[var(--link)] underline underline-offset-4" href="/stacks/go-service/">/stacks/go-service/</a> for HTTP services and APIs, or <a class="text-[var(--link)] underline underline-offset-4" href="/stacks/go-cli/">/stacks/go-cli/</a> for command-line tools.</li>
+          <li>Rust: <a class="text-[var(--link)] underline underline-offset-4" href="/stacks/rust-service/">/stacks/rust-service/</a> for services needing memory safety without a garbage collector, or <a class="text-[var(--link)] underline underline-offset-4" href="/stacks/rust-cli/">/stacks/rust-cli/</a> for command-line tools.</li>
+          <li>Elixir: <a class="text-[var(--link)] underline underline-offset-4" href="/stacks/elixir-phoenix-liveview/">/stacks/elixir-phoenix-liveview/</a> for fault-tolerant, concurrent web applications.</li>
+        </ul>
+        <p class="mt-3 text-[15px] leading-6 text-mute">This comparison states qualitative maturity criteria only. It contains no benchmark claims and no independent runtime verification of Blood examples.</p>
+      </section>
+
+      <section class="mt-10 border-t border-hairline pt-6" aria-labelledby="independence">
+        <h2 id="independence" class="text-[18px] font-semibold text-ink">Independence and sponsorship</h2>
+        <p class="mt-2 text-[15px] leading-6 text-body">Defaults on stack.menu are open-source or self-hosted where practical. No sponsor is active on <code>/blood/</code>. Any future optional placement is labeled <strong>Paid sponsor of stack.menu</strong> and never replaces a default recommendation.</p>
+      </section>
+    </div>
+  </article>
+</main>
