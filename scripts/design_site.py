@@ -51,6 +51,9 @@ def prepare(root,out,pages,records,write,shell):
     laravel_rust=shell('Laravel for Rust stack guide',(root/'src/design/laravel-rust.html').read_text(),page='language-guide')
     laravel_rust['description']='Beta overview of Laravel for Rust: Axum and Tokio foundation, installation prerequisites, PostgreSQL and Inertia defaults, porting notes, and comparison with curated stack.menu guides.'
     write('laravel-rust/index.html',laravel_rust)
+    laravel_go=shell('Laravel for Go stack guide',(root/'src/design/laravel-go.html').read_text(),page='language-guide')
+    laravel_go['description']='Beta overview of Laravel for Go: net/http foundation, installation prerequisites, PostgreSQL and Inertia defaults, background work limits, porting notes, and comparison with curated stack.menu guides.'
+    write('laravel-go/index.html',laravel_go)
     from design_elixir import prepare as elixir_guide
     elixir_guide(root,out,pages,records,write,shell)
     from design_interactive import prepare as interactive
