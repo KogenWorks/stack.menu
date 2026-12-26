@@ -8,7 +8,7 @@ if (location.origin === 'https://stack.menu') {
   };
   window.plausible.init({
     fileDownloads: false,
-    outboundLinks: false,
+    outboundLinks: true,
     formSubmissions: false,
     captureOnLocalhost: false,
     autoCapturePageviews: true,
