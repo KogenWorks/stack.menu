@@ -80,6 +80,7 @@ if '## When to use' not in existing:existing+='\n## When to use\n\n'+config['whe
 language_guides='\n'.join([
     '- [Blood programming language guide](/blood/): Early pre-alpha systems language with compile-time ownership checks, typed effects, property-based testing, and finite model checking. Markdown: [blood.md](/blood.md)',
     '- [Elixir stack guide](/elixir/): Application paths, Phoenix web stack defaults, OTP concurrency and performance guidance, and optional libraries from dated elixir.menu snapshots. Markdown: [elixir.md](/elixir.md)',
+    '- [One framework guide](/one/): Alpha cross-platform React framework running on its own engine for native apps and web, with per-platform maturity status and upgrade notes. Markdown: [one.md](/one.md)',
 ])
 if '## Language stack guides' not in existing:
     existing+='\n## Language stack guides\n\n'+language_guides+'\n'

@@ -45,6 +45,9 @@ def prepare(root,out,pages,records,write,shell):
     blood=shell('Blood programming language stack guide',(root/'src/design/blood.html').read_text(),page='language-guide')
     blood['description']='Pre-alpha overview of the Blood programming language: ownership checks, typed effects, verification, standard library packages, editor workflow, and comparison with Go, Rust, and Elixir.'
     write('blood/index.html',blood)
+    one=shell('One framework stack guide',(root/'src/design/one.html').read_text(),page='language-guide')
+    one['description']='Alpha overview of the One framework (onestack.dev): architecture, per-platform maturity status, platform support, quick start, upgrade notes, and comparison with curated stack.menu profiles.'
+    write('one/index.html',one)
     from design_elixir import prepare as elixir_guide
     elixir_guide(root,out,pages,records,write,shell)
     from design_interactive import prepare as interactive

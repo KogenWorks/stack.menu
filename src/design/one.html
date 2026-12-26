@@ -1,0 +1,129 @@
+<main id="main">
+  <article class="container pt-16 pb-20 md:pt-24 md:pb-28">
+    <div class="mx-auto max-w-[760px]">
+      <a class="text-sm text-mute underline underline-offset-4" href="/">← stack.menu</a>
+      <p class="eyebrow mt-10 text-mute">Language stack guide · alpha</p>
+      <h1 class="display mt-2 text-ink">One framework</h1>
+      <p class="mt-4 text-[18px] leading-7 text-body">One (<a class="text-[var(--link)] underline underline-offset-4" href="https://onestack.dev">onestack.dev</a>) is a cross-platform React framework that runs on its own engine to target native apps and the web from a single source tree. Source review date: <strong>2026-12-26</strong>.</p>
+
+      <div class="mt-6 rounded-xl border border-hairline bg-elevated p-5" role="note" aria-label="Alpha status notice">
+        <p class="text-[15px] font-semibold text-ink">Alpha status</p>
+        <p class="mt-2 text-[15px] leading-6 text-body">The project states directly: "One is in alpha." Maturity varies across targets, so do not treat One as stable as a whole. Check the <a class="text-[var(--link)] underline underline-offset-4" href="https://onestack.dev/docs/status">status page</a> before evaluating it for a specific platform.</p>
+      </div>
+
+      <section class="mt-8" aria-labelledby="sources-top">
+        <h2 id="sources-top" class="text-[20px] font-semibold text-ink">Primary sources and repository facts</h2>
+        <ul class="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-6 text-body">
+          <li>Website: <a class="text-[var(--link)] underline underline-offset-4" href="https://onestack.dev">https://onestack.dev</a></li>
+          <li>Status page: <a class="text-[var(--link)] underline underline-offset-4" href="https://onestack.dev/docs/status">https://onestack.dev/docs/status</a></li>
+          <li>Introduction: <a class="text-[var(--link)] underline underline-offset-4" href="https://onestack.dev/docs/introduction">https://onestack.dev/docs/introduction</a></li>
+          <li>Quick start: <a class="text-[var(--link)] underline underline-offset-4" href="https://onestack.dev/docs/quick-start">https://onestack.dev/docs/quick-start</a></li>
+          <li>Platform support: <a class="text-[var(--link)] underline underline-offset-4" href="https://onestack.dev/native/platform-support">https://onestack.dev/native/platform-support</a></li>
+          <li>Upgrade guide: <a class="text-[var(--link)] underline underline-offset-4" href="https://onestack.dev/docs/upgrade">https://onestack.dev/docs/upgrade</a></li>
+          <li>Source repository: <a class="text-[var(--link)] underline underline-offset-4" href="https://github.com/onejs/one">https://github.com/onejs/one</a></li>
+        </ul>
+        <p class="mt-4 text-[15px] leading-6 text-body">Facts reviewed on 2026-12-26: version <code>3.26.3</code> on npm (package <code>one</code>) and GitHub, MIT license, copyright Nate Wienert (who also publishes the npm package), repository <code>onejs/one</code>. This guide summarizes published documentation only; it makes no performance, production readiness, or compatibility claims beyond those sources and claims no independent execution of any command.</p>
+      </section>
+
+      <section class="mt-10" aria-labelledby="architecture">
+        <h2 id="architecture" class="text-[22px] font-semibold text-ink">Architecture</h2>
+        <p class="mt-3 text-[16px] leading-7 text-body">According to the <a class="text-[var(--link)] underline underline-offset-4" href="https://onestack.dev/docs/introduction">introduction</a>, One runs React on its own engine and targets native apps and the web from one source tree. The introduction states that One bundles without Vite, Metro, or Babel.</p>
+      </section>
+
+      <section class="mt-10" aria-labelledby="platform-maturity">
+        <h2 id="platform-maturity" class="text-[22px] font-semibold text-ink">Per-platform maturity</h2>
+        <p class="mt-3 text-[16px] leading-7 text-body">The <a class="text-[var(--link)] underline underline-offset-4" href="https://onestack.dev/docs/status">status page</a> reports maturity separately by target rather than calling One stable as a whole:</p>
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full border-collapse text-left text-[15px] leading-6 text-body">
+            <thead>
+              <tr class="border-b border-hairline text-ink">
+                <th class="py-2 pr-4 font-semibold">Area</th>
+                <th class="py-2 pr-4 font-semibold">Status</th>
+                <th class="py-2 font-semibold">Notes from status page</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-hairline">
+              <tr>
+                <td class="py-2 pr-4 font-medium text-ink">iOS</td>
+                <td class="py-2 pr-4">Mostly Stable</td>
+                <td class="py-2">Most mature target listed on the status page.</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4 font-medium text-ink">Web</td>
+                <td class="py-2 pr-4">Developing</td>
+                <td class="py-2">Active development alongside native targets.</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4 font-medium text-ink">macOS</td>
+                <td class="py-2 pr-4">Developing</td>
+                <td class="py-2">Desktop native target under active development.</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4 font-medium text-ink">Android</td>
+                <td class="py-2 pr-4">Early</td>
+                <td class="py-2">Earlier stage than iOS, Web, and macOS.</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4 font-medium text-ink">Linux</td>
+                <td class="py-2 pr-4">Experimental</td>
+                <td class="py-2">Experimental desktop target.</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4 font-medium text-ink">Windows</td>
+                <td class="py-2 pr-4">Experimental</td>
+                <td class="py-2">Status note: installed release builds and GPU scroll timing are still in progress.</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4 font-medium text-ink">Data and sync</td>
+                <td class="py-2 pr-4">Outside One</td>
+                <td class="py-2">Handled outside the framework rather than built in.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="mt-10" aria-labelledby="platform-support">
+        <h2 id="platform-support" class="text-[22px] font-semibold text-ink">Platform support</h2>
+        <p class="mt-3 text-[16px] leading-7 text-body">The <a class="text-[var(--link)] underline underline-offset-4" href="https://onestack.dev/native/platform-support">platform support page</a> states: "What runs differs by platform: a native implementation, a safe fallback, or nothing at all." Do not assume API parity across iOS, Android, macOS, Linux, Windows, and web; verify each capability on the platform support matrix before relying on it.</p>
+      </section>
+
+      <section class="mt-10" aria-labelledby="quick-start">
+        <h2 id="quick-start" class="text-[22px] font-semibold text-ink">Quick start and host requirements</h2>
+        <p class="mt-3 text-[16px] leading-7 text-body">The <a class="text-[var(--link)] underline underline-offset-4" href="https://onestack.dev/docs/quick-start">quick start guide</a> documents the following installation and project commands (documented as published; not independently executed for this guide):</p>
+        <pre class="mt-4 overflow-x-auto rounded-lg border border-hairline bg-elevated p-4 text-[14px] leading-6 text-ink"><code>curl -fsSL https://onestack.dev/install.sh | sh
+one create my-app
+cd my-app
+one dev</code></pre>
+        <ul class="mt-4 list-disc space-y-2 pl-5 text-[16px] leading-7 text-body">
+          <li>The quick start docs state that the binary needs no Node, Bun, npm, or sudo and runs on Apple Silicon Macs and Linux x64 and arm64.</li>
+          <li>The repository README (<a class="text-[var(--link)] underline underline-offset-4" href="https://github.com/onejs/one">onejs/one</a>) also lists Windows x64.</li>
+          <li>Running the iPhone simulator requires an Apple Silicon Mac with Xcode.</li>
+        </ul>
+      </section>
+
+      <section class="mt-10" aria-labelledby="existing-apps">
+        <h2 id="existing-apps" class="text-[22px] font-semibold text-ink">Existing One v2 or React Native apps</h2>
+        <p class="mt-3 text-[16px] leading-7 text-body">Teams evaluating a move from One v2 or an existing React Native codebase should read the <a class="text-[var(--link)] underline underline-offset-4" href="https://onestack.dev/docs/upgrade">upgrade guide</a>. It notes that the built-in sync module has been removed and that One builds on its own native host by default.</p>
+      </section>
+
+      <section class="mt-10" aria-labelledby="comparison">
+        <h2 id="comparison" class="text-[22px] font-semibold text-ink">When to evaluate One versus curated stack.menu profiles</h2>
+        <p class="mt-3 text-[16px] leading-7 text-body">One (onestack.dev) is not one of the 16 curated production profiles or recommendations on stack.menu. Consider trying it for isolated prototypes or early experiments when you want to test a single React codebase targeting iOS and web without Vite, Metro, or Babel and can accept alpha instability and uneven platform coverage.</p>
+        <p class="mt-3 text-[16px] leading-7 text-body">For production applications today, evaluate the relevant curated profiles on stack.menu instead:</p>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-[16px] leading-7 text-body">
+          <li>Cross-platform React Native mobile apps: <a class="text-[var(--link)] underline underline-offset-4" href="/stacks/expo-react-native/">/stacks/expo-react-native/</a> when you need a shared React Native codebase with established iOS and Android build tooling.</li>
+          <li>Dedicated Apple platform apps: <a class="text-[var(--link)] underline underline-offset-4" href="/stacks/swift-swiftui-ios/">/stacks/swift-swiftui-ios/</a> when first-party iOS APIs and native SwiftUI lifecycle control matter most.</li>
+          <li>Dedicated Android apps: <a class="text-[var(--link)] underline underline-offset-4" href="/stacks/kotlin-compose-android/">/stacks/kotlin-compose-android/</a> when Android is a primary target and Early-stage support is not acceptable.</li>
+          <li>Web applications in TypeScript and React: <a class="text-[var(--link)] underline underline-offset-4" href="/stacks/typescript-next-node/">/stacks/typescript-next-node/</a> when you are shipping a production web app and do not need One's native engine.</li>
+        </ul>
+        <p class="mt-3 text-[15px] leading-6 text-mute">This comparison is based on published scope and maturity only. It makes no benchmark, performance, or compatibility claims and reports no independent command runs.</p>
+      </section>
+
+      <section class="mt-10 border-t border-hairline pt-6" aria-labelledby="independence">
+        <h2 id="independence" class="text-[18px] font-semibold text-ink">Independence and sponsorship</h2>
+        <p class="mt-2 text-[15px] leading-6 text-body">Defaults on stack.menu are open-source or self-hosted where practical. No sponsor is active on <code>/one/</code>. Any future optional placement is labeled <strong>Paid sponsor of stack.menu</strong> and never replaces a default recommendation.</p>
+      </section>
+    </div>
+  </article>
+</main>
