@@ -87,6 +87,14 @@ test('blood guide: warning, review date, tagged primary sources, independence no
   }
 });
 
+test('blood guide: bsqlite is described as partial, not as a SQLite implementation', () => {
+  for (const rel of ['blood/index.html', 'blood.md', 'agent-content/blood.md']) {
+    const content = readDist(rel);
+    assert.ok(content.includes('partial SQLite 3 reader, transaction engine and WAL writer written in Blood'), `dist/${rel} missing the bsqlite description`);
+    assert.ok(!content.includes('a SQLite implementation written in Blood'), `dist/${rel} overstates bsqlite`);
+  }
+});
+
 test('blood guide: llms.txt lists /blood/ under Language stack guides only', () => {
   const sections = markdownSections(readDist('llms.txt'));
   const target = sections.find((s) => s.title === '## Language stack guides');

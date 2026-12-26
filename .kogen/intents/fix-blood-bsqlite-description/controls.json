@@ -1,0 +1,41 @@
+{
+  "correct": {
+    "files": {
+      "src/design/blood.html": {
+        "patch": "--- a/src/design/blood.html\n+++ b/src/design/blood.html\n@@ -56,3 +56,3 @@\n         <h3 class=\"mt-6 text-[17px] font-semibold text-ink\">Databases</h3>\n-        <p class=\"mt-2 text-[16px] leading-7 text-body\">Database and storage packages include <code>sql</code>, <code>bsqlite</code> (a SQLite implementation written in Blood), <code>pg</code>, <code>redis</code>, and <code>kv</code>.</p>\n+        <p class=\"mt-2 text-[16px] leading-7 text-body\">Database and storage packages include <code>sql</code>, <code>bsqlite</code> (a partial SQLite 3 reader, transaction engine and WAL writer written in Blood), <code>pg</code>, <code>redis</code>, and <code>kv</code>.</p>\n         <h3 class=\"mt-6 text-[17px] font-semibold text-ink\">Networking and observability</h3>\n"
+      }
+    }
+  },
+  "wrong": [
+    {
+      "name": "description does not say the implementation is partial",
+      "scenario": "The Markdown guide no longer calls bsqlite a SQLite implementation",
+      "step": "Then fix-blood-bsqlite-description: \"dist/blood.md\" contains \"partial SQLite 3 reader, transaction engine and WAL writer written in Blood\"",
+      "files": {
+        "src/design/blood.html": {
+          "patch": "--- a/src/design/blood.html\n+++ b/src/design/blood.html\n@@ -56,3 +56,3 @@\n         <h3 class=\"mt-6 text-[17px] font-semibold text-ink\">Databases</h3>\n-        <p class=\"mt-2 text-[16px] leading-7 text-body\">Database and storage packages include <code>sql</code>, <code>bsqlite</code> (a partial SQLite 3 reader, transaction engine and WAL writer written in Blood), <code>pg</code>, <code>redis</code>, and <code>kv</code>.</p>\n+        <p class=\"mt-2 text-[16px] leading-7 text-body\">Database and storage packages include <code>sql</code>, <code>bsqlite</code> (a SQLite 3 reader, transaction engine and WAL writer written in Blood), <code>pg</code>, <code>redis</code>, and <code>kv</code>.</p>\n         <h3 class=\"mt-6 text-[17px] font-semibold text-ink\">Networking and observability</h3>\n"
+        }
+      }
+    },
+    {
+      "name": "old claim is kept next to the new one",
+      "scenario": "The Markdown guide no longer calls bsqlite a SQLite implementation",
+      "step": "And fix-blood-bsqlite-description: \"dist/blood.md\" does not contain \"a SQLite implementation written in Blood\"",
+      "files": {
+        "src/design/blood.html": {
+          "patch": "--- a/src/design/blood.html\n+++ b/src/design/blood.html\n@@ -56,3 +56,3 @@\n         <h3 class=\"mt-6 text-[17px] font-semibold text-ink\">Databases</h3>\n-        <p class=\"mt-2 text-[16px] leading-7 text-body\">Database and storage packages include <code>sql</code>, <code>bsqlite</code> (a partial SQLite 3 reader, transaction engine and WAL writer written in Blood), <code>pg</code>, <code>redis</code>, and <code>kv</code>.</p>\n+        <p class=\"mt-2 text-[16px] leading-7 text-body\">Database and storage packages include <code>sql</code>, <code>bsqlite</code> (a SQLite implementation written in Blood; a partial SQLite 3 reader, transaction engine and WAL writer written in Blood), <code>pg</code>, <code>redis</code>, and <code>kv</code>.</p>\n         <h3 class=\"mt-6 text-[17px] font-semibold text-ink\">Networking and observability</h3>\n"
+        }
+      }
+    },
+    {
+      "name": "other text on the Blood guide changes too",
+      "scenario": "The HTML page and the agent copy carry the corrected description",
+      "step": "And fix-blood-bsqlite-description: apart from the note in parentheses after \"<code>bsqlite</code>\", \"src/design/blood.html\" still has the SHA-256 \"df147a0a626cca687d2314685bc4763861a87ad66c41ac44f0d12a30b092135a\"",
+      "files": {
+        "src/design/blood.html": {
+          "patch": "--- a/src/design/blood.html\n+++ b/src/design/blood.html\n@@ -56,3 +56,3 @@\n         <h3 class=\"mt-6 text-[17px] font-semibold text-ink\">Databases</h3>\n-        <p class=\"mt-2 text-[16px] leading-7 text-body\">Database and storage packages include <code>sql</code>, <code>bsqlite</code> (a partial SQLite 3 reader, transaction engine and WAL writer written in Blood), <code>pg</code>, <code>redis</code>, and <code>kv</code>.</p>\n+        <p class=\"mt-2 text-[16px] leading-7 text-body\">Database packages include <code>sql</code>, <code>bsqlite</code> (a partial SQLite 3 reader, transaction engine and WAL writer written in Blood), <code>pg</code>, <code>redis</code>, and <code>kv</code>.</p>\n         <h3 class=\"mt-6 text-[17px] font-semibold text-ink\">Networking and observability</h3>\n"
+        }
+      }
+    }
+  ]
+}
