@@ -1,0 +1,27 @@
+name: Request a stack
+description: Ask for a new stack guide or a comparison.
+labels:
+  - "intake:stack"
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Stack or comparison topic
+    validations:
+      required: true
+  - type: dropdown
+    id: use-case
+    attributes:
+      label: Use case
+      options:
+        - New project
+        - Rewrite or migration
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Primary docs and repos
+      description: Links to the official documentation and source repositories.
+    validations:
+      required: true

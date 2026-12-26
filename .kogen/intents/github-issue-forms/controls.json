@@ -1,0 +1,60 @@
+{
+  "correct": {
+    "files": {
+      ".github/ISSUE_TEMPLATE/config.yml": "blank_issues_enabled: false\ncontact_links:\n  - name: Sponsorship inquiries\n    url: https://stack.menu/sponsors/\n    about: Ask about sponsoring stack.menu here instead of opening an issue.\n",
+      ".github/ISSUE_TEMPLATE/suggest-tool.yml": "name: Suggest a tool\ndescription: Suggest a tool for a stack.menu guide.\nlabels:\n  - \"intake:tool\"\nbody:\n  - type: dropdown\n    id: stack\n    attributes:\n      label: Target stack\n      options:\n        - Elixir\n        - Blood\n        - Go\n        - Rust\n        - Other\n  - type: input\n    id: layer\n    attributes:\n      label: Layer or job replaced\n  - type: input\n    id: official-url\n    attributes:\n      label: Official URL\n  - type: input\n    id: repo-url\n    attributes:\n      label: GitHub repo URL\n  - type: input\n    id: license\n    attributes:\n      label: License\n  - type: dropdown\n    id: self-hostable\n    attributes:\n      label: Self-hostable\n      options:\n        - \"Yes — open-source / self-hostable\"\n        - \"No — managed SaaS only\"\n  - type: textarea\n    id: trade-off\n    attributes:\n      label: Concrete trade-off vs the current default\n  - type: checkboxes\n    id: disclosure\n    attributes:\n      label: Affiliation and sponsor disclosure\n      description: Paid placements go through https://stack.menu/sponsors/ and not through this form.\n      options:\n        - label: I am affiliated with this tool or sponsored to suggest it.\n",
+      ".github/ISSUE_TEMPLATE/fix-guide.yml": "name: Fix a guide\ndescription: Report something wrong in a stack.menu guide.\nlabels:\n  - \"intake:fix\"\nbody:\n  - type: input\n    id: page-url\n    attributes:\n      label: stack.menu page URL\n  - type: textarea\n    id: problem\n    attributes:\n      label: What is wrong\n  - type: input\n    id: source-url\n    attributes:\n      label: Primary-source URL proving the correction\n",
+      ".github/ISSUE_TEMPLATE/request-stack.yml": "name: Request a stack\ndescription: Ask for a stack guide or a comparison.\nlabels:\n  - \"intake:stack\"\nbody:\n  - type: input\n    id: topic\n    attributes:\n      label: Stack or comparison topic\n  - type: dropdown\n    id: use-case\n    attributes:\n      label: Use case\n      options:\n        - New project\n        - Rewrite or migration\n  - type: textarea\n    id: sources\n    attributes:\n      label: Primary docs and repos\n"
+    }
+  },
+  "wrong": [
+    {
+      "name": "blank issues stay enabled",
+      "scenario": "Blank issues are off and sponsorship goes to the sponsors page",
+      "step": "Then github-issue-forms: \"config.yml\" sets \"blank_issues_enabled\" to false",
+      "files": {
+        ".github/ISSUE_TEMPLATE/config.yml": "blank_issues_enabled: true\ncontact_links:\n  - name: Sponsorship inquiries\n    url: https://stack.menu/sponsors/\n    about: Ask about sponsoring stack.menu here instead of opening an issue.\n"
+      }
+    },
+    {
+      "name": "sponsorship link goes to the contact page",
+      "scenario": "Blank issues are off and sponsorship goes to the sponsors page",
+      "step": "And github-issue-forms: a contact link in \"config.yml\" has the URL \"https://stack.menu/sponsors/\"",
+      "files": {
+        ".github/ISSUE_TEMPLATE/config.yml": "blank_issues_enabled: false\ncontact_links:\n  - name: Sponsorship inquiries\n    url: https://stack.menu/contact/\n    about: Ask about sponsoring stack.menu here instead of opening an issue.\n"
+      }
+    },
+    {
+      "name": "guide fix form has the wrong label",
+      "scenario": "Each intake form is a GitHub issue form with its intake label",
+      "step": "And github-issue-forms: \"fix-guide.yml\" has the label \"intake:fix\"",
+      "files": {
+        ".github/ISSUE_TEMPLATE/fix-guide.yml": "name: Fix a guide\ndescription: Report something wrong in a stack.menu guide.\nlabels:\n  - \"bug\"\nbody:\n  - type: input\n    id: page-url\n    attributes:\n      label: stack.menu page URL\n  - type: textarea\n    id: problem\n    attributes:\n      label: What is wrong\n  - type: input\n    id: source-url\n    attributes:\n      label: Primary-source URL proving the correction\n"
+      }
+    },
+    {
+      "name": "guide fix form lacks the proof field",
+      "scenario": "A guide correction names the page, the error and its proof",
+      "step": "And github-issue-forms: \"fix-guide.yml\" has a text field labelled like \"primary-source\"",
+      "files": {
+        ".github/ISSUE_TEMPLATE/fix-guide.yml": "name: Fix a guide\ndescription: Report something wrong in a stack.menu guide.\nlabels:\n  - \"intake:fix\"\nbody:\n  - type: input\n    id: page-url\n    attributes:\n      label: stack.menu page URL\n  - type: textarea\n    id: problem\n    attributes:\n      label: What is wrong\n"
+      }
+    },
+    {
+      "name": "use case offers the wrong choices",
+      "scenario": "A stack request names the topic, the use case and primary sources",
+      "step": "And github-issue-forms: \"request-stack.yml\" has a dropdown labelled like \"use case\" offering exactly:",
+      "files": {
+        ".github/ISSUE_TEMPLATE/request-stack.yml": "name: Request a stack\ndescription: Ask for a stack guide or a comparison.\nlabels:\n  - \"intake:stack\"\nbody:\n  - type: input\n    id: topic\n    attributes:\n      label: Stack or comparison topic\n  - type: dropdown\n    id: use-case\n    attributes:\n      label: Use case\n      options:\n        - New project\n        - Migration\n  - type: textarea\n    id: sources\n    attributes:\n      label: Primary docs and repos\n"
+      }
+    },
+    {
+      "name": "a template carries Studio routing",
+      "scenario": "The four files are added and the site build and checks still pass",
+      "step": "And github-issue-forms: no template file mentions \"Studio\"",
+      "files": {
+        ".github/ISSUE_TEMPLATE/config.yml": "# Route these issues to Studio.\nblank_issues_enabled: false\ncontact_links:\n  - name: Sponsorship inquiries\n    url: https://stack.menu/sponsors/\n    about: Ask about sponsoring stack.menu here instead of opening an issue.\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+name: Suggest a tool
+description: Propose a tool for a stack.menu guide.
+labels:
+  - "intake:tool"
+body:
+  - type: dropdown
+    id: stack
+    attributes:
+      label: Target stack
+      options:
+        - Elixir
+        - Blood
+        - Go
+        - Rust
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: layer
+    attributes:
+      label: Layer or job replaced
+      description: Which part of the stack or which task would this tool take over?
+    validations:
+      required: true
+  - type: input
+    id: official-url
+    attributes:
+      label: Official URL
+    validations:
+      required: true
+  - type: input
+    id: repo-url
+    attributes:
+      label: GitHub repo URL
+      description: Leave empty if the tool has no public repository.
+  - type: input
+    id: license
+    attributes:
+      label: License
+      description: For example MIT, Apache-2.0 or proprietary.
+    validations:
+      required: true
+  - type: dropdown
+    id: self-hostable
+    attributes:
+      label: Self-hostable
+      options:
+        - "Yes — open-source / self-hostable"
+        - "No — managed SaaS only"
+    validations:
+      required: true
+  - type: textarea
+    id: trade-off
+    attributes:
+      label: Concrete trade-off vs the current default
+      description: What do you gain and what do you give up compared with the tool the guide recommends now?
+    validations:
+      required: true
+  - type: checkboxes
+    id: disclosure
+    attributes:
+      label: Affiliation and sponsor disclosure
+      description: Check the box if it applies to you. Paid placements are not arranged through issues; see https://stack.menu/sponsors/.
+      options:
+        - label: I am affiliated with this tool or its vendor, or I am paid or sponsored to suggest it.
