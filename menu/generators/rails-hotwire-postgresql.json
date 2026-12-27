@@ -1,7 +1,7 @@
 {
   "profile_id": "rails-hotwire-postgresql",
-  "reviewed_on": "2026-12-20",
-  "evidence_status": "Executed 2026-12-20 on macOS 26.7.3 arm64 (Mac Studio), Ruby 4.0.10, Rails 8.1.4.1 (gem install rails --no-document), Bundler 4.0.20, PostgreSQL 17.11: all commands of the first starting point ran except the final bin/rails server, which was started separately (GET / and /up returned 200); bin/rails test ran 0 tests; bin/ci passed. The API-only starting point generated and db:prepare ran; authentication and model generators ran. No browser journey, Kamal deploy or Solid Queue worker run.",
+  "reviewed_on": "2026-12-27",
+  "evidence_status": "Executed 2026-12-20 on macOS 26.7.3 arm64 (Mac Studio), Ruby 4.0.10, Rails 8.1.4.1 (gem install rails --no-document), Bundler 4.0.20, PostgreSQL 17.11: all commands of the first starting point ran except the final bin/rails server, which was started separately (GET / and /up returned 200); bin/rails test ran 0 tests; bin/ci passed. The API-only starting point generated and db:prepare ran; authentication and model generators ran. No browser journey, Kamal deploy or Solid Queue worker run. Ruby 4.1.0 (tag v4.1.0) checked 2026-12-27 via https://github.com/ruby/ruby/tags.atom (not executed).",
   "starting_points": [
     {
       "name": "rails new PostgreSQL application",

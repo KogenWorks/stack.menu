@@ -100,14 +100,14 @@ test('laravel-rust guide: beta caveat, primary facts, tagged source links, migra
     'TypeScript',
     'Tailwind',
     'Vite Plus',
-    'v0.6.0',
+    'v0.7.0',
     'MIT',
     'Laravel Cloud',
     'near feature parity to Laravel PHP, and the small gaps that remain will be closed within the coming weeks',
     'Livewire',
     '/stacks/laravel-livewire-postgresql/',
     '/stacks/rust-service/',
-    '2026-12-26',
+    '2026-12-27',
     'Paid sponsor of stack.menu',
   ]) {
     assert.ok(md.includes(token), `dist/laravel-rust.md missing ${token}`);

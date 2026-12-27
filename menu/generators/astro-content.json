@@ -1,7 +1,7 @@
 {
   "profile_id": "astro-content",
-  "reviewed_on": "2026-12-20",
-  "evidence_status": "documentation-reviewed; executed 2026-12-20 on macOS (Darwin arm64) with Node 26.15.1 and npm 11.21.3: create-astro 5.3.3 basics scaffold, npm install, npm run build and local dev HTTP 200 smoke check",
+  "reviewed_on": "2026-12-27",
+  "evidence_status": "documentation-reviewed; executed 2026-12-20 on macOS (Darwin arm64) with Node 26.15.1 and npm 11.21.3: create-astro 5.3.3 basics scaffold, npm install, npm run build and local dev HTTP 200 smoke check; Astro 7.5.3 checked 2026-12-27 via https://registry.npmjs.org/astro/latest (not executed)",
   "starting_points": [
     {
       "name": "Official create-astro basics template",

@@ -51,7 +51,7 @@ test('blood guide: warning, review date, tagged primary sources, independence no
   assert.match(html, /pre-alpha/i);
   assert.match(html, /ownership/i);
   assert.match(html, /unaudited/i);
-  assert.ok(html.includes('2026-12-26'));
+  assert.ok(html.includes('2026-12-27'));
   assert.match(html, /self-hosted/i);
   assert.ok(html.includes('Paid sponsor of stack.menu'));
 

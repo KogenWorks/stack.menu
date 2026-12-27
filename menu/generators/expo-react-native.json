@@ -1,7 +1,7 @@
 {
   "profile_id": "expo-react-native",
-  "reviewed_on": "2026-12-20",
-  "evidence_status": "Executed 20 December 2026 on macOS 26.7.3 (Mac Studio, Apple silicon) with Node 24.21.0 and npm 11.19.0: the starting point's `npx create-expo-app@latest ... --template default@sdk-58 --yes --no-agents-md --no-install` (create-expo-app 5.1.10), `npm install && npx expo export --platform ios` and `npx expo-doctor` succeeded (Expo ~58.1.4, React Native 0.88.2, React 19.3.0; Doctor 20/20; `expo install --check` clean; `expo lint` and `tsc --noEmit` passed); `npx expo start --localhost` started the Metro server. No native build, device or store qualification.",
+  "reviewed_on": "2026-12-27",
+  "evidence_status": "Executed 20 December 2026 on macOS 26.7.3 (Mac Studio, Apple silicon) with Node 24.21.0 and npm 11.19.0: the starting point's `npx create-expo-app@latest ... --template default@sdk-58 --yes --no-agents-md --no-install` (create-expo-app 5.1.10), `npm install && npx expo export --platform ios` and `npx expo-doctor` succeeded (Expo ~58.1.4, React Native 0.88.2, React 19.3.0; Doctor 20/20; `expo install --check` clean; `expo lint` and `tsc --noEmit` passed); `npx expo start --localhost` started the Metro server. No native build, device or store qualification. Expo 58.1.5 checked 2026-12-27 via https://registry.npmjs.org/expo/latest (not executed).",
   "starting_points": [
     {
       "name": "Official create-expo-app default template",

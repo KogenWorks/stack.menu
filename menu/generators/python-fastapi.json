@@ -1,7 +1,7 @@
 {
   "profile_id": "python-fastapi",
-  "reviewed_on": "2026-12-20",
-  "evidence_status": "Executed 2026-12-20 on macOS 26.7.3 arm64 (Mac Studio), uv 0.14.0 (from PyPI), Python 3.15.0: uvx fastapi-new 0.0.10 scaffold generated, uv sync --locked ran, the TestClient GET / check returned 200 and fastapi dev served / and /openapi.json; resolved fastapi 0.168.3, fastapi-cli 0.0.34, starlette 1.11.2, pydantic 2.14.4, uvicorn 0.58.0 (all current on PyPI). The scaffold ships no tests. Alembic follow-up installed (alembic 1.20.1, sqlalchemy 2.1.10) and alembic init ran; autogenerate against a database was not run.",
+  "reviewed_on": "2026-12-27",
+  "evidence_status": "Executed 2026-12-20 on macOS 26.7.3 arm64 (Mac Studio), uv 0.14.0 (from PyPI), Python 3.15.0: uvx fastapi-new 0.0.10 scaffold generated, uv sync --locked ran, the TestClient GET / check returned 200 and fastapi dev served / and /openapi.json; resolved fastapi 0.168.3, fastapi-cli 0.0.34, starlette 1.11.2, pydantic 2.14.4, uvicorn 0.58.0 (all current on PyPI). The scaffold ships no tests. Alembic follow-up installed (alembic 1.20.1, sqlalchemy 2.1.10) and alembic init ran; autogenerate against a database was not run. fastapi 0.168.5 checked 2026-12-27 via https://pypi.org/pypi/fastapi/json (not executed).",
   "starting_points": [
     {
       "name": "Official fastapi-new project scaffold",

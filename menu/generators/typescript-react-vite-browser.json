@@ -1,7 +1,7 @@
 {
   "profile_id": "typescript-react-vite-browser",
-  "reviewed_on": "2026-12-20",
-  "evidence_status": "documentation-reviewed; executed 2026-12-20 on macOS (Darwin arm64) with Node 26.15.1 and npm 11.21.3: create-vite 9.4.1 react-ts scaffold, npm install, TypeScript upgrade, npm run build, npm run lint and Vite dev server HTTP 200 smoke check",
+  "reviewed_on": "2026-12-27",
+  "evidence_status": "documentation-reviewed; executed 2026-12-20 on macOS (Darwin arm64) with Node 26.15.1 and npm 11.21.3: create-vite 9.4.1 react-ts scaffold, npm install, TypeScript upgrade, npm run build, npm run lint and Vite dev server HTTP 200 smoke check; create-vite 9.4.2 checked 2026-12-27 via https://registry.npmjs.org/create-vite/latest (not executed)",
   "starting_points": [
     {
       "name": "create-vite React TypeScript template",
