@@ -1,0 +1,373 @@
+{
+  "schema_version": "1.0",
+  "guides": [
+    {
+      "id": "astro-content",
+      "source_file": "menu/generators/astro-content.json",
+      "checked_on": "2026-12-20",
+      "tools": [
+        {
+          "name": "create-astro",
+          "version": "5.3.3",
+          "parser": "npm",
+          "feed": "https://registry.npmjs.org/create-astro/latest"
+        },
+        {
+          "name": "Astro",
+          "version": "7.5.2",
+          "parser": "npm",
+          "feed": "https://registry.npmjs.org/astro/latest"
+        }
+      ]
+    },
+    {
+      "id": "elixir-phoenix-liveview",
+      "source_file": "menu/generators/elixir-phoenix-liveview.json",
+      "checked_on": "2026-12-20",
+      "tools": [
+        {
+          "name": "Elixir",
+          "version": "1.20.4",
+          "parser": "github",
+          "feed": "https://github.com/elixir-lang/elixir/tags.atom"
+        },
+        {
+          "name": "Phoenix",
+          "version": "1.8.19",
+          "parser": "hex",
+          "feed": "https://hex.pm/api/packages/phoenix"
+        },
+        {
+          "name": "LiveView",
+          "version": "1.2.18",
+          "parser": "hex",
+          "feed": "https://hex.pm/api/packages/phoenix_live_view"
+        }
+      ]
+    },
+    {
+      "id": "typescript-next-node",
+      "source_file": "menu/generators/typescript-next-node.json",
+      "checked_on": "2026-12-20",
+      "tools": [
+        {
+          "name": "create-next-app",
+          "version": "16.5.3",
+          "parser": "npm",
+          "feed": "https://registry.npmjs.org/create-next-app/latest"
+        }
+      ]
+    },
+    {
+      "id": "typescript-react-vite-browser",
+      "source_file": "menu/generators/typescript-react-vite-browser.json",
+      "checked_on": "2026-12-20",
+      "tools": [
+        {
+          "name": "create-vite",
+          "version": "9.4.1",
+          "parser": "npm",
+          "feed": "https://registry.npmjs.org/create-vite/latest"
+        }
+      ]
+    },
+    {
+      "id": "rails-hotwire-postgresql",
+      "source_file": "menu/generators/rails-hotwire-postgresql.json",
+      "checked_on": "2026-12-20",
+      "tools": [
+        {
+          "name": "Ruby",
+          "version": "4.0.10",
+          "parser": "github",
+          "feed": "https://github.com/ruby/ruby/tags.atom"
+        },
+        {
+          "name": "Rails",
+          "version": "8.1.4.1",
+          "parser": "rubygems",
+          "feed": "https://rubygems.org/api/v1/versions/rails/latest.json"
+        }
+      ]
+    },
+    {
+      "id": "laravel-livewire-postgresql",
+      "source_file": "menu/generators/laravel-livewire-postgresql.json",
+      "checked_on": "2026-12-20",
+      "tools": [
+        {
+          "name": "PHP",
+          "version": "8.6.1",
+          "parser": "php",
+          "feed": "https://www.php.net/releases/?json"
+        },
+        {
+          "name": "Laravel",
+          "version": "13.48.0",
+          "parser": "packagist",
+          "feed": "https://repo.packagist.org/p2/laravel/framework.json"
+        },
+        {
+          "name": "Livewire",
+          "version": "4.4.13",
+          "parser": "packagist",
+          "feed": "https://repo.packagist.org/p2/livewire/livewire.json"
+        },
+        {
+          "name": "Laravel Installer",
+          "version": "5.33.0",
+          "parser": "packagist",
+          "feed": "https://repo.packagist.org/p2/laravel/installer.json"
+        }
+      ]
+    },
+    {
+      "id": "python-django",
+      "source_file": "menu/generators/python-django.json",
+      "checked_on": "2026-12-20",
+      "tools": [
+        {
+          "name": "Django",
+          "version": "6.1.4",
+          "parser": "pypi",
+          "feed": "https://pypi.org/pypi/django/json"
+        },
+        {
+          "name": "djangorestframework",
+          "version": "3.18.3",
+          "parser": "pypi",
+          "feed": "https://pypi.org/pypi/djangorestframework/json"
+        },
+        {
+          "name": "uv",
+          "version": "0.14.0",
+          "parser": "pypi",
+          "feed": "https://pypi.org/pypi/uv/json"
+        }
+      ]
+    },
+    {
+      "id": "go-service",
+      "source_file": "menu/generators/go-service.json",
+      "checked_on": "2026-12-20",
+      "tools": [
+        {
+          "name": "Go",
+          "version": "1.27.5",
+          "parser": "go",
+          "feed": "https://go.dev/dl/?mode=json"
+        }
+      ]
+    },
+    {
+      "id": "rust-service",
+      "source_file": "menu/generators/rust-service.json",
+      "checked_on": "2026-12-20",
+      "tools": [
+        {
+          "name": "Rust",
+          "version": "1.100.1",
+          "parser": "rust",
+          "feed": "https://static.rust-lang.org/dist/channel-rust-stable.toml"
+        }
+      ]
+    },
+    {
+      "id": "python-fastapi",
+      "source_file": "menu/generators/python-fastapi.json",
+      "checked_on": "2026-12-20",
+      "tools": [
+        {
+          "name": "fastapi",
+          "version": "0.168.3",
+          "parser": "pypi",
+          "feed": "https://pypi.org/pypi/fastapi/json"
+        },
+        {
+          "name": "fastapi-new",
+          "version": "0.0.10",
+          "parser": "pypi",
+          "feed": "https://pypi.org/pypi/fastapi-new/json"
+        },
+        {
+          "name": "uv",
+          "version": "0.14.0",
+          "parser": "pypi",
+          "feed": "https://pypi.org/pypi/uv/json"
+        }
+      ]
+    },
+    {
+      "id": "go-cli",
+      "source_file": "menu/generators/go-cli.json",
+      "checked_on": "2026-12-20",
+      "tools": [
+        {
+          "name": "Go",
+          "version": "1.27.5",
+          "parser": "go",
+          "feed": "https://go.dev/dl/?mode=json"
+        },
+        {
+          "name": "cobra-cli",
+          "version": "v1.3.0",
+          "parser": "goproxy",
+          "feed": "https://proxy.golang.org/github.com/spf13/cobra-cli/@latest"
+        },
+        {
+          "name": "cobra",
+          "version": "v1.10.2",
+          "parser": "goproxy",
+          "feed": "https://proxy.golang.org/github.com/spf13/cobra/@latest"
+        }
+      ]
+    },
+    {
+      "id": "rust-cli",
+      "source_file": "menu/generators/rust-cli.json",
+      "checked_on": "2026-12-20",
+      "tools": [
+        {
+          "name": "Rust",
+          "version": "1.100.1",
+          "parser": "rust",
+          "feed": "https://static.rust-lang.org/dist/channel-rust-stable.toml"
+        }
+      ]
+    },
+    {
+      "id": "python-scripts-workers",
+      "source_file": "menu/generators/python-scripts-workers.json",
+      "checked_on": "2026-12-20",
+      "tools": [
+        {
+          "name": "uv",
+          "version": "0.14.0",
+          "parser": "pypi",
+          "feed": "https://pypi.org/pypi/uv/json"
+        },
+        {
+          "name": "httpx",
+          "version": "0.29.0",
+          "parser": "pypi",
+          "feed": "https://pypi.org/pypi/httpx/json"
+        }
+      ]
+    },
+    {
+      "id": "swift-swiftui-ios",
+      "source_file": "menu/generators/swift-swiftui-ios.json",
+      "checked_on": "2026-12-20",
+      "tools": [
+        {
+          "name": "XcodeGen",
+          "version": "2.49.1",
+          "parser": "github",
+          "feed": "https://github.com/yonaskolb/XcodeGen/tags.atom"
+        }
+      ]
+    },
+    {
+      "id": "kotlin-compose-android",
+      "source_file": "menu/generators/kotlin-compose-android.json",
+      "checked_on": "2026-12-20",
+      "tools": [
+        {
+          "name": "AGP",
+          "version": "9.5.3",
+          "parser": "maven",
+          "feed": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/maven-metadata.xml"
+        },
+        {
+          "name": "Kotlin",
+          "version": "2.5.0",
+          "parser": "maven",
+          "feed": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/maven-metadata.xml"
+        },
+        {
+          "name": "Compose BOM",
+          "version": "2026.12.00",
+          "parser": "maven",
+          "feed": "https://dl.google.com/dl/android/maven2/androidx/compose/compose-bom/maven-metadata.xml"
+        },
+        {
+          "name": "Gradle",
+          "version": "9.9.4",
+          "parser": "gradle",
+          "feed": "https://services.gradle.org/versions/current"
+        }
+      ]
+    },
+    {
+      "id": "expo-react-native",
+      "source_file": "menu/generators/expo-react-native.json",
+      "checked_on": "2026-12-20",
+      "tools": [
+        {
+          "name": "create-expo-app",
+          "version": "5.1.10",
+          "parser": "npm",
+          "feed": "https://registry.npmjs.org/create-expo-app/latest"
+        },
+        {
+          "name": "Expo",
+          "version": "58.1.4",
+          "parser": "npm",
+          "feed": "https://registry.npmjs.org/expo/latest"
+        }
+      ]
+    },
+    {
+      "id": "blood",
+      "source_file": "src/design/blood.html",
+      "checked_on": "2026-12-26",
+      "tools": [
+        {
+          "name": "Blood",
+          "version": "v0.0.23",
+          "parser": "github",
+          "feed": "https://github.com/anomalyco/blood/tags.atom"
+        }
+      ]
+    },
+    {
+      "id": "one",
+      "source_file": "src/design/one.html",
+      "checked_on": "2026-12-26",
+      "tools": [
+        {
+          "name": "One",
+          "version": "3.26.3",
+          "parser": "npm",
+          "feed": "https://registry.npmjs.org/one/latest"
+        }
+      ]
+    },
+    {
+      "id": "laravel-rust",
+      "source_file": "src/design/laravel-rust.html",
+      "checked_on": "2026-12-26",
+      "tools": [
+        {
+          "name": "Laravel for Rust",
+          "version": "v0.6.0",
+          "parser": "github",
+          "feed": "https://github.com/laravel/rust-framework/tags.atom"
+        }
+      ]
+    },
+    {
+      "id": "laravel-go",
+      "source_file": "src/design/laravel-go.html",
+      "checked_on": "2026-12-26",
+      "tools": [
+        {
+          "name": "Laravel for Go",
+          "version": "v0.6.0",
+          "parser": "github",
+          "feed": "https://github.com/laravel/go-framework/tags.atom"
+        }
+      ]
+    }
+  ]
+}
