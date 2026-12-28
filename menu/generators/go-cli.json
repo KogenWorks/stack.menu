@@ -7,7 +7,7 @@
       "name": "Go module plus Cobra generator",
       "when": "A new command application selects Cobra; use the standard-library flag package for a deliberately smaller CLI without a Cobra scaffold.",
       "commands": [
-        "mkdir {{app}} && (cd {{app}} && go mod init example.com/project && go run github.com/spf13/cobra-cli@v1.3.0 init && gofmt -w . && go mod tidy)",
+        "mkdir {{app}} && (cd {{app}} && go mod init {{app}} && go run github.com/spf13/cobra-cli@v1.3.0 init && gofmt -w . && go mod tidy)",
         "(cd {{app}} && go build ./...)",
         "(cd {{app}} && go test ./...)",
         "(cd {{app}} && go run .)"

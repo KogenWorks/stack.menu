@@ -10,7 +10,7 @@
         "npx create-expo-app@latest {{app}} --template default@sdk-58 --yes --no-agents-md --no-install",
         "(cd {{app}} && npm install && npx expo export --platform ios)",
         "(cd {{app}} && npx expo-doctor)",
-        "(cd {{app}} && npx expo start --localhost)"
+        "(cd {{app}} && node --input-type=module -e \"import { spawn } from 'node:child_process'; const p = spawn(process.execPath, ['./node_modules/expo/bin/cli', 'start', '--localhost', '--port', '8081'], { detached: true, stdio: 'ignore', env: { ...process.env, CI: '1' } }); let err; p.on('error', e => { err = e; }); try { let ok = false; for (let i = 0; i < 30 && !err && p.exitCode === null; i++) { try { const r = await fetch('http://127.0.0.1:8081/status', { redirect: 'manual' }); const b = await r.text(); if (r.status === 200 && b) { ok = true; break; } } catch {} await new Promise(r => setTimeout(r, 1000)); } if (!ok) throw err ?? new Error('server did not return HTTP 200'); } finally { if (p.pid) { try { process.kill(-p.pid, 'SIGTERM'); } catch {} if (p.exitCode === null && p.signalCode === null) await new Promise(r => p.once('exit', r)); } }\")"
       ],
       "steps": [
         "Install a supported Node.js LTS and inspect the current create-expo-app help. Keep `--template default@sdk-58`: SDK 58 is the current stable SDK (SDK 59 is in beta; Expo plans its stable release for early January 2027) and unqualified `@latest` also creates SDK 58 on 20 December 2026. Record the resolved CLI and generated Expo SDK/React Native versions; `@latest` is still a scaffold-time lookup, not a project dependency pin.",

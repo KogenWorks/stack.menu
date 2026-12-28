@@ -11,7 +11,7 @@
         "(cd {{app}} && npm install --save-dev typescript@6.0 @types/node@latest tailwindcss@latest @tailwindcss/turbopack@latest)",
         "(cd {{app}} && npm run build)",
         "(cd {{app}} && npm run lint)",
-        "(cd {{app}} && npm run dev -- --hostname 127.0.0.1)"
+        "(cd {{app}} && node --input-type=module -e \"import http from 'node:http'; import next from 'next'; const app = next({ dev: false, hostname: '127.0.0.1' }); await app.prepare(); const handle = app.getRequestHandler(); const s = http.createServer((req, res) => handle(req, res)); await new Promise(resolve => s.listen(0, '127.0.0.1', resolve)); try { const r = await fetch('http://127.0.0.1:' + s.address().port + '/', { redirect: 'manual' }); const b = await r.text(); if (r.status !== 200 || !b) throw new Error('unexpected response ' + r.status); } finally { await new Promise(resolve => s.close(resolve)); await app.close(); }\")"
       ],
       "steps": [
         "Select a supported Node LTS and the repository package manager. Inspect the current CLI help before generation; examples below use npm.",

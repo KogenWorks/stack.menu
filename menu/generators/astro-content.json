@@ -10,7 +10,7 @@
         "npm create astro@latest {{app}} -- --template basics --no-install --no-git --no-ai --yes --skip-houston",
         "(cd {{app}} && npm install && npm run build)",
         "(cd {{app}} && npm run build)",
-        "(cd {{app}} && npm run dev -- --host 127.0.0.1)"
+        "(cd {{app}} && node --input-type=module -e \"import { dev } from 'astro'; const s = await dev({ root: '.', server: { host: '127.0.0.1', port: 0 } }); try { const r = await fetch('http://127.0.0.1:' + s.address.port + '/', { redirect: 'manual' }); const b = await r.text(); if (r.status !== 200 || !b) throw new Error('unexpected response ' + r.status); } finally { await s.stop(); }\")"
       ],
       "steps": [
         "Use an unused source directory outside synchronized storage. Read project requirements and decide whether source content belongs in Git or an already-selected headless CMS.",

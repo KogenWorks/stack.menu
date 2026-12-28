@@ -16,7 +16,7 @@
         "laravel new {{app}} --livewire --database=pgsql --pest --no-boost --no-interaction",
         "(cd {{app}} && npm install && npm run build)",
         "(cd {{app}} && php artisan test)",
-        "(cd {{app}} && composer run dev)"
+        "(cd {{app}} && node --input-type=module -e \"import { spawn } from 'node:child_process'; const p = spawn('php', ['artisan', 'serve', '--host=127.0.0.1', '--port=8000', '--no-reload'], { detached: true, stdio: 'ignore' }); let err; p.on('error', e => { err = e; }); try { let ok = false; for (let i = 0; i < 30 && !err && p.exitCode === null; i++) { try { const r = await fetch('http://127.0.0.1:8000/', { redirect: 'manual' }); const b = await r.text(); if (r.status === 200 && b) { ok = true; break; } } catch {} await new Promise(r => setTimeout(r, 1000)); } if (!ok) throw err ?? new Error('server did not return HTTP 200'); } finally { if (p.pid) { try { process.kill(-p.pid, 'SIGTERM'); } catch {} if (p.exitCode === null && p.signalCode === null) await new Promise(r => p.once('exit', r)); } }\")"
       ],
       "command_details": [
         {

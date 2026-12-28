@@ -12,7 +12,7 @@
         "(cd {{app}} && sed -i.bak '/image_processing/s/~> 1.2/~> 2.3/' Gemfile && rm Gemfile.bak && bundle update image_processing)",
         "(cd {{app}} && bundle install && bin/rails db:prepare)",
         "(cd {{app}} && bin/rails test)",
-        "(cd {{app}} && bin/rails server)"
+        "(cd {{app}} && bin/rails runner \"require 'net/http'; require 'puma/server'; s = Puma::Server.new(Rails.application); port = s.add_tcp_listener('127.0.0.1', 0).addr[1]; s.run; begin; r = Net::HTTP.get_response(URI('http://127.0.0.1:' + port.to_s + '/up')); raise 'unexpected response ' + r.code unless r.code == '200' && !r.body.empty?; ensure; s.stop(true); end\")"
       ],
       "steps": [
         "Install/select a supported Ruby and Rails version, Bundler, PostgreSQL and the native prerequisites for the pg gem; record versions.",
@@ -50,7 +50,7 @@
         "(cd {{app}} && sed -i.bak '/image_processing/s/~> 1.2/~> 2.3/' Gemfile && rm Gemfile.bak && bundle update image_processing)",
         "(cd {{app}} && bundle install && bin/rails db:prepare)",
         "(cd {{app}} && bin/rails test)",
-        "(cd {{app}} && bin/rails server)"
+        "(cd {{app}} && bin/rails runner \"require 'net/http'; require 'puma/server'; s = Puma::Server.new(Rails.application); port = s.add_tcp_listener('127.0.0.1', 0).addr[1]; s.run; begin; r = Net::HTTP.get_response(URI('http://127.0.0.1:' + port.to_s + '/up')); raise 'unexpected response ' + r.code unless r.code == '200' && !r.body.empty?; ensure; s.stop(true); end\")"
       ],
       "steps": [
         "Select a supported Rails/Ruby release and inspect the installed `rails new --help`; the current Rails 8.1 guide documents the --api mode.",
