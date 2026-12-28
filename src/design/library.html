@@ -45,6 +45,16 @@
         <a href="/choose/" class="btn-secondary">Help me choose</a>
       </div>
     </div>
+
+    <section id="language-guides" aria-labelledby="language-guides-heading" class="mt-16 border-t border-hairline pt-12">
+      <div class="flex max-w-[36rem] flex-col gap-2">
+        <h2 id="language-guides-heading" class="text-[20px] font-semibold leading-7 tracking-[-0.01em] text-ink">Language &amp; framework guides</h2>
+        <p class="text-[14px] leading-5 text-body">Standalone language and framework guides published alongside the curated stack library. Maturity labels mark pre-release guides.</p>
+      </div>
+      <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {{LANGUAGE_GUIDE_CARDS}}
+      </div>
+    </section>
   </div>
 <div id="compare-tray" class="compare-tray" role="region" aria-label="Stacks selected for comparison" hidden>
   <p class="count" id="compare-count" aria-live="polite"></p>

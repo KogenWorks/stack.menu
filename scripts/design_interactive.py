@@ -6,6 +6,7 @@ reference representation keeps its original maintained owner.
 """
 import html
 import json
+from language_guides import LANGUAGE_GUIDES, guide_maturity_label
 
 
 def escape(value):
@@ -66,13 +67,36 @@ def prepare(root, out, pages, records, write, shell):
         ('rewrite', 'rewrite/index.html', 'Rewrite your stack', 'rewrite',
          'Plan a software rewrite from an existing or legacy system, with explicit scope, ownership, contracts and rollback checks.'),
     ]
+    language_guide_cards = ''
+    for guide in LANGUAGE_GUIDES:
+        maturity_label = guide_maturity_label(guide)
+        badge = (
+            '<p class="eyebrow mt-2 text-mute">' + escape(maturity_label) + '</p>'
+            if maturity_label else ''
+        )
+        language_guide_cards += (
+            '<article class="flex flex-col justify-between rounded-lg border border-hairline bg-elevated p-5">'
+            '<div>'
+            '<h3 class="text-[16px] font-semibold leading-6 text-ink">'
+            '<a class="text-link" href="' + escape(guide['route']) + '">' + escape(guide['title']) + '</a>'
+            '</h3>'
+            + badge +
+            '<p class="mt-2 text-[14px] leading-5 text-body">' + escape(guide['summary']) + '</p>'
+            '</div>'
+            '<p class="mt-4 text-[14px] leading-5">'
+            '<a class="text-link" href="' + escape(guide['route']) + '">Read guide</a>'
+            '</p>'
+            '</article>'
+        )
+
     for source, path, title, current, description in configs:
         body = (root / 'src/design' / (source + '.html')).read_text()
         body = (body.replace('{{SERVER_CARDS}}', cards).replace('{{SERVER_LINKS}}', links())
                 .replace('{{GROUP_FILTERS}}', group_filters)
                 .replace('{{SERVER_USE_CASES}}', server_use_cases if source == 'recommend' else '')
                 .replace('{{PROFILE_COUNT}}', str(len(records)))
-                .replace('{{REWRITE_SOURCE_LINKS}}', source_links))
+                .replace('{{REWRITE_SOURCE_LINKS}}', source_links)
+                .replace('{{LANGUAGE_GUIDE_CARDS}}', language_guide_cards))
         props = shell(title, body, page=current)
         props['description'] = description
         props['scripts'] = ['/design/interactive-data.js', '/design/interactive.js']

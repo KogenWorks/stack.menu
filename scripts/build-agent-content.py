@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin
 import json,re
+from language_guides import LANGUAGE_GUIDES,format_llms_language_guides,guide_slug,validate_built_guides
 
 class Node:
     def __init__(self,tag='',attrs=None):self.tag,self.attrs,self.children=tag,dict(attrs or []),[]
@@ -74,20 +75,22 @@ for resource in dist.glob('*.json'):
         data=json.loads(resource.read_text())
         target.write_text('# '+config['name']+' — '+resource.stem+'\n\n```json\n'+json.dumps(data,ensure_ascii=False,indent=2)+'\n```\n\nCanonical resource: '+origin+'/'+resource.name+'\n')
 
+validate_built_guides(dist)
+
 # Existing themed exports and instructions remain authored; append a dedicated, discoverable guide.
 llms=dist/'llms.txt';existing=llms.read_text() if llms.exists() else '# '+config['name']+'\n\n'+config['description']+'\n'
 if '## When to use' not in existing:existing+='\n## When to use\n\n'+config['whenToUse']+'\n\n'
-language_guides='\n'.join([
-    '- [Blood programming language guide](/blood/): Early pre-alpha systems language with compile-time ownership checks, typed effects, property-based testing, and finite model checking. Markdown: [blood.md](/blood.md)',
-    '- [Elixir stack guide](/elixir/): Application paths, Phoenix web stack defaults, OTP concurrency and performance guidance, and optional libraries from dated elixir.menu snapshots. Markdown: [elixir.md](/elixir.md)',
-    '- [Laravel for Go guide](/laravel-go/): Beta full-stack Laravel framework built on net/http with PostgreSQL and Inertia defaults, background work limits, porting notes, and curated guide comparisons. Markdown: [laravel-go.md](/laravel-go.md)',
-    '- [Laravel for Rust guide](/laravel-rust/): Beta full-stack Laravel framework built on Axum and Tokio with PostgreSQL and Inertia defaults, porting notes, and curated guide comparisons. Markdown: [laravel-rust.md](/laravel-rust.md)',
-    '- [One framework guide](/one/): Alpha cross-platform React framework running on its own engine for native apps and web, with per-platform maturity status and upgrade notes. Markdown: [one.md](/one.md)',
-])
+language_guides=format_llms_language_guides()
 if '## Language stack guides' not in existing:
     existing+='\n## Language stack guides\n\n'+language_guides+'\n'
 existing+='\n## Public site resources\n\n- [Homepage Markdown](/agent-content/index.md)\n- [About](/about/)\n- [Contact](/contact/)\n- [Contact details JSON](/contact.json)\n- [Privacy](/privacy/)\n- [Sponsorship](/sponsors/)\n- [Sitemap](/sitemap.xml)\n'
 llms.write_text(existing)
+llms_full=dist/'llms-full.txt'
+if llms_full.exists():
+    full_text=llms_full.read_text()
+    if '## Language stack guides' not in full_text:
+        guide_sections='\n\n---\n\n'.join((dist/f'{guide_slug(guide)}.md').read_text().strip() for guide in LANGUAGE_GUIDES)
+        llms_full.write_text(full_text.rstrip()+'\n\n## Language stack guides\n\n'+language_guides+'\n\n---\n\n'+guide_sections+'\n')
 headers=dist/'_headers';body=headers.read_text() if headers.exists() else ''
 if '/*.md\n  Content-Type: text/markdown;' not in body:body+='\n/*.md\n  Content-Type: text/markdown; charset=utf-8\n'
 body+='\n/llms.txt\n  Content-Type: text/plain; charset=utf-8\n'
