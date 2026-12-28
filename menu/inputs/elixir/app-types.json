@@ -91,11 +91,11 @@
         ],
         [
           "Phoenix application guide",
-          "/variants/reference.html"
+          "https://stack.menu/elixir/#foundation-stack"
         ],
         [
           "Phoenix setup recipe",
-          "/setup.md"
+          "https://stack.menu/elixir.md"
         ]
       ],
       "start_note": "LiveView for interactive screens"
@@ -175,7 +175,7 @@
   "agent_steps": [
     {
       "title": "Read the existing project",
-      "body": "First read https://elixir.menu/agents.md for direct Markdown and JSON retrieval. In the application, start with README.md, mix.exs, mix.lock and runtime pins. Preserve its architecture and follow its maintained workflow. Do not regenerate an existing project."
+      "body": "First read https://stack.menu/elixir.md for direct Markdown and JSON retrieval. In the application, start with README.md, mix.exs, mix.lock and runtime pins. Preserve its architecture and follow its maintained workflow. Do not regenerate an existing project."
     },
     {
       "title": "State the application requirements",
@@ -216,7 +216,7 @@
       ],
       [
         "Boundary setup and limits",
-        "https://elixir.menu/#boundary-checks"
+        "https://stack.menu/elixir/#boundary-checks"
       ]
     ]
   },

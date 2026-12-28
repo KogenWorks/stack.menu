@@ -32,9 +32,9 @@ for source, destination in copies:
 provenance = {
     'snapshot_date': args.snapshot_date.isoformat(),
     'research_owner': 'Kogen Stack Menu research packet, 2026-10-10',
-    'elixir_owner': 'https://elixir.menu/',
+    'elixir_owner': 'stack.menu (originally imported from elixir.menu)',
     'elixir_license': 'Apache-2.0; original LICENSE and NOTICE included',
-    'policy': 'Dated build snapshots. Refresh at editorial owners; do not edit these copies independently.',
+    'policy': 'Dated build snapshots. Research files refresh at editorial owners; menu/inputs/elixir/ is owned and edited here.',
     'files': {str(destination.relative_to(ROOT)): hashlib.sha256(destination.read_bytes()).hexdigest()
               for _, destination in copies},
 }

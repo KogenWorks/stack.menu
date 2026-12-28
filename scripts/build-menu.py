@@ -83,16 +83,17 @@ freshness={**freshness,
  'current_corrections':current_corrections}
 latest_profile_review=max(d['reviewed'] for d in records.values())
 review_scope='Latest profile source-review date; individual records retain their own dates. Imported source availability was checked separately on '+freshness['checked_on']+'. No catalogue-wide execution or compatibility qualification is implied.'
-# Existing elixir.menu remains the editorial owner. Import a derived, dated view;
-# never maintain its optional/runtime recommendations in this repository.
+# menu/inputs/elixir/ is owned by stack.menu, originally imported from elixir.menu.
 elixir=records['elixir-phoenix-liveview']
 elixir['extended_reference']={f:json.loads((ELIXIR/(f+'.json')).read_text()) for f in ['stack','optional','runtime','app-types']}
-elixir['extended_reference_owner']='https://elixir.menu/'
+elixir['extended_reference_owner']='stack.menu'
 def normalize_reference(v):
  if isinstance(v,dict):return {k:normalize_reference(x) for k,x in v.items()}
  if isinstance(v,list):return [normalize_reference(x) for x in v]
  if isinstance(v,str) and v.startswith('/'):
-  return 'https://elixir.menu/#stack' if v=='/variants/reference.html' else 'https://elixir.menu'+v
+  if v=='/variants/reference.html':return 'https://stack.menu/elixir/#foundation-stack'
+  if v=='/setup.md':return 'https://stack.menu/elixir.md'
+  return 'https://stack.menu'+v
  return v
 elixir['extended_reference']=normalize_reference(elixir['extended_reference'])
 # Documentation instructions are distinct from installing every recommended tool.
@@ -185,7 +186,7 @@ def markdown(d):
   if t.get('setup'):lines+=['','Setup: '+t['setup']]
  lines+=['',migration_content.profile_markdown(d['architecture_and_migration'],migration_shared['contracts']),'','## Setup',* [f'{i+1}. {x}' for i,x in enumerate(d['setup_steps'])],'','## Verification','Commands below require the selected tools and project configuration. Replace example paths, schemes and IDs; distinguish tests from builds and interactive startup. These are instructions, not recorded passes.','','```text','\n'.join(d['verification_commands']),'```','','## Open questions',*['- '+x for x in d['open_questions']],'','## Sources']
  for s in d['sources']:lines += [f"- [{s.get('title',s['url'])}]({s['url']})"]
- if d.get('extended_reference'):lines+=['','## Extended Elixir reference','Imported from https://elixir.menu/; each dataset retains its own review date. Original editorial owner: elixir.menu.','',reference_markdown(d['extended_reference'])]
+ if d.get('extended_reference'):lines+=['','## Extended Elixir reference','Originally imported from elixir.menu; each dataset retains its own review date. Current owner: stack.menu.','',reference_markdown(d['extended_reference'])]
  lines+=['','Keep the project README current and link the selected guidance; preserve existing project instructions.']
  return '\n'.join(lines)+'\n'
 

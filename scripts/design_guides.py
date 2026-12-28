@@ -97,7 +97,7 @@ def prepare(root, out, pages, records, write, shell):
             '<div class="sources">' + ''.join('<a class="source" href="' + escape(source['url']) + '"><span>' + escape(source.get('title', source['url'])) + '</span><span aria-hidden="true">↗</span></a>' for source in record['sources']) + '</div>')
         extended = ''
         if record.get('extended_reference'):
-            extended = section('extended-reference', 'Extended Elixir reference', '<p>The full Markdown and JSON include the attributed Elixir Menu optional libraries, runtime and other application paths. <a href="https://elixir.menu/">Read the maintained Elixir Menu reference →</a></p>')
+            extended = section('extended-reference', 'Extended Elixir reference', '<p>The full Markdown and JSON include the attributed Elixir Menu optional libraries, runtime and other application paths. <a href="/elixir/">Read the Elixir stack guide →</a></p>')
         nav = '<nav class="guide-nav" aria-label="On this page"><p>On this page</p>' + ''.join('<a href="#' + anchor + '">' + label + '</a>' for anchor, label in navigation) + '</nav>'
         body = '<link rel="stylesheet" href="/design/guide.css"><main id="main" class="stack-guide" data-profile="' + escape(sid) + '">' + band + '<div class="guide-wrap guide-layout">' + nav + '<div class="guide-body">' + agent + fit + generators + setup + tools + architecture + checks + practices + questions + sources + extended + '</div></div></main><script src="/design/guide.js" defer></script>'
         props = shell(record['title'], body, page='guide')

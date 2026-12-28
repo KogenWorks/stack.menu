@@ -81,13 +81,16 @@ test('elixir guide: verbatim overview, snapshot sections, dates, attribution, no
     'Performance and scaling',
     'elixir-LICENSE.txt',
     'elixir-NOTICE.txt',
-    'https://elixir.menu/#stack',
-    'https://elixir.menu/setup.md',
+    'https://stack.menu/elixir/#foundation-stack',
+    'https://stack.menu/elixir.md',
+    'https://stack.menu/elixir/#boundary-checks',
   ]) {
     assert.ok(html.includes(token), `dist/elixir/index.html missing ${token}`);
   }
   assert.ok(!html.includes('href="/variants/reference.html"'));
   assert.ok(!html.includes('href="/setup.md"'));
+  assert.ok(!html.includes('https://elixir.menu'));
+  assert.ok(!html.includes('does not replace elixir.menu'));
 
   for (const file of ['app-types.json', 'stack.json', 'runtime.json', 'optional.json']) {
     const data = readJson('menu/inputs/elixir', file);
