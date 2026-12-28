@@ -1,7 +1,7 @@
 {
   "profile_id": "python-fastapi",
-  "reviewed_on": "2026-12-27",
-  "evidence_status": "Executed 2026-12-20 on macOS 26.7.3 arm64 (Mac Studio), uv 0.14.0 (from PyPI), Python 3.15.0: uvx fastapi-new 0.0.10 scaffold generated, uv sync --locked ran, the TestClient GET / check returned 200 and fastapi dev served / and /openapi.json; resolved fastapi 0.168.3, fastapi-cli 0.0.34, starlette 1.11.2, pydantic 2.14.4, uvicorn 0.58.0 (all current on PyPI). The scaffold ships no tests. Alembic follow-up installed (alembic 1.20.1, sqlalchemy 2.1.10) and alembic init ran; autogenerate against a database was not run. fastapi 0.168.5 checked 2026-12-27 via https://pypi.org/pypi/fastapi/json (not executed).",
+  "reviewed_on": "2026-12-28",
+  "evidence_status": "Executed 2026-12-20 on macOS 26.7.3 arm64 (Mac Studio), uv 0.14.0 (from PyPI), Python 3.15.0: uvx fastapi-new 0.0.10 scaffold generated, uv sync --locked ran, the TestClient GET / check returned 200 and fastapi dev served / and /openapi.json; resolved fastapi 0.168.3, fastapi-cli 0.0.34, starlette 1.11.2, pydantic 2.14.4, uvicorn 0.58.0 (all current on PyPI). The scaffold ships no tests. Alembic follow-up installed (alembic 1.20.1, sqlalchemy 2.1.10) and alembic init ran; autogenerate against a database was not run. fastapi 0.168.5 checked 2026-12-27 via https://pypi.org/pypi/fastapi/json (not executed). Executed 2026-12-28 on Ubuntu 26.04.1 LTS x86_64, uv 0.14.0 (from PyPI), Python 3.14.4: uvx fastapi-new 0.0.10 scaffold generated, uv sync --locked ran, the TestClient GET / check returned 200 and fastapi dev served / and /openapi.json; resolved fastapi 0.169.1 (current at https://pypi.org/pypi/fastapi/json on 2026-12-28), fastapi-cli 0.0.35, starlette 1.11.2, pydantic 2.14.4, uvicorn 0.58.0. Alembic follow-up installed (alembic 1.20.1, sqlalchemy 2.1.10) and alembic init ran; autogenerate against a database was not run.",
   "starting_points": [
     {
       "name": "Official fastapi-new project scaffold",
@@ -14,7 +14,7 @@
       ],
       "run_ready": {"url":"http://127.0.0.1:8000/","body":"{\"message\":\"Hello World\"}"},
       "steps": [
-        "Install uv using its official platform instructions, inspect uvx --help and the fastapi-new project README/release notes, and choose a new absent target directory. The package requires Python 3.10 or newer.",
+        "Install uv using its official platform instructions, inspect uvx --help and the fastapi-new project README/release notes, and choose a new absent target directory. The package requires Python 3.11 or newer.",
         "Run the official scaffold in the source parent, then inspect generated files, dependencies, README, ignore rules and lockfile before adapting it. Record the resolved fastapi-new, uv and Python versions.",
         "Follow the generated README to start the app and check its initial endpoint; adapt the generated application deliberately to the requested API rather than assuming the scaffold covers production requirements."
       ],
