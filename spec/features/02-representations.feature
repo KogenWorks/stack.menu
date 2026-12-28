@@ -33,3 +33,10 @@ Feature: Built representations, attribution, negotiation, and edge headers
     Then dist/library/index.html contains a crawlable link to /compare/ and dist/compare/index.html has one canonical URL listed once in dist/sitemap.xml
     And dist/robots.txt allows crawling and advertises https://stack.menu/sitemap.xml
     And dist/_headers stays within 100 rules and dist/_routes.json excludes static assets while keeping /route included
+
+  @REPR-6
+  Scenario: Built site publishes standalone Go and Rust stack guides, twins, sitemap, and llms.txt entries
+    Given the site build outputs are present
+    Then /go/ and /rust/ publish data-page language-guide HTML, Markdown twins, sitemap entries, and canonical headers within 100 rules
+    And dist/llms.txt links /go/ and /rust/ only under Language stack guides
+    And /go/ and /rust/ include profile links, tool defaults, commands, review dates, independence policy, tagged source URLs, and plain prose

@@ -24,3 +24,7 @@ The middleware redirects `www.stack.menu` to `https://stack.menu` with HTTP `301
 ## REPR-5: Crawlable compare entry, sitemap, robots, headers limit, and routes exclusion
 
 The built site publishes a crawlable `/compare/` link in `dist/library/index.html`, a single canonical `https://stack.menu/compare/` URL listed once in `dist/sitemap.xml`, `dist/robots.txt` allowing `/` and pointing to `https://stack.menu/sitemap.xml`, `dist/_headers` within Cloudflare Pages' 100-rule limit, and `dist/_routes.json` including `/*` while excluding static asset patterns so `/route` remains routed through Functions.
+
+## REPR-6: Standalone Go and Rust stack guides
+
+Standalone guides `/go/` and `/rust/` are built directly from the maintained `go-service`, `go-cli`, `rust-service`, and `rust-cli` records as `data-page="language-guide"` pages without pre-release labels. Each publishes canonical HTML (`https://stack.menu/go/` and `https://stack.menu/rust/`), matching Markdown twins (`dist/go.md`, `dist/agent-content/go.md`, `dist/rust.md`, `dist/agent-content/rust.md`), single sitemap entries, canonical Link headers within the 100-rule `dist/_headers` limit, and links under `## Language stack guides` in `dist/llms.txt` only. Each includes overview, fit lists, curated profile links, tool defaults with limits and `utm_source=stackmenu`-tagged source URLs, starting and verification commands with review dates and evidence status, and the `Paid sponsor of stack.menu` independence note, with no em dashes or exclamation marks in Markdown prose outside code.

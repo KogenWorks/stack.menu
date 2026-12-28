@@ -24,6 +24,16 @@ LANGUAGE_GUIDES = (
         'builder': 'design_elixir:prepare',
     },
     {
+        'route': '/go/',
+        'title': 'Go stack guide',
+        'summary': 'Curated Go service and CLI + TUI profiles covering net/http, pgx, sqlc, Cobra, Bubble Tea, GoReleaser, tool limits, starting commands, and checks.',
+        'description': 'Go stack guide covering HTTP services and CLI/TUI applications built from curated stack.menu records: fit lists, tool defaults with limits and sources, starting and verification commands, and review dates.',
+        'maturity': None,
+        'production_ready': True,
+        'source': None,
+        'builder': 'design_go_rust:prepare_go',
+    },
+    {
         'route': '/laravel-go/',
         'title': 'Laravel for Go stack guide',
         'summary': 'Beta full-stack Laravel framework built on net/http with PostgreSQL and Inertia defaults, background work limits, porting notes, and curated guide comparisons.',
@@ -52,6 +62,16 @@ LANGUAGE_GUIDES = (
         'production_ready': False,
         'source': 'src/design/one.html',
         'builder': None,
+    },
+    {
+        'route': '/rust/',
+        'title': 'Rust stack guide',
+        'summary': 'Curated Rust service and CLI + TUI profiles covering Axum, Tokio, SQLx, Clap, Ratatui, Cargo, tool limits, starting commands, and checks.',
+        'description': 'Rust stack guide covering backend services and CLI/TUI applications built from curated stack.menu records: fit lists, tool defaults with limits and sources, starting and verification commands, and review dates.',
+        'maturity': None,
+        'production_ready': True,
+        'source': None,
+        'builder': 'design_go_rust:prepare_rust',
     },
 )
 

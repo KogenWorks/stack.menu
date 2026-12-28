@@ -898,3 +898,81 @@ defineStep('every generator command contains no utm_ parameters and uses only th
   assert.ok(commandCount > 0, 'expected at least one built generator command');
   assert.ok(sourceCommandCount > 0, 'expected at least one source generator command');
 });
+
+defineStep('/go/ and /rust/ publish data-page language-guide HTML, Markdown twins, sitemap entries, and canonical headers within 100 rules', (world) => {
+  const sitemap = readText(world, 'dist/sitemap.xml');
+  const headers = readText(world, 'dist/_headers');
+  const ruleCount = headers.split('\n').filter((line) => line.startsWith('/') || line.startsWith('https:')).length;
+  assert.ok(ruleCount > 0 && ruleCount <= 100, `expected 1..100 header rules, got ${ruleCount}`);
+
+  for (const slug of ['go', 'rust']) {
+    const html = readText(world, `dist/${slug}/index.html`);
+    assert.match(html, /<body\b[^>]*data-page="language-guide"/);
+    assert.ok(html.includes(`<link rel="canonical" href="https://stack.menu/${slug}/"`));
+    const libraryHtml = readText(world, 'dist/library/index.html');
+    const cardMatch = [...libraryHtml.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/g)].find((m) =>
+      m[0].includes(`href="/${slug}/"`)
+    );
+    assert.ok(cardMatch, `dist/library/index.html missing card for /${slug}/`);
+    assert.doesNotMatch(plainHtml(cardMatch[0]), /\b(pre-alpha|alpha|beta|not for production)\b/i);
+
+    const md = readText(world, `dist/${slug}.md`);
+    const agentMd = readText(world, `dist/agent-content/${slug}.md`);
+    assert.equal(md, agentMd);
+    assert.ok(md.split(/\s+/).filter(Boolean).length >= 200);
+
+    const sitemapMatches = sitemap.split(`<loc>https://stack.menu/${slug}/</loc>`).length - 1;
+    assert.equal(sitemapMatches, 1);
+
+    for (const target of [`/${slug}.md`, `/agent-content/${slug}.md`]) {
+      assert.ok(headers.includes(`${target}\n  Link: <https://stack.menu/${slug}/>; rel="canonical"`));
+    }
+  }
+});
+
+defineStep('dist/llms.txt links /go/ and /rust/ only under Language stack guides', (world) => {
+  const llms = readText(world, 'dist/llms.txt');
+  const sections = markdownSections(llms).filter((s) => s.level === 2);
+  const langSections = sections.filter((s) => s.title === 'Language stack guides');
+  assert.equal(langSections.length, 1);
+  for (const route of ['/go/', '/rust/']) {
+    assert.ok(langSections[0].text.includes(`(${route})`), `Language stack guides missing (${route})`);
+    for (const section of sections) {
+      if (section === langSections[0]) continue;
+      assert.ok(!section.text.includes(`(${route})`), `unexpected (${route}) under ${section.title}`);
+    }
+  }
+});
+
+defineStep('/go/ and /rust/ include profile links, tool defaults, commands, review dates, independence policy, tagged source URLs, and plain prose', (world) => {
+  const guides = [
+    { slug: 'go', profiles: ['go-service', 'go-cli'] },
+    { slug: 'rust', profiles: ['rust-service', 'rust-cli'] },
+  ];
+  for (const guide of guides) {
+    const html = readText(world, `dist/${guide.slug}/index.html`);
+    const htmlText = plainHtml(html);
+    const md = readText(world, `dist/${guide.slug}.md`);
+    const mdProse = md.replace(/```[\s\S]*?```/g, '').replace(/`[^`]*`/g, '');
+    for (const profileId of guide.profiles) {
+      const record = readJson(world, `dist/stacks/${profileId}/record.json`);
+      assert.ok(html.includes(`/stacks/${profileId}/`), `${guide.slug} missing /stacks/${profileId}/`);
+      assert.ok(html.includes(record.reviewed), `${guide.slug} missing reviewed date ${record.reviewed}`);
+      assert.ok(html.includes(record.evidence_status), `${guide.slug} missing profile evidence status`);
+      assert.ok(html.includes(record.generators.reviewed_on), `${guide.slug} missing generator review date`);
+      assert.ok(html.includes(record.generators.evidence_status), `${guide.slug} missing generator evidence status`);
+      for (const sp of record.generators.starting_points) {
+        const expected = sp.commands?.length ? sp.commands : sp.command_details.map((d) => d.run);
+        assert.ok(expected.length > 0, `${profileId} starting point ${sp.name} missing commands`);
+        for (const cmd of expected) {
+          assert.ok(htmlText.includes(cmd.replace(/\s+/g, ' ').trim()), `${guide.slug} missing starting command for ${sp.name}: ${cmd}`);
+        }
+      }
+      assert.ok(html.includes(record.verification_commands[0]), `${guide.slug} missing verification command`);
+    }
+    assert.ok(html.includes('Paid sponsor of stack.menu'), `${guide.slug} missing sponsor label policy`);
+    assert.ok(html.includes('utm_source=stackmenu'), `${guide.slug} missing utm_source=stackmenu`);
+    assert.ok(!mdProse.includes('\u2014'), `${guide.slug}.md must not contain em dashes`);
+    assert.ok(!mdProse.includes('!'), `${guide.slug}.md must not contain exclamation marks outside code`);
+  }
+});
