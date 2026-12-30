@@ -685,18 +685,18 @@
       ]
     },
     {
-      "id": "hono-workers-api",
-      "label": "TypeScript API on Cloudflare Workers",
+      "id": "hono-node-api",
+      "label": "Hono on a Node server you run",
       "profile_id": null,
       "use_cases": [
         "api-service"
       ],
-      "choose_when": "The API is intentionally deployed to Cloudflare Workers and the team wants a Web Standards-based TypeScript routing layer.",
-      "caveat": "Runtime APIs, storage, background work and limits are provider-specific; there is no curated Stack Menu profile for this deployment.",
+      "choose_when": "The team wants a Web Standards-based TypeScript routing layer (Hono and its Node adapter are MIT) on a Node server it runs itself.",
+      "caveat": "Compared with a hosted edge platform, the team runs, updates and scales the server; it runs where the team puts it rather than worldwide; and storage, queues and background work are services the team runs. There is no curated Stack Menu profile for this setup.",
       "sources": [
         {
-          "title": "Hono on Cloudflare Workers",
-          "url": "https://hono.dev/docs/getting-started/cloudflare-workers"
+          "title": "Hono on Node.js",
+          "url": "https://hono.dev/docs/getting-started/nodejs"
         }
       ]
     },

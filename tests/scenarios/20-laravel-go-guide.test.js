@@ -106,7 +106,7 @@ test('laravel-go guide: beta caveat, primary facts, tagged source links, migrati
     'v0.7.0',
     'go.laravel.com',
     'MIT',
-    'Laravel Cloud',
+    'Linux server',
     'Background work is not durable: Laravel does not retry failures, and a process crash loses in-flight tasks.',
     'not durable',
     'Livewire',

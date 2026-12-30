@@ -102,11 +102,10 @@
       {
         "job": "Build, CI and distribution",
         "default": "Xcode + Swift Package Manager; xcodebuild on pinned macOS/Xcode CI; TestFlight before App Store",
-        "alternatives": "Xcode Cloud for managed Apple CI",
+        "alternatives": "Self-hosted macOS runner under team control",
         "reason": "One reproducible toolchain, recorded test results, signed archives and beta verification",
-        "limits": "Mac and compatible SDK/runtime required; signing team, bundle ID, profiles, capabilities, account access and store submission remain explicit handoffs; archive success is not publication",
+        "limits": "Mac and compatible SDK/runtime required; Apple is the platform the app is published to; signing team, bundle ID, profiles, capabilities, account access and store submission remain explicit handoffs; archive success is not publication",
         "source_urls": [
-          "https://developer.apple.com/xcode-cloud/",
           "https://developer.apple.com/library/archive/technotes/tn2339/_index.html"
         ]
       },
@@ -195,11 +194,6 @@
       {
         "url": "https://developer.apple.com/documentation/accessibility/performing-accessibility-audits-for-your-app",
         "title": "Performing accessibility audits",
-        "checked_date": "2026-10-10"
-      },
-      {
-        "url": "https://developer.apple.com/xcode-cloud/",
-        "title": "Xcode Cloud",
         "checked_date": "2026-10-10"
       },
       {
@@ -345,9 +339,9 @@
       {
         "job": "Build, CI and distribution",
         "default": "Android Studio + Gradle wrapper/Kotlin DSL; pinned JDK/SDK CI; signed Android App Bundle and Play internal testing",
-        "alternatives": "Managed device or device-farm testing where the project needs a broader matrix",
+        "alternatives": "Team-owned physical test devices alongside Android Studio emulators for broader coverage",
         "reason": "Reproduce build inputs and separate local tests, device tests and signed release artifacts",
-        "limits": "AGP/Gradle/JDK/Kotlin/Compose must be compatible; release requires upload-key custody and Play account access; build success is not store publication",
+        "limits": "AGP/Gradle/JDK/Kotlin/Compose must be compatible; Google Play is the platform the app is published to; release requires upload-key custody and Play account access; build success is not store publication",
         "source_urls": [
           "https://developer.android.com/build/building-cmdline",
           "https://developer.android.com/studio/publish/app-signing"

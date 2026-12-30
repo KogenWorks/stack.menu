@@ -95,7 +95,7 @@
           "Another supported Oban SQL engine after engine-specific qualification; retain the existing datastore when it meets requirements"
         ],
         "reason": "Persist jobs and enqueue alongside domain changes in one transaction.",
-        "limits": "Task is only for explicitly disposable work and does not satisfy crash-durable delivery. Oban engine support and guarantees must be checked against the selected version; Redis is not a shipped Oban persistence engine. Oban Pro is an optional licensed extension, not a replacement for persistence.",
+        "limits": "Task is only for explicitly disposable work and does not satisfy crash-durable delivery. Oban engine support and guarantees must be checked against the selected version; Redis is not a shipped Oban persistence engine. Use the free open-source Oban package.",
         "source_urls": [
           "https://hexdocs.pm/oban/Oban.html",
           "https://hexdocs.pm/oban/testing.html"

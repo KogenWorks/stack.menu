@@ -113,7 +113,7 @@ test('elixir guide: self-hosted-first policy, outbound tagging, prose checks, an
   const html = readDist('elixir/index.html');
   assert.ok(html.includes('Defaults are open-source or self-hosted tools wherever a team can reasonably run them.'));
   assert.match(html, /payments,\s*email relay/i);
-  assert.match(html, /unpaid/i);
+  assert.match(html, /names none/i);
   assert.ok(html.includes('Paid sponsor of stack.menu'));
 
   const expectedTagged = [

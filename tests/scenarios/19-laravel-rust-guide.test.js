@@ -102,7 +102,7 @@ test('laravel-rust guide: beta caveat, primary facts, tagged source links, migra
     'Vite Plus',
     'v0.7.0',
     'MIT',
-    'Laravel Cloud',
+    'Linux server',
     'near feature parity to Laravel PHP, and the small gaps that remain will be closed within the coming weeks',
     'Livewire',
     '/stacks/laravel-livewire-postgresql/',

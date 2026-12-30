@@ -100,16 +100,14 @@
     },
     {
       "job": "Native development and distribution",
-      "default": "Development builds for real application work; build and verify iOS and Android separately. Use local Xcode/Android tooling or an explicitly chosen cloud build service.",
+      "default": "Development builds for real application work; build and verify iOS and Android locally and separately.",
       "alternatives": [
-        "Expo Go for initial experiments with only the native libraries it already includes; EAS Build is optional, not required by Expo itself"
+        "Expo Go for initial experiments with only the native libraries it already includes"
       ],
-      "reason": "Development builds include the project's actual native dependencies; EAS can perform cloud builds without a local native toolchain",
-      "limits": "Local iOS builds require macOS and Xcode; local Android builds require Android Studio/SDK and a compatible Java toolchain. Cloud builds do not remove Apple/Google account, application identity, signing, credential custody, store policy, per-platform device testing or release ownership.",
+      "reason": "Development builds include the project's actual native dependencies and run from local native toolchains",
+      "limits": "Local iOS builds require macOS and Xcode; local Android builds require Android Studio/SDK and a compatible Java toolchain. Apple and Google Play are the platforms the app is published to; account ownership, application identity, signing, credential custody, store policy, per-platform device testing and release ownership remain project responsibilities.",
       "source_urls": [
-        "https://docs.expo.dev/workflow/overview/",
-        "https://docs.expo.dev/build/introduction/",
-        "https://docs.expo.dev/submit/introduction/"
+        "https://docs.expo.dev/workflow/overview/"
       ]
     },
     {
@@ -212,17 +210,7 @@
     {
       "url": "https://docs.expo.dev/workflow/overview/",
       "title": "Develop an app with Expo",
-      "claim": "Expo separates JavaScript iteration, native project generation and local or cloud native builds."
-    },
-    {
-      "url": "https://docs.expo.dev/build/introduction/",
-      "title": "EAS Build introduction",
-      "claim": "EAS Build is an optional hosted native build service; using it does not establish device or release qualification."
-    },
-    {
-      "url": "https://docs.expo.dev/submit/introduction/",
-      "title": "EAS Submit introduction",
-      "claim": "EAS Submit is a separate app-store delivery workflow requiring platform release configuration and ownership."
+      "claim": "Expo separates JavaScript iteration, native project generation and local native builds."
     },
     {
       "url": "https://docs.expo.dev/develop/unit-testing/",

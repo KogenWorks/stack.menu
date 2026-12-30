@@ -119,17 +119,16 @@
       },
       {
         "job": "background work",
-        "default": "Inngest durable workflows when required",
+        "default": "Temporal (server MIT) durable workflows when required",
         "alternatives": [
           "Omit for request-local work",
-          "Existing durable queue/workflow service"
+          "A job record in PostgreSQL for simpler durable queues"
         ],
-        "reason": "Checkpointed steps, retries and waits",
-        "limits": "Idempotent effects and authorized approvals required; use outbox for DB/event consistency; avoid beta durable endpoints as default",
+        "reason": "Checkpointed steps, retries and waits on a self-run open-source workflow server",
+        "limits": "Idempotent effects and authorized approvals required; use outbox for DB/event consistency; operating Temporal adds a separate server and database to maintain.",
         "source_urls": [
-          "https://www.inngest.com/docs/durable-execution",
-          "https://www.inngest.com/docs/durable-execution/quick-start",
-          "https://www.inngest.com/docs/durable-execution/concepts"
+          "https://docs.temporal.io/develop/typescript",
+          "https://docs.temporal.io/self-hosted-guide"
         ]
       },
       {
@@ -196,13 +195,12 @@
       },
       {
         "job": "deploy",
-        "default": "Project-selected Node or Docker host",
+        "default": "Project-selected Node or container host (free Docker Engine or Podman; Docker Desktop is never required)",
         "alternatives": [
-          "Verified adapter",
           "Static export for compatible static subset"
         ],
-        "reason": "Documented full Next feature support with Node/Docker",
-        "limits": "Adapters vary; verify chosen host, secrets, DB connections, sessions, migrations and restore; Cloudflare needs separate compatibility review",
+        "reason": "Documented full Next feature support with Node or containers (free Docker Engine or Podman; Docker Desktop is never required)",
+        "limits": "Verify chosen host, secrets, DB connections, sessions, migrations and restore.",
         "source_urls": [
           "https://nextjs.org/docs/app/getting-started/deploying"
         ]
@@ -282,7 +280,7 @@
       },
       {
         "job": "Uploads and object storage",
-        "default": "AWS SDK for JavaScript v3 S3 client",
+        "default": "Local disk, or a self-run S3-compatible store such as SeaweedFS (Apache 2.0) with the AWS SDK for JavaScript v3 S3 client",
         "alternatives": [
           "Preserve an existing compatible project choice"
         ],
@@ -310,7 +308,7 @@
       "Start in an external source repository parent in a local development workspace with runtime, identity, database and host requirements documented.",
       "Run npx create-next-app@latest my-app --ts --eslint --app --src-dir --use-npm; review prompts; enter my-app; record resolved versions. Add --no-agents-md only for a repository that explicitly opts out of generated agent files.",
       "Preserve generated agent guidance and put purpose, commands, environment names and installed-documentation navigation in README. For an explicit README-only repository policy, set agentRules:false before next dev.",
-      "Confirm strict TypeScript. Install npm install zod drizzle-orm pg better-auth server-only and npm install -D drizzle-kit @types/pg dotenv; add inngest only for required durable work.",
+      "Confirm strict TypeScript. Install npm install zod drizzle-orm pg better-auth server-only and npm install -D drizzle-kit @types/pg dotenv; add Temporal SDK packages only for required durable work.",
       "Configure server-only database/auth modules and Drizzle PostgreSQL schema/config, development DATABASE_URL, auth secret/base URL and Next route/client integration.",
       "Run npx auth@latest generate; include generated schema in Drizzle paths; run npx drizzle-kit generate; review SQL; apply npx drizzle-kit migrate only to verified development DB.",
       "Install npm install -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/dom vite-tsconfig-paths @playwright/test; configure unit/UI environments and production Playwright webServer; run npx playwright install.",
@@ -409,18 +407,13 @@
         "checked_date": "2026-10-10"
       },
       {
-        "url": "https://www.inngest.com/docs/durable-execution",
-        "title": "Inngest durable execution",
+        "url": "https://docs.temporal.io/develop/typescript",
+        "title": "Temporal TypeScript SDK",
         "checked_date": "2026-10-10"
       },
       {
-        "url": "https://www.inngest.com/docs/durable-execution/quick-start",
-        "title": "Inngest quickstart",
-        "checked_date": "2026-10-10"
-      },
-      {
-        "url": "https://www.inngest.com/docs/durable-execution/concepts",
-        "title": "Inngest concepts",
+        "url": "https://docs.temporal.io/self-hosted-guide",
+        "title": "Temporal self-hosted guide",
         "checked_date": "2026-10-10"
       },
       {

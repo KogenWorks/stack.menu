@@ -138,7 +138,7 @@
   ],
   "preserve": [
     "Starter .gitignore, .env.example and secret exclusions, composer/package lockfiles, Artisan layout, Fortify auth flows, selected Pest/PHPUnit suite and Livewire/Tailwind/Flux integration.",
-    "Free versus paid Flux components remain a product decision. Preserve the working starter before customizing its UI or adding optional Boost/browser tooling."
+    "Preserve the working starter before customizing its UI or adding optional Boost/browser tooling. Stick to open-source components."
   ],
   "verification": [
     "Run composer check-platform-reqs, php artisan about, php artisan migrate:status, php artisan test and npm run build.",

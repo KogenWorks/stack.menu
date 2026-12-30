@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "paid_or_hosted_products": [
+    {
+      "name": "Cloudflare",
+      "pattern": "\\bcloudflare(?:\\s+workers|\\s+pages)?\\b"
+    },
+    {
+      "name": "Vercel",
+      "pattern": "\\bvercel\\b"
+    },
+    {
+      "name": "Netlify",
+      "pattern": "\\bnetlify\\b"
+    },
+    {
+      "name": "AWS S3 hosting",
+      "pattern": "\\b(?:amazon\\s+s3|aws\\s+s3)\\b"
+    },
+    {
+      "name": "Restate",
+      "pattern": "\\brestate\\b"
+    },
+    {
+      "name": "Inngest",
+      "pattern": "\\binngest\\b"
+    },
+    {
+      "name": "EAS",
+      "pattern": "\\beas(?:\\s+build|\\s+submit|\\s+cloud)?\\b"
+    },
+    {
+      "name": "Oban Pro",
+      "pattern": "\\boban\\s+pro\\b"
+    },
+    {
+      "name": "Laravel Cloud",
+      "pattern": "\\blaravel\\s+cloud\\b"
+    },
+    {
+      "name": "Laravel Forge",
+      "pattern": "\\b(?:laravel\\s+)?forge\\b"
+    },
+    {
+      "name": "WorkOS",
+      "pattern": "\\bworkos\\b"
+    },
+    {
+      "name": "Amazon SQS",
+      "pattern": "\\bsqs\\b"
+    },
+    {
+      "name": "Xcode Cloud",
+      "pattern": "\\bxcode\\s+cloud\\b"
+    },
+    {
+      "name": "EasyPost",
+      "pattern": "\\beasypost\\b"
+    },
+    {
+      "name": "Docker Desktop",
+      "pattern": "\\bdocker\\s+desktop\\b"
+    },
+    {
+      "name": "Flux Pro",
+      "pattern": "\\bflux\\s+pro\\b"
+    },
+    {
+      "name": "BrowserStack",
+      "pattern": "\\bbrowserstack\\b"
+    },
+    {
+      "name": "Sauce Labs",
+      "pattern": "\\bsauce\\s+labs\\b"
+    },
+    {
+      "name": "Firebase Test Lab",
+      "pattern": "\\bfirebase\\s+test\\s+lab\\b"
+    },
+    {
+      "name": "Fly.io",
+      "pattern": "\\bfly\\.io\\b"
+    },
+    {
+      "name": "Railway",
+      "pattern": "\\brailway\\b"
+    },
+    {
+      "name": "Heroku",
+      "pattern": "\\bheroku\\b"
+    },
+    {
+      "name": "PlanetScale",
+      "pattern": "\\bplanetscale\\b"
+    },
+    {
+      "name": "Neon",
+      "pattern": "\\bneon\\.tech\\b"
+    },
+    {
+      "name": "Clerk",
+      "pattern": "\\bclerk\\.com\\b"
+    },
+    {
+      "name": "Auth0",
+      "pattern": "\\bauth0\\b"
+    },
+    {
+      "name": "Resend",
+      "pattern": "\\bresend\\.com\\b"
+    },
+    {
+      "name": "Postmark",
+      "pattern": "\\bpostmark\\b"
+    },
+    {
+      "name": "Stripe",
+      "pattern": "\\bstripe\\b"
+    },
+    {
+      "name": "Paddle",
+      "pattern": "\\bpaddle\\.com\\b"
+    },
+    {
+      "name": "SendGrid",
+      "pattern": "\\bsendgrid\\b"
+    },
+    {
+      "name": "Mailgun",
+      "pattern": "\\bmailgun\\b"
+    },
+    {
+      "name": "Twilio",
+      "pattern": "\\btwilio\\b"
+    },
+    {
+      "name": "Datadog",
+      "pattern": "\\bdatadog\\b"
+    },
+    {
+      "name": "New Relic",
+      "pattern": "\\bnew\\s+relic\\b"
+    },
+    {
+      "name": "Algolia",
+      "pattern": "\\balgolia\\b"
+    }
+  ],
+  "free_products": {
+    "astro-content": { "name": "Astro", "license": "MIT" },
+    "rails-hotwire-postgresql": { "name": "Ruby on Rails", "license": "MIT" },
+    "python-django": { "name": "Django", "license": "BSD-3-Clause" },
+    "laravel-livewire-postgresql": { "name": "Laravel", "license": "MIT" },
+    "elixir-phoenix-liveview": { "name": "Phoenix LiveView", "license": "MIT" },
+    "typescript-next-node": { "name": "Next.js", "license": "MIT" },
+    "typescript-react-vite-browser": { "name": "React + Vite", "license": "MIT" },
+    "go-service": { "name": "Go", "license": "BSD-3-Clause" },
+    "python-fastapi": { "name": "FastAPI", "license": "MIT" },
+    "rust-service": { "name": "Rust + Axum", "license": "Apache-2.0 OR MIT" },
+    "go-cli": { "name": "Go CLI", "license": "BSD-3-Clause" },
+    "rust-cli": { "name": "Rust CLI", "license": "Apache-2.0 OR MIT" },
+    "python-scripts-workers": { "name": "Python", "license": "PSF-2.0" },
+    "expo-react-native": { "name": "Expo + React Native", "license": "MIT" },
+    "swift-swiftui-ios": { "name": "Swift + SwiftUI", "license": "Apache-2.0" },
+    "kotlin-compose-android": { "name": "Kotlin + Compose", "license": "Apache-2.0" },
+    "hugo-content": { "name": "Hugo", "license": "Apache-2.0" },
+    "plain-html-content": { "name": "Plain HTML and CSS", "license": "W3C" },
+    "content-to-full-framework": { "name": "Full web application framework", "license": "MIT" },
+    "django-product": { "name": "Django", "license": "BSD-3-Clause" },
+    "laravel-product": { "name": "Laravel", "license": "MIT" },
+    "rails-admin": { "name": "Ruby on Rails", "license": "MIT" },
+    "next-as-product": { "name": "Next.js", "license": "MIT" },
+    "separate-api-client": { "name": "React + Vite", "license": "MIT" },
+    "phoenix-live": { "name": "Phoenix LiveView", "license": "MIT" },
+    "rails-live": { "name": "Ruby on Rails", "license": "MIT" },
+    "go-api": { "name": "Go", "license": "BSD-3-Clause" },
+    "hono-node-api": { "name": "Hono on Node.js", "license": "MIT" },
+    "django-api": { "name": "Django", "license": "BSD-3-Clause" },
+    "fastapi-general-api": { "name": "FastAPI", "license": "MIT" },
+    "sveltekit-fullstack": { "name": "SvelteKit", "license": "MIT" },
+    "nuxt-fullstack": { "name": "Nuxt", "license": "MIT" },
+    "native-platform-clients": { "name": "SwiftUI / Kotlin Compose", "license": "Apache-2.0" },
+    "flutter-mobile": { "name": "Flutter", "license": "BSD-3-Clause" },
+    "kotlin-multiplatform-mobile": { "name": "Kotlin Multiplatform", "license": "Apache-2.0" },
+    "tanstack-start-conditional": { "name": "TanStack Start", "license": "MIT" },
+    "expo-mobile": { "name": "Expo + React Native", "license": "MIT" },
+    "tauri-2-desktop": { "name": "Tauri 2", "license": "Apache-2.0 OR MIT" },
+    "electron-desktop": { "name": "Electron", "license": "MIT" },
+    "compose-multiplatform-desktop": { "name": "Compose Multiplatform", "license": "Apache-2.0" },
+    "gpui-desktop": { "name": "GPUI", "license": "Apache-2.0" },
+    "native-single-os-desktop": { "name": "Platform-native desktop toolkit", "license": "MIT" },
+    "seaweedfs": { "name": "SeaweedFS", "license": "Apache-2.0" },
+    "temporal": { "name": "Temporal", "license": "MIT" },
+    "oban": { "name": "Oban", "license": "Apache-2.0" },
+    "docker-engine": { "name": "Docker Engine", "license": "Apache-2.0" },
+    "podman": { "name": "Podman", "license": "Apache-2.0" },
+    "postgresql": { "name": "PostgreSQL", "license": "PostgreSQL" },
+    "aws-sdk-js-s3": { "name": "@aws-sdk/client-s3", "license": "Apache-2.0" },
+    "aws-sdk-go-s3": { "name": "AWS SDK for Go S3 client", "license": "Apache-2.0" },
+    "aws-sdk-rust-s3": { "name": "AWS SDK for Rust S3 client", "license": "Apache-2.0" },
+    "boto3": { "name": "Boto3", "license": "Apache-2.0" },
+    "ex-aws-s3": { "name": "ExAws.S3", "license": "MIT" }
+  },
+  "sponsors": [
+    {
+      "slug": "bruno",
+      "name": "Bruno",
+      "label": "Paid sponsor of stack.menu",
+      "domains": ["usebruno.com"]
+    }
+  ],
+  "allowed_existing_mentions": [
+    {
+      "file": "dist/privacy/index.html",
+      "product": "Cloudflare",
+      "pattern": "Cloudflare Pages serves this website|Cloudflare privacy policy",
+      "reason": "Describes stack.menu's own site hosting in the privacy notice"
+    },
+    {
+      "file": "dist/privacy.md",
+      "product": "Cloudflare",
+      "pattern": "Cloudflare Pages serves this website|Cloudflare privacy policy",
+      "reason": "Describes stack.menu's own site hosting in the privacy notice"
+    },
+    {
+      "file": "dist/agent-content/privacy.md",
+      "product": "Cloudflare",
+      "pattern": "Cloudflare Pages serves this website|Cloudflare privacy policy",
+      "reason": "Describes stack.menu's own site hosting in the privacy notice"
+    },
+    {
+      "file": "dist/agents/routing.md",
+      "product": "Cloudflare",
+      "pattern": "prepared Cloudflare Pages Function",
+      "reason": "Describes stack.menu's own routing endpoint hosting"
+    },
+    {
+      "file": "dist/agents/routing.md",
+      "product": "Cloudflare",
+      "pattern": "Cloudflare Pages",
+      "reason": "Describes stack.menu's own routing endpoint hosting"
+    },
+    {
+      "file": "*",
+      "product": "Docker Desktop",
+      "pattern": "Docker Desktop is never required",
+      "reason": "Explicit statement that Docker Desktop is not required"
+    }
+  ]
+}

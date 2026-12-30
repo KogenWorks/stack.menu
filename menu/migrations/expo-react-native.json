@@ -14,7 +14,7 @@
     "Start with the `default@sdk-58` project scaffold in an empty directory when SDK 58 is intended; SDK 58 is the current stable SDK and unqualified `create-expo-app@latest` also creates SDK 58 on 20 December 2026. Inspect generated files, template and Git state before edits; the reviewed CLI had no `--no-git` flag and made its own repository and initial commit. Preserve existing repository contents and do not import generated Git history into an existing repository.",
     "Record the generated Expo SDK, React Native, React, Node and package-manager versions. Keep the generated lockfile; use `npx expo install` and `npx expo-doctor` to check native dependency compatibility, then inspect their actual output. On the pinned SDK 58 starter, `npm install` completed and Expo Doctor passed 20/20.",
     "Use the Expo development server for JavaScript iteration and development builds on both iOS and Android. Add native libraries only after confirming current SDK, platform and minimum OS compatibility.",
-    "For local native builds, use macOS with Xcode for iOS and Android Studio/SDK plus a compatible Java toolchain for Android. EAS cloud builds can avoid local native tool installation but still need project configuration, credentials, physical-device checks and platform release ownership.",
+    "For local native builds, use macOS with Xcode for iOS and Android Studio/SDK plus a compatible Java toolchain for Android. Keep project configuration, credentials, physical-device checks and platform release ownership with the team.",
     "Use unit tests for shared logic and API behavior; verify navigation, permissions, app lifecycle, native modules, accessibility, and install/update with both native targets. Record device/OS, build and scenario; no checks have been run for an application migration here.",
     "A JS-only `npx expo export --platform ios` succeeded on the pinned starter, but is not an iOS native build. On 20 December 2026 the generated `npm run lint` and `npx tsc --noEmit` both passed on that starter. Resolve checks relevant to the actual product; do not present the starter as clean or native-qualified."
   ],
@@ -138,24 +138,23 @@
       "option_title": "Transfer builds and releases as a separate change",
       "existing_contract": "Record bundle/application identifiers, signing owners, supported OS versions, store tracks, version/build-number rules, privacy declarations, native credentials, push setup, crash telemetry and server compatibility policy.",
       "coexistence": "Recommendation: establish a separate internal/beta channel and development build for the Expo client while prior app releases remain supported. Use a distinct app identity if replacement/update continuity is not yet established; preserve owned identities only with a planned store upgrade.",
-      "target": "Recommendation: adopt one Expo source project only after both platform release procedures, key custody, EAS/local build configuration and install/update behavior have been rehearsed.",
+      "target": "Recommendation: adopt one Expo source project only after both platform release procedures, key custody, local build configuration and install/update behavior have been rehearsed.",
       "benefits": [
         {
           "benefit": "A shared source tree can coordinate feature changes across mobile clients.",
           "prerequisites": "Both app identities and release pipelines remain under explicit owners, with test builds for each target.",
-          "tradeoffs": "There are still two native binaries, platform-specific signing, store review, staged adoption and device matrices. EAS is an optional build service and account integration, not release evidence."
+          "tradeoffs": "There are still two native binaries, platform-specific signing, store review, staged adoption and device matrices."
         }
       ],
       "checks": [
-        "Build and install signed internal builds on both platforms using the selected local/cloud build configuration.",
+        "Build and install signed internal builds on both platforms using the local build configuration.",
         "Test update over the supported prior version and confirm existing local data, deep links, notifications and API behavior.",
         "Confirm signing/account access, bundle/application identity, privacy declarations and store capabilities with the actual owner.",
         "Exercise a staged release stop and forward-fix plan; installed mobile releases cannot generally be rolled back by server routing alone."
       ],
       "rollback": "Halt additional distribution, continue backend support for already installed versions and publish a compatible forward fix when required. Preserve the old apps' artifacts and API behavior for the declared support window.",
       "sources": [
-        "https://docs.expo.dev/build/introduction/",
-        "https://docs.expo.dev/submit/introduction/"
+        "https://docs.expo.dev/workflow/overview/"
       ]
     },
     {
@@ -193,7 +192,7 @@
     {
       "url": "https://docs.expo.dev/workflow/overview/",
       "title": "Expo development and build workflows",
-      "claim": "Expo separates JavaScript development, development builds, generated native projects and local/cloud native compilation; a chosen build workflow still needs platform-specific verification."
+      "claim": "Expo separates JavaScript development, development builds, generated native projects and local native compilation; a chosen build workflow still needs platform-specific verification."
     },
     {
       "url": "https://docs.expo.dev/develop/development-builds/introduction/",
@@ -214,16 +213,6 @@
       "url": "https://docs.expo.dev/versions/latest/sdk/sqlite/",
       "title": "Expo SQLite",
       "claim": "Expo provides SQLite for device-side relational persistence; choosing it does not define synchronization or conflict policy."
-    },
-    {
-      "url": "https://docs.expo.dev/build/introduction/",
-      "title": "EAS Build",
-      "claim": "EAS Build compiles Expo/React Native apps in a hosted workflow; app configuration, native behavior, credentials and device verification remain project responsibilities."
-    },
-    {
-      "url": "https://docs.expo.dev/submit/introduction/",
-      "title": "EAS Submit",
-      "claim": "Store submission is a distinct workflow requiring selected platform accounts and project release configuration."
     },
     {
       "url": "https://reactnative.dev/docs/network",

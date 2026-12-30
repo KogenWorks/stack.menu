@@ -94,8 +94,8 @@
       },
       {
         "job": "Deployment",
-        "default": "Kamal + generated Dockerfile + PostgreSQL backups",
-        "alternatives": "Managed container hosting when server operations are undesirable",
+        "default": "Kamal + generated Dockerfile (free Docker Engine or Podman; Docker Desktop is never required) + PostgreSQL backups",
+        "alternatives": "Another self-run container host or Linux server you manage",
         "reason": "Portable container deployment with application-owned configuration.",
         "limits": "Requires registry/server credentials and persistent data strategy; backups and restore drills remain operator work.",
         "source_urls": [
@@ -305,9 +305,9 @@
       {
         "job": "Authentication",
         "default": "Starter-kit Fortify auth",
-        "alternatives": "WorkOS starter variant for managed identity requirements",
+        "alternatives": "Choose an external sign-in provider by protocol support (OIDC/OAuth 2.0), data export, pricing and self-hosting terms if external sign-in is required",
         "reason": "Existing authentication flow plus resource-level authorization.",
-        "limits": "Policies remain application work; managed identity adds external terms/cost.",
+        "limits": "Policies remain application work; external sign-in adds third-party terms and cost.",
         "source_urls": [
           "https://laravel.com/framework/docs/13.x/starter-kits",
           "https://laravel.com/framework/docs/13.x/authorization"
@@ -316,9 +316,9 @@
       {
         "job": "Authorization",
         "default": "Laravel policies and gates",
-        "alternatives": "Existing explicit resource-level authorization implementation; identity providers still require policies",
+        "alternatives": "Existing explicit resource-level authorization implementation; external sign-in providers still require policies",
         "reason": "Existing authentication flow plus resource-level authorization.",
-        "limits": "Policies remain application work; managed identity adds external terms/cost.",
+        "limits": "Policies remain application work; external sign-in adds third-party terms and cost.",
         "source_urls": [
           "https://laravel.com/framework/docs/13.x/starter-kits",
           "https://laravel.com/framework/docs/13.x/authorization"
@@ -327,7 +327,7 @@
       {
         "job": "Queues",
         "default": "Laravel database queue + supervised workers",
-        "alternatives": "Redis + Horizon for queue dashboards/balancing; SQS for an established managed queue",
+        "alternatives": "Redis + Horizon for queue dashboards/balancing",
         "reason": "Simple starting infrastructure with explicit scale-up options.",
         "limits": "Use after-commit dispatch, idempotent jobs, finite retries and worker restarts. Horizon requires Redis.",
         "source_urls": [
@@ -361,9 +361,9 @@
       {
         "job": "Deployment",
         "default": "PHP-FPM web service + worker supervisor + scheduler on chosen host",
-        "alternatives": "Laravel Cloud for managed operation; Forge for server management",
+        "alternatives": "A Linux server you manage with systemd or a self-run container host (free Docker Engine or Podman; Docker Desktop is never required)",
         "reason": "A conventional process model is a practical default.",
-        "limits": "Serve only public/; APP_DEBUG=false; persist uploads; reload workers after releases; paid platforms are optional.",
+        "limits": "Serve only public/; APP_DEBUG=false; persist uploads; reload workers after releases.",
         "source_urls": [
           "https://laravel.com/framework/docs/13.x/deployment"
         ]
@@ -381,12 +381,11 @@
       {
         "job": "Licensing and hosting",
         "default": "Laravel framework MIT; self-hostable",
-        "alternatives": "Optional paid Flux Pro and managed services",
+        "alternatives": "None required; verify any optional package license before adding it",
         "reason": "Framework use does not mandate a hosting subscription.",
-        "limits": "Check each optional asset/package/service license separately.",
+        "limits": "Check each optional package license separately.",
         "source_urls": [
-          "https://github.com/laravel/framework/blob/13.x/LICENSE.md",
-          "https://fluxui.dev/pricing"
+          "https://github.com/laravel/framework/blob/13.x/LICENSE.md"
         ]
       },
       {
@@ -407,7 +406,7 @@
         "alternatives": [
           "Preserve an existing compatible project choice"
         ],
-        "reason": "Storage disks support private local or S3-backed files",
+        "reason": "Storage disks support private local disk or a self-run S3-compatible store such as SeaweedFS (Apache 2.0)",
         "limits": "Configure filesystems.php; install the selected adapter only, authorize downloads and uploads, define size/type limits and retention. Ephemeral deploy disks are not durable shared storage.",
         "source_urls": [
           "https://laravel.com/framework/docs/13.x/filesystem"

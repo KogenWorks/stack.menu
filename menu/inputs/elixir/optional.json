@@ -59,7 +59,7 @@
           "id": "object-storage",
           "job": "Object storage",
           "tool": "ExAws.S3",
-          "when": "Uploads need to live in an S3 or compatible object store.",
+          "when": "Uploads need to live in a self-run S3-compatible object store such as SeaweedFS (Apache 2.0) instead of local disk.",
           "use": "Use ExAws with its S3 service module for object operations and signed URLs. In a LiveView app, connect it to the upload flow.",
           "boundary": "The storage service, credentials, access rules and lifecycle policy are separate. Check which operations a compatible service actually supports.",
           "sources": [
@@ -343,7 +343,7 @@
           "id": "ingestion",
           "job": "Message ingestion pipelines",
           "tool": "Broadway",
-          "when": "The application consumes a stream from Kafka, RabbitMQ, SQS or another supported source.",
+          "when": "The application consumes a stream from Kafka, RabbitMQ or another supported self-run source.",
           "use": "Build concurrent processing stages with batching, acknowledgements and back-pressure.",
           "boundary": "The source connector determines delivery behavior. Keep handlers safe to retry; ordinary application jobs still fit Oban.",
           "sources": [

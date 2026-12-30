@@ -85,7 +85,7 @@
         "A selected image or video CDN/service when its delivery workflow is required"
       ],
       "reason": "Makes the processing and URL choice explicit for each asset.",
-      "limits": "Astro does not process files in public/. It has no built-in video optimization or streaming; choose and verify a hosted media service if needed. Check remote-image domains and license/attribution in the content owner.",
+      "limits": "Astro does not process files in public/. It has no built-in video optimization or streaming; serve video files from your own server or a self-run media server if needed. Check remote-image domains and license/attribution in the content owner.",
       "source_urls": [
         "https://docs.astro.build/en/guides/images/"
       ]
@@ -94,7 +94,7 @@
       "job": "deployment and dynamic routes",
       "default": "Static host serving the generated dist directory for the static profile",
       "alternatives": [
-        "Astro Node, Cloudflare, Netlify or Vercel adapter when specific pages need request-time rendering"
+        "Astro Node adapter on the team's own server when specific pages need request-time rendering"
       ],
       "reason": "Static publishing has no Astro request-time server to operate; request-time rendering is an explicit adapter and runtime choice.",
       "limits": "This record does not qualify any host, adapter, CMS or API integration. Keep database, authentication, mutation and durable-work ownership in an existing backend unless their transfer is separately designed and tested.",

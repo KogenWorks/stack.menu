@@ -263,7 +263,7 @@
       ],
       "notes": [
         "Run installed task help first. Review migration/server scripts and runtime configuration before building the release.",
-        "Use --docker only when a container is required; inspect generated base-image/runtime versions and add any external asset package-manager steps.",
+        "Use --docker only when a container is required (the free Docker Engine or Podman works; Docker Desktop is never required); inspect generated base-image/runtime versions and add any external asset package-manager steps.",
         "Generation/build success does not prove deployment, migrations, backup/restore or runtime compatibility."
       ]
     }

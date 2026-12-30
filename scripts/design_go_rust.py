@@ -208,7 +208,7 @@ def render_language_guide(route, language, title, description, lede, shape, prof
         '<h2>Independence policy</h2>'
         '<div class="g-card guide-rows"><ul>'
         '<li>Defaults are open-source or self-hosted tools wherever a team can reasonably run them.</li>'
-        '<li>Where self-hosting is not viable, such as payments, email relay and domain registration, any pick is unpaid.</li>'
+        '<li>Where self-hosting is not viable, such as payments, email relay, domain registration, rented servers, app store accounts and external sign-in, the guide explains how to choose a provider and names none.</li>'
         f'<li>No sponsor is active on <code>{escape(route)}</code>. Any future optional sponsor placement is clearly labeled <strong>Paid sponsor of stack.menu</strong> and never replaces a default or changes recommendations.</li>'
         '</ul></div>'
         '</section>'

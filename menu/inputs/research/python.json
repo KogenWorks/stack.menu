@@ -134,7 +134,7 @@
       },
       {
         "job": "Deployment",
-        "default": "Container or managed Python service; WSGI for sync applications, ASGI when justified",
+        "default": "Container (free Docker Engine or Podman; Docker Desktop is never required) or self-run Python service; WSGI for sync applications, ASGI when justified",
         "alternatives": [
           "Existing organization deployment platform"
         ],
@@ -467,7 +467,7 @@
         "job": "Serving and deployment",
         "default": "FastAPI standard CLI / Uvicorn in a container",
         "alternatives": [
-          "Managed ASGI platform"
+          "Self-run ASGI server behind a reverse proxy"
         ],
         "reason": "Official deployment path with explicit process and container choices.",
         "limits": "Build from a supported base rather than deprecated framework images; choose process count to match deployment/memory, and run schema migration once per release.",
@@ -527,7 +527,7 @@
       },
       {
         "job": "Object storage",
-        "default": "Boto3 S3 client when durable objects are required",
+        "default": "Local disk, or a self-run S3-compatible store such as SeaweedFS (Apache 2.0) with the Boto3 S3 client when durable objects are required",
         "alternatives": [
           "Preserve an existing compatible project choice"
         ],
@@ -840,7 +840,7 @@
       },
       {
         "job": "Object storage",
-        "default": "Boto3 S3 client when durable objects are required",
+        "default": "Local disk, or a self-run S3-compatible store such as SeaweedFS (Apache 2.0) with the Boto3 S3 client when durable objects are required",
         "alternatives": [
           "Preserve an existing compatible project choice"
         ],

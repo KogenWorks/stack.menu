@@ -58,7 +58,7 @@
       "when": "The app needs a native module not bundled in Expo Go, custom native code, native configuration, app identity changes to verify, or representative production-like testing.",
       "steps": [
         "Check the selected library's iOS and Android support, config plugin, Expo SDK compatibility, minimum OS/SDK and required permissions.",
-        "Choose a local native toolchain or an explicitly selected EAS cloud build. Local iOS building requires macOS/Xcode; local Android building requires Android Studio, Android SDK and a compatible Java toolchain. Cloud builds move compilation to EAS but do not eliminate device tests, app-account ownership or store credentials.",
+        "Use a local native toolchain for builds. Local iOS building requires macOS/Xcode; local Android building requires Android Studio, Android SDK and a compatible Java toolchain. Keep device tests, app-account ownership and store credentials under the team's control.",
         "Generate native directories/build a development client using the project's current Expo CLI and documented workflow. Review generated diffs; use config plugins for repeatable native configuration.",
         "Install and exercise the development build on both platforms. Rebuild after changes to native dependencies, plugins or app configuration."
       ],
@@ -87,7 +87,7 @@
       "notes": [
         "Expo Go cannot load arbitrary native code. Rebuild the development client when the native dependency set or native configuration changes.",
         "When using Continuous Native Generation, generated android/ios directories are normally regenerated from app config and plugins. Keep intentional platform customization reproducible and review source-control ownership before committing generated native projects.",
-        "EAS Build is optional. Account linking, build credentials, signing, push credentials and store submission are separate project decisions; this guidance does not create accounts or establish release readiness."
+        "Account linking, build credentials, signing, push credentials and store submission are separate project decisions; this guidance does not create accounts or establish release readiness."
       ]
     },
     {
@@ -117,7 +117,7 @@
     "Run the selected Expo compatibility check and Expo Doctor; retain output and resolve version/configuration warnings before native work.",
     "Build/install a development build for iOS and Android. Exercise the same core journeys with both platform navigation, permissions, lifecycle, offline/reconnect and accessibility behavior; a JavaScript bundle or Expo Go pass does not qualify these native targets.",
     "Test the oldest supported iOS/Android versions and current representative devices. Verify app links, push/permission flows and native SDK integrations only when included in the product scope.",
-    "Before a release, verify bundle/application identifiers, signing ownership, version/build numbers, privacy declarations, store listing ownership and install/update behavior on both platforms. A local build or cloud build is not store publication."
+    "Before a release, verify bundle/application identifiers, signing ownership, version/build numbers, privacy declarations, store listing ownership and install/update behavior on both platforms. A local build is not store publication."
   ],
   "sources": [
     {
@@ -151,14 +151,6 @@
     {
       "title": "Expo: Tools and Expo Doctor",
       "url": "https://docs.expo.dev/develop/tools/"
-    },
-    {
-      "title": "Expo: Local and cloud builds",
-      "url": "https://docs.expo.dev/build/introduction/"
-    },
-    {
-      "title": "Expo: App submission",
-      "url": "https://docs.expo.dev/deploy/submit-to-app-stores/"
     },
     {
       "title": "Expo: Unit testing",

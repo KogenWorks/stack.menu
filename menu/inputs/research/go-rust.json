@@ -162,7 +162,7 @@
       },
       {
         "job": "Uploads and object storage",
-        "default": "AWS SDK for Go S3 client",
+        "default": "Local disk, or a self-run S3-compatible store such as SeaweedFS (Apache 2.0) with the AWS SDK for Go S3 client",
         "alternatives": [
           "Preserve an existing compatible project choice"
         ],
@@ -671,12 +671,14 @@
       },
       {
         "job": "Durable work",
-        "default": "None for request-only service; Restate Rust SDK when durable workflows are required",
-        "alternatives": [],
-        "reason": "Durable handlers and persisted workflow progress address work outliving a process.",
-        "limits": "Requires a Restate service and adoption test. Journal external operations correctly; idempotency and business transactions remain explicit. Tokio tasks alone are not durable.",
+        "default": "None by default; a job record in PostgreSQL when durable work is required",
+        "alternatives": [
+          "Temporal (server MIT; its Rust SDK still has parts marked experimental)"
+        ],
+        "reason": "Keep request-only services simple; a PostgreSQL job table reuses the existing database, and Temporal adds persisted multi-step workflows when justified.",
+        "limits": "Temporal requires operating a separate Temporal service and checking which Rust SDK APIs are still marked experimental. Idempotency and business transactions remain explicit. Tokio tasks alone are not durable.",
         "source_urls": [
-          "https://docs.rs/restate-sdk/latest/restate_sdk/"
+          "https://docs.temporal.io/self-hosted-guide"
         ]
       },
       {
@@ -717,7 +719,7 @@
       },
       {
         "job": "Uploads and object storage",
-        "default": "AWS SDK for Rust S3 client",
+        "default": "Local disk, or a self-run S3-compatible store such as SeaweedFS (Apache 2.0) with the AWS SDK for Rust S3 client",
         "alternatives": [
           "Preserve an existing compatible project choice"
         ],
@@ -747,7 +749,7 @@
       "Add SQLx selecting PostgreSQL, Tokio and a supported TLS configuration from that release; install matching sqlx-cli. Create config validation and tracing subscriber.",
       "Use a disposable database in DATABASE_URL. Create migrations with sqlx migrate add initial; write SQL and run sqlx migrate run.",
       "For checked query macros, run cargo sqlx prepare after schema/query changes and commit offline metadata. Implement HTTP, real-database and cancellation tests.",
-      "Introduce Restate only after a separate restart/retry/idempotency proof. Pin toolchain and release targets. These instructions were not executed."
+      "Introduce a job record in PostgreSQL or Temporal (server MIT; its Rust SDK still has parts marked experimental) only after a separate restart/retry/idempotency proof. Pin toolchain and release targets. These instructions were not executed."
     ],
     "verification_commands": [
       "cargo fmt --all -- --check",
@@ -821,8 +823,8 @@
         "checked_date": "2026-10-10"
       },
       {
-        "url": "https://docs.rs/restate-sdk/latest/restate_sdk/",
-        "title": "Restate Rust SDK",
+        "url": "https://docs.temporal.io/self-hosted-guide",
+        "title": "Temporal self-hosted guide",
         "checked_date": "2026-10-10"
       },
       {
@@ -854,7 +856,7 @@
     "open_questions": [
       "Which API/token contract and trusted key-rotation mechanism apply?",
       "Which target/runtime/TLS and database configurations must ship?",
-      "Does durable work justify a separate Restate service and its operation?",
+      "Does durable work justify a job table in PostgreSQL or a separate Temporal service (server MIT; Rust SDK still has parts marked experimental)?",
       "Which workload, realtime capacity and restore objectives must be met?"
     ]
   },
@@ -988,7 +990,7 @@
         "reason": "CLI lifetime does not own remote work lifetime.",
         "limits": "Checkpoint schema, atomic persistence and external idempotency must be designed; async execution alone adds no durability.",
         "source_urls": [
-          "https://docs.rs/restate-sdk/latest/restate_sdk/"
+          "https://docs.temporal.io/self-hosted-guide"
         ]
       },
       {
@@ -1111,8 +1113,8 @@
         "checked_date": "2026-10-10"
       },
       {
-        "url": "https://docs.rs/restate-sdk/latest/restate_sdk/",
-        "title": "Restate Rust SDK",
+        "url": "https://docs.temporal.io/self-hosted-guide",
+        "title": "Temporal self-hosted guide",
         "checked_date": "2026-10-10"
       },
       {

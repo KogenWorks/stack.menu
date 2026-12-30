@@ -152,7 +152,7 @@
           "stage": "When needed",
           "summary": "Retries and persistent jobs using the database you already run.",
           "why": "Use Oban with PostgreSQL for work that must survive a process or application restart. Insert related jobs and domain changes within the same transaction.",
-          "boundary": "Jobs may be retried. Make side effects idempotent; uniqueness is not an exactly-once guarantee. Some advanced orchestration features belong to paid Oban Pro.",
+          "boundary": "Jobs may be retried. Make side effects idempotent; uniqueness is not an exactly-once guarantee. This guide uses the free open-source Oban package only.",
           "next": "Use separate queues for distinct workloads and monitor retries. An ordinary Task is suitable for disposable concurrent work, not a durable queue.",
           "sources": [
             [
@@ -385,7 +385,7 @@
           "tool": "Mix releases",
           "stage": "When shipping",
           "summary": "Package the application and runtime in a repeatable release.",
-          "why": "Use Mix releases with runtime configuration. A container is a practical transport when the chosen host supports it; Phoenix documents the release and Dockerfile path.",
+          "why": "Use Mix releases with runtime configuration. A container (using the free Docker Engine or Podman; Docker Desktop is never required) is a practical transport when the chosen host supports it; Phoenix documents the release and Dockerfile path.",
           "boundary": "A release is not a hosting platform. Database backups, migrations, TLS, monitoring and rollback remain production responsibilities.",
           "next": "Choose a host that fits the team. Rehearse migrations and restoration, and keep secrets out of the build artifact.",
           "sources": [

@@ -6,7 +6,7 @@
     {
       "id": "typescript-next-node",
       "version_scope": "Documentation reviewed 11 October 2026: current Next.js App Router docs label 16.4.0. Pin the installed Next, React, Node and database packages; distinguish cacheComponents:true from the previous caching model. This profile does not qualify a lockfile or hosting adapter.",
-      "operating_model": "A Next application contains server rendering and browser interactivity with an explicit trust boundary. Recommendation: preserve an existing backend's domain ownership during UI adoption; for a new owned backend use server-only data access. Node/Docker and alternative adapters require separate runtime checks.",
+      "operating_model": "A Next application contains server rendering and browser interactivity with an explicit trust boundary. Recommendation: preserve an existing backend's domain ownership during UI adoption; for a new owned backend use server-only data access. Node or containers (free Docker Engine or Podman; Docker Desktop is never required) require separate runtime checks.",
       "architecture": [
         "Server Components load server-owned data; Client Components own interaction and browser APIs. Keep the client boundary near interactive leaves and pass minimal serializable DTOs.",
         "Recommendation: one domain writer and migration owner per responsibility. Existing REST/GraphQL services remain authoritative during coexistence; a new server-only DAL can own validation, authorization and transactions after transfer.",
@@ -104,7 +104,7 @@
           "capability": "jobs",
           "existing_contract": "Existing job producer/consumer payloads, ready/scheduled/retry/failed/in-flight states and external-effect idempotency.",
           "coexistence": "Recommendation: Keep existing workers; move a named job type behind a versioned event contract. Reconcile backlog and retain one consumer owner per item.",
-          "target": "Recommendation: Use selected durable execution such as Inngest for required workflows; a transactional outbox is a proposed design when domain commit and event submission are separate systems.",
+          "target": "Recommendation: Use selected durable execution such as Temporal (server MIT) for required workflows; a transactional outbox is a proposed design when domain commit and event submission are separate systems.",
           "benefits": [
             {
               "benefit": "Checkpointed completed steps allow retry/resume without starting every step again.",
@@ -119,7 +119,7 @@
           ],
           "rollback": "Stop new producers for the transferred type, account for active runs and resume old workers with compatible payloads; reconcile irreversible effects first.",
           "sources": [
-            "https://www.inngest.com/docs/durable-execution"
+            "https://docs.temporal.io/develop/typescript"
           ],
           "id": "jobs-1"
         },
@@ -189,9 +189,9 @@
           "claim": "next typegen, build and production server commands are qualified by installed framework and scripts."
         },
         {
-          "url": "https://www.inngest.com/docs/durable-execution",
-          "title": "Inngest Durable Execution",
-          "claim": "Completed steps are checkpointed and workflows can retry/resume; durable endpoints are separately marked beta."
+          "url": "https://docs.temporal.io/develop/typescript",
+          "title": "Temporal TypeScript SDK",
+          "claim": "Completed steps are checkpointed and workflows can retry/resume on a self-run Temporal server (MIT)."
         }
       ]
     },
