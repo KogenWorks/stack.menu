@@ -1,6 +1,6 @@
 # Living Specification
 
-This directory holds the zero-dependency living behavioral specification for Stack Menu, executed on every build by `sh spec/check.sh` via the built-in Node test runner.
+This directory holds the living behavioral specification for Stack Menu, executed on every build by `sh spec/check.sh`: a Quint simulation of the state model, then the scenarios via the built-in Node test runner.
 
 ## Layout
 
@@ -12,7 +12,9 @@ This directory holds the zero-dependency living behavioral specification for Sta
   - `spec/features/01-routing.feature`
   - `spec/features/02-representations.feature`
   - `spec/features/03-sponsorship.feature`
-- `spec/check.sh` — Entry point that ensures `dist/` is fresh and runs the specification suite.
+- `spec/quint/` — Quint state models:
+  - `spec/quint/rewrite_planner.qnt`
+- `spec/check.sh` — Entry point that ensures `dist/` is fresh, simulates the state model and runs the specification suite.
 - `spec/ensure-build.mjs` — Rebuilds `dist/` when `dist/index.html` or `.generated/build-digest.json` is missing or when any build input is newer than `.generated/build-digest.json`.
 - `spec/lib/gherkin.mjs` — Zero-dependency Gherkin and prose requirement ID parser.
 - `spec/steps.mjs` — Offline step bindings exercising real built outputs, libraries, and request handlers.
@@ -20,4 +22,6 @@ This directory holds the zero-dependency living behavioral specification for Sta
 
 ## Formal model
 
-There is no Quint model for this repository: Stack Menu is a static site with stateless request routing and content negotiation and no server-side state machine or multi-step protocol.
+`spec/quint/rewrite_planner.qnt` models the rewrite planner in `public/design/rewrite.js`: picking the source and target, naming an unlisted source, choosing, submitting and editing the replacement scope, picking the change mode and preparing an assessment. It checks the invariants `confirmedScopeIsComplete`, `assessmentHasNoTarget` and `redesignUsesTargetMode`. Request routing stays stateless and is not modelled.
+
+`spec/check.sh` runs Quint from the `@informalsystems/quint` devDependency, pinned to an exact version in `package.json` and installed by `npm ci`, so no global Quint is needed. It uses the TypeScript backend because the default backend downloads an evaluator.

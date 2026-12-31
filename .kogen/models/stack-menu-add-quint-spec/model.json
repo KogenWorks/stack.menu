@@ -1,0 +1,12 @@
+{
+  "None": false,
+  "Path": ".kogen/models/stack-menu-add-quint-spec/model.qnt",
+  "Invariants": [
+    "confirmedScopeIsComplete",
+    "assessmentHasNoTarget",
+    "redesignUsesTargetMode"
+  ],
+  "Seed": "1",
+  "Samples": "500",
+  "Steps": "20"
+}

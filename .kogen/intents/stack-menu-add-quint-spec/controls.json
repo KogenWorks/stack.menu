@@ -1,0 +1,50 @@
+{
+  "correct": {
+    "files": {
+      "spec/quint/rewrite_planner.qnt": "module rewrite_planner {\n  val SOURCES = Set(\"fit\", \"gap\", \"other\")\n  val TARGETS = Set(\"\", \"target\")\n  val MODES = Set(\"compatible\", \"incremental\", \"target\")\n  val SCOPES = Set(\"extract\", \"redesign\")\n\n  var source: str\n  var target: str\n  var named: bool\n  var mode: str\n  var scope: str\n  var confirmed: bool\n  var assessment: bool\n\n  val pairNeedsScope = source != \"\" and target != \"\" and source != \"fit\"\n\n  action init = all {\n    source' = \"\",\n    target' = \"\",\n    named' = false,\n    mode' = \"incremental\",\n    scope' = \"\",\n    confirmed' = false,\n    assessment' = false,\n  }\n\n  action pickSource(choice: str): bool = all {\n    choice != source,\n    source' = choice,\n    target' = target,\n    named' = named,\n    mode' = mode,\n    scope' = \"\",\n    confirmed' = false,\n    assessment' = false,\n  }\n\n  action pickTarget(choice: str): bool = all {\n    choice != target,\n    target' = choice,\n    source' = source,\n    named' = named,\n    mode' = mode,\n    scope' = \"\",\n    confirmed' = false,\n    assessment' = false,\n  }\n\n  action nameOtherSource(present: bool): bool = all {\n    source == \"other\",\n    named' = present,\n    source' = source,\n    target' = target,\n    mode' = mode,\n    scope' = scope,\n    confirmed' = false,\n    assessment' = false,\n  }\n\n  action chooseScope(choice: str): bool = all {\n    pairNeedsScope,\n    not(confirmed),\n    not(assessment),\n    scope' = choice,\n    confirmed' = false,\n    source' = source,\n    target' = target,\n    named' = named,\n    mode' = mode,\n    assessment' = assessment,\n  }\n\n  action submitScope = all {\n    pairNeedsScope,\n    not(confirmed),\n    not(assessment),\n    scope != \"\",\n    confirmed' = true,\n    mode' = if (scope == \"redesign\") \"target\" else mode,\n    source' = source,\n    target' = target,\n    named' = named,\n    scope' = scope,\n    assessment' = assessment,\n  }\n\n  action editScope = all {\n    confirmed,\n    not(assessment),\n    confirmed' = false,\n    source' = source,\n    target' = target,\n    named' = named,\n    mode' = mode,\n    scope' = scope,\n    assessment' = assessment,\n  }\n\n  action pickMode(choice: str): bool = all {\n    not(assessment),\n    not(pairNeedsScope) or confirmed,\n    not(confirmed and scope == \"redesign\") or choice == \"target\",\n    mode' = choice,\n    source' = source,\n    target' = target,\n    named' = named,\n    scope' = scope,\n    confirmed' = confirmed,\n    assessment' = assessment,\n  }\n\n  action prepareAssessment = all {\n    not(assessment),\n    source != \"\",\n    source != \"other\" or named,\n    assessment' = true,\n    target' = \"\",\n    scope' = \"\",\n    confirmed' = false,\n    source' = source,\n    named' = named,\n    mode' = mode,\n  }\n\n  action step = any {\n    nondet choice = SOURCES.oneOf()\n    pickSource(choice),\n    nondet choice = TARGETS.oneOf()\n    pickTarget(choice),\n    nondet present = Set(true, false).oneOf()\n    nameOtherSource(present),\n    nondet choice = SCOPES.oneOf()\n    chooseScope(choice),\n    submitScope,\n    editScope,\n    nondet choice = MODES.oneOf()\n    pickMode(choice),\n    prepareAssessment,\n  }\n\n  val confirmedScopeIsComplete = confirmed implies (pairNeedsScope and scope != \"\")\n\n  val assessmentHasNoTarget = assessment implies and {\n    target == \"\",\n    scope == \"\",\n    not(confirmed),\n    source != \"\",\n    source != \"other\" or named,\n  }\n\n  val redesignUsesTargetMode = (confirmed and scope == \"redesign\") implies mode == \"target\"\n}\n",
+      "spec/check.sh": "#!/bin/sh\nset -eu\nnode spec/ensure-build.mjs\nnpm exec --yes --prefer-offline --package=@informalsystems/quint@0.33.1 -- quint run spec/quint/rewrite_planner.qnt --backend=typescript --invariant='confirmedScopeIsComplete and assessmentHasNoTarget and redesignUsesTargetMode' --seed=1 --max-samples=500 --max-steps=20\nexec node --test --test-reporter=spec spec/spec.test.mjs\n"
+    }
+  },
+  "wrong": [
+    {
+      "name": "model added but not wired into the check",
+      "scenario": "The spec check runs the model with every invariant",
+      "step": "And stack-menu-add-quint-spec: Quint simulated that model from spec/quint/",
+      "files": {
+        "spec/check.sh": "#!/bin/sh\nset -eu\nnode spec/ensure-build.mjs\nexec node --test --test-reporter=spec spec/spec.test.mjs\n"
+      }
+    },
+    {
+      "name": "model only typechecked",
+      "scenario": "The spec check runs the model with every invariant",
+      "step": "And stack-menu-add-quint-spec: Quint simulated that model from spec/quint/",
+      "files": {
+        "spec/check.sh": "#!/bin/sh\nset -eu\nnode spec/ensure-build.mjs\nnpm exec --yes --prefer-offline --package=@informalsystems/quint@0.33.1 -- quint typecheck spec/quint/rewrite_planner.qnt\nexec node --test --test-reporter=spec spec/spec.test.mjs\n"
+      }
+    },
+    {
+      "name": "only one invariant checked",
+      "scenario": "The spec check runs the model with every invariant",
+      "step": "And stack-menu-add-quint-spec: the simulation checked every invariant the Intent names",
+      "files": {
+        "spec/check.sh": "#!/bin/sh\nset -eu\nnode spec/ensure-build.mjs\nnpm exec --yes --prefer-offline --package=@informalsystems/quint@0.33.1 -- quint run spec/quint/rewrite_planner.qnt --backend=typescript --invariant=confirmedScopeIsComplete --seed=1 --max-samples=500 --max-steps=20\nexec node --test --test-reporter=spec spec/spec.test.mjs\n"
+      }
+    },
+    {
+      "name": "Quint failure ignored",
+      "scenario": "A violated invariant fails the spec check",
+      "step": "And stack-menu-add-quint-spec: the check fails",
+      "files": {
+        "spec/check.sh": "#!/bin/sh\nset -eu\nnode spec/ensure-build.mjs\nnpm exec --yes --prefer-offline --package=@informalsystems/quint@0.33.1 -- quint run spec/quint/rewrite_planner.qnt --backend=typescript --invariant='confirmedScopeIsComplete and assessmentHasNoTarget and redesignUsesTargetMode' --seed=1 --max-samples=500 --max-steps=20 || true\nexec node --test --test-reporter=spec spec/spec.test.mjs\n"
+      }
+    },
+    {
+      "name": "existing specification tests dropped",
+      "scenario": "The spec check runs the model with every invariant",
+      "step": "And stack-menu-add-quint-spec: the existing living specification tests also ran",
+      "files": {
+        "spec/check.sh": "#!/bin/sh\nset -eu\nnode spec/ensure-build.mjs\nnpm exec --yes --prefer-offline --package=@informalsystems/quint@0.33.1 -- quint run spec/quint/rewrite_planner.qnt --backend=typescript --invariant='confirmedScopeIsComplete and assessmentHasNoTarget and redesignUsesTargetMode' --seed=1 --max-samples=500 --max-steps=20\n"
+      }
+    }
+  ]
+}
